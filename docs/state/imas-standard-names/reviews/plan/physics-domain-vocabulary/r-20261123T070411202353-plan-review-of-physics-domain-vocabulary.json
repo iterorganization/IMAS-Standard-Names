@@ -1,0 +1,42 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-11-23T07:18:41.470Z",
+  "dispatched_at": "2026-11-23T07:06:33Z",
+  "findings": [
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:37",
+      "id": "reasoning-1",
+      "reason": "the vocabulary is the semantic authority imas-codex validates stored domains against, so a contradictory pair of domain descriptions sends the name-assignment work to an unresolvable choice, and the done-when must either require the edge descriptions to be narrowed to SOL/edge scope or state which domain takes precedence.",
+      "text": "the new boundary rule gives divertor and wall loci to `divertor_physics` and `plasma_wall_interactions`, while `edge_plasma_physics`'s retained description (\"Scrape-off layer, divertor physics, plasma-wall interactions, recycling\") still claims both; \u00a71's done-when requires the scopes to be stated only in `plasma_state`, `transport` and `data_management`, so an implementation that follows the section exactly leaves the vocabulary file carrying two mutually exclusive claims about which domain owns a divertor-locus name",
+      "type": "reasoning",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "9f5b7638e3481db483dfc33b3f32cf3596a74c35",
+  "plan_fingerprint": "572099a8823b65f42096e84b33797256cc5c51c3238d4f15e1e7a192310a03ac",
+  "plan_slug": "physics-domain-vocabulary",
+  "plan_version": 3,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261123T070411202353-plan-review-of-physics-domain-vocabulary",
+  "reviewed_blob_sha": "b75897a1e6c28da1c87e89b931ae038b5df6cfad",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 the plan cites no hrefs; every file path it names (`docs/evidence/fragments/physics-domain-vocabulary/\u2026`, the vocabulary file, the generated enumeration) resolves or is a path the section's own deliverable creates.",
+    "done_when": "pass \u2014 \u00a71 now carries a usable negative control (restoring `core_plasma_physics` in a copy of the vocabulary must make the contract test fail) and a committed log path; \u00a72's control is the clean-install count of 30 values, which a release without \u00a71 (32 values) fails, already answered on an earlier review.",
+    "evidence_paths": "pass \u2014 both logs are named under docs/evidence/fragments/physics-domain-vocabulary/, which exists in the repository (docs/evidence/fragments/ holds other plan slugs) and is not excluded by .gitignore, so a committed log survives the run.",
+    "naming": "pass \u2014 no plan labels, stage names, ticket numbers or version tags reach code, and no changelog prose; the dated lead ruling is provenance in plan prose, not a symbol or comment.",
+    "reasoning": "a finding \u2014 the boundary rule added to \u00a71 asserts that a divertor-locus state quantity belongs to `divertor_physics`, but the retained `edge_plasma_physics` entry in imas_standard_names/grammar/vocabularies/physics_domains.yml keeps \"divertor physics, plasma-wall interactions\" in its own description, and \u00a71's done-when requires only three descriptions to be updated.",
+    "single_goal": "pass \u2014 \u00a71 delivers one coherent vocabulary change and \u00a72 one release, each closable on a single verdict.",
+    "wiring": "pass \u2014 s2 declares `depends-on` physics-domain-vocabulary#s1 (plan-section-depends-on), both sections are declared implementable, and the plan-blocks entry for imas-codex:domains-follow-the-physics is present."
+  },
+  "section_digests": {
+    "_document": "9ff054e9103e57c6592f2d218705a71b33f18350ac9343a5033ecb50d6ac679a",
+    "s1": "0240dc801bb115a24a61ea12ec62114f608eaef154039108274b1e7e20e7d469",
+    "s2": "781b1dd506c868252119714ec6ee5b1a289ddaccb64192e64657f2ba6f5ce8dc"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-11-23T07:18:46.691983+00:00",
+  "total": null
+}
