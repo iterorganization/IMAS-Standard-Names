@@ -1,0 +1,50 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-11-29T20:16:05.153Z",
+  "dispatched_at": "2026-11-29T20:05:02Z",
+  "findings": [
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:37",
+      "id": "reasoning-1",
+      "reason": "a precedence clause, or dropping the overlapping categories from one list, is what makes a quantity's domain determinate, which is the endpoint the whole plan exists to establish.",
+      "text": "\u00a71 gives `plasma_state` \"velocities, current densities, ... and global and local parameters\" while \u00a71's `transport` bullet covers \"convection velocities\", \"neoclassical currents\" and \"confinement times\", so a name such as `thermal_energy_confinement_time`, `bootstrap_current_density` or `convection_velocity` satisfies both descriptions and nothing in the plan ranks them; the downstream plan copies both descriptions verbatim as its classifier guidance, so the ambiguity propagates into the domain assigned to every name that carries one of those categories",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:51",
+      "id": "done_when-1",
+      "reason": "naming the excluded class (records of past investigation, wherever they live) or the file itself is what makes the sweep's boundary the same for the author, the node and the brief.",
+      "text": "\u00a71's sweep excludes \"Plans and evidence records\" but the exclusion is undefined for records that live in `docs/` root outside `docs/evidence/`: `docs/catalog-expert-review-remediation.html` is an investigation record naming `computational_workflow` on four lines, and the node brief composed from the prior review excludes only `docs/plans/` and `docs/evidence/`, so the plan requires that file be swept while the derived brief says leave it; a node following the plan literally rewrites a historical research record, and one following the brief fails its own docs grep",
+      "type": "done_when",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "931651534d964dc1e2d39282ae2d9405e17c35b7",
+  "plan_fingerprint": "39ce316afab7dbfd59115a503fe84e445e6b6b8217c5886834f97dc2f72203d9",
+  "plan_slug": "physics-domain-vocabulary",
+  "plan_version": 6,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261129T200448032747-plan-review-of-physics-domain-vocabulary",
+  "reviewed_blob_sha": "ec400d316f794b6eede345e9af11e6bb62230146",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 `v0.12.0rc1` resolves and is the newest tag, the evidence directories resolve, and section ids s1/s2/followups resolve; no href needs resolution.",
+    "done_when": "a finding \u2014 both sections declare failing controls (\u00a71 planted alias and restored value, \u00a72 old-tag install), but \u00a71's documentation sweep excludes only \"plans and evidence records\" and leaves a research record under `docs/` whose status is undefined.",
+    "evidence_paths": "pass \u2014 `negative-control.log`, `alias-negative-control.log` and `clean-install.log` land in the committed `docs/evidence/fragments/physics-domain-vocabulary/` directory, which exists, is not gitignored, and matches the convention already used by other plans, not a scratchpad.",
+    "naming": "pass \u2014 no plan label, ticket number or changelog prose reaches code; the removed values appear only as vocabulary data and aliases, and the nominated paths carry no version tag into a source file.",
+    "reasoning": "a finding \u2014 \u00a71's `plasma_state` and `transport` scopes overlap on three quantity categories and the plan states no precedence, so a class of names lands in two domains at once.",
+    "single_goal": "pass \u2014 \u00a71's five bullets are one vocabulary-contract change closed on one gate (30 values, no removed names, no IDS lists); \u00a72 delivers one tagged candidate.",
+    "wiring": "pass \u2014 `plan-section-depends-on` gives s2 \u2192 `physics-domain-vocabulary#s1`, and `plan-blocks: imas-codex:domains-follow-the-physics` resolves to a live plan whose own s1 depends on this plan's s1 and s2, so the relationship is declared on both sides."
+  },
+  "section_digests": {
+    "_document": "9ff054e9103e57c6592f2d218705a71b33f18350ac9343a5033ecb50d6ac679a",
+    "s1": "f4c8fb76debead3b19db66bc8970d844884a5d606c0a4631f9717166eddf65be",
+    "s2": "4e82d670f9b1192df0717ca27133be8165bbdda1e944f163b682bf4ba4568476"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-11-29T20:16:07.408771+00:00",
+  "total": null
+}
