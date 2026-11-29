@@ -53,6 +53,16 @@
       "note": "\u00a72 now requires the install to report its version and an import path outside any checkout, and adds a control: an install of v0.12.0rc1 must report the old set including core_plasma_physics, both logged (plan v6, 9316515).",
       "reason": "",
       "when": "2026-11-29T20:04:39.402703+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "931651534d964dc1e2d39282ae2d9405e17c35b7",
+      "commit_basis": "edit",
+      "finding": "done_when-2",
+      "note": "\u00a71's sweep now covers user documentation under docs/: no file names a removed value or states the old count of 32; plans and evidence records are excluded as records of past state (plan v6, 9316515).",
+      "reason": "",
+      "when": "2026-11-29T20:04:41.254182+00:00"
     }
   ],
   "responses": {
@@ -64,6 +74,15 @@
       "note": "\u00a72 now requires the install to report its version and an import path outside any checkout, and adds a control: an install of v0.12.0rc1 must report the old set including core_plasma_physics, both logged (plan v6, 9316515).",
       "reason": "",
       "when": "2026-11-29T20:04:39.402703+00:00"
+    },
+    "done_when-2": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "931651534d964dc1e2d39282ae2d9405e17c35b7",
+      "commit_basis": "edit",
+      "note": "\u00a71's sweep now covers user documentation under docs/: no file names a removed value or states the old count of 32; plans and evidence records are excluded as records of past state (plan v6, 9316515).",
+      "reason": "",
+      "when": "2026-11-29T20:04:41.254182+00:00"
     },
     "reasoning-1": {
       "action": "acted",
