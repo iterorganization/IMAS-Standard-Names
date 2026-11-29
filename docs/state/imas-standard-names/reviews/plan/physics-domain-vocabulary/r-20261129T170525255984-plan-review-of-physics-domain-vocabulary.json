@@ -33,7 +33,30 @@
   "plan_slug": "physics-domain-vocabulary",
   "plan_version": 5,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "931651534d964dc1e2d39282ae2d9405e17c35b7",
+      "commit_basis": "edit",
+      "finding": "reasoning-1",
+      "note": "\u00a72 now states the coordinating session tags the release candidate from main, because the release recipe refuses a detached worktree; the dispatched part verifies the candidate the coordinator tagged (plan v6, 9316515).",
+      "reason": "",
+      "when": "2026-11-29T20:04:37.455859+00:00"
+    }
+  ],
+  "responses": {
+    "reasoning-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "931651534d964dc1e2d39282ae2d9405e17c35b7",
+      "commit_basis": "edit",
+      "note": "\u00a72 now states the coordinating session tags the release candidate from main, because the release recipe refuses a detached worktree; the dispatched part verifies the candidate the coordinator tagged (plan v6, 9316515).",
+      "reason": "",
+      "when": "2026-11-29T20:04:37.455859+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261129T170525255984-plan-review-of-physics-domain-vocabulary.json",
   "review_run_id": "r-20261129T170525255984-plan-review-of-physics-domain-vocabulary",
   "reviewed_blob_sha": "d5585718cf124174f5ac521f3aa9ba68fa2f4fca",
   "rubric": "content",
