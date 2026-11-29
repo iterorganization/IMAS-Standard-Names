@@ -1,0 +1,58 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-11-29T17:09:04.136Z",
+  "dispatched_at": "2026-11-29T17:05:39Z",
+  "findings": [
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:57",
+      "id": "reasoning-1",
+      "reason": "an implementable section the dispatch cannot execute will be dispatched, refused, and redispatched; it must be marked coordinator-owned, or its done-when restated as verifying a candidate the coordinator tagged.",
+      "text": "\u00a72 is declared `data-status=\"implementable\"`, but its whole gate is cutting a tag through `standard-names release`, which refuses from a detached worktree and needs `main`, a clean tree synced with `upstream/main`, and green CI; the node contract forbids branch switching, pushing the primary branch, and manual tagging, so a dispatched worker cannot reach this endpoint. The repository already records this exact refusal: `docs/plans/grammar-release-and-downstream-pin.html:167` states the CLI exits 1 with \"Not on main branch\" from a detached worktree and concludes \"release cutting cannot be delegated to a worktree worker and belongs to the coordinator in the main checkout\".",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:63",
+      "id": "done_when-1",
+      "reason": "without a control installed beside it (the previous tag reporting the old set and a removed value), the node produces a log that proves less than the plan needs, and \u00a71 by contrast declares two explicit controls.",
+      "text": "\u00a72's only measurement is \"an install of the tagged candidate reports the 30 values\", with no negative control, so the log cannot show that the clean environment resolved the tag rather than the working tree or a cached editable install \u2014 a run that printed the enum from any checkout would pass it.",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:51",
+      "id": "done_when-2",
+      "reason": "the plan's premise is that the vocabulary states the truth about domains, and the closing gate as written lets the shipped docs contradict it; the sweep should name documentation, or say why it is excluded.",
+      "text": "\u00a71's sweep is scoped to \"No file in the package names a removed value\", but the documentation that ships with the release still asserts them: `docs/development/style-guide.md:147` states the enum has \"32 values, e.g., `core_plasma_physics`\" and `docs/schema.md:27`, `docs/schema_tool_redesign.md:54` use the removed value in examples; the suite gate does not read documentation, so the node passes every stated measure while the published guide carries a value the vocabulary no longer has and the wrong enum size.",
+      "type": "done_when",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "0e5663d204e958ae9310bf7f2fe9209c5f8d5d63",
+  "plan_fingerprint": "9716569395fe31499adaa80e0b35b5bfd540eea3becfdac932860105e06e48e5",
+  "plan_slug": "physics-domain-vocabulary",
+  "plan_version": 5,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261129T170525255984-plan-review-of-physics-domain-vocabulary",
+  "reviewed_blob_sha": "d5585718cf124174f5ac521f3aa9ba68fa2f4fca",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 `v0.12.0rc1` exists and is the newest tag (`git tag --list | sort -V | tail`), `imas-codex:domains-follow-the-physics` exists, and section ids `s1`/`s2` resolve; the two `docs/evidence/...` paths are cited as outputs the node will create, not as existing targets.",
+    "done_when": "a finding \u2014 \u00a71's gates can fail and carry two declared negative controls, but \u00a72's clean-install measure declares no control, and \u00a71's \"no file in the package names a removed value\" leaves the shipped documentation asserting the removed values.",
+    "evidence_paths": "pass \u2014 both logs land at `docs/evidence/fragments/physics-domain-vocabulary/{negative-control,clean-install}.log`, a committed repository path matching the existing `docs/evidence/fragments/` convention, not a scratchpad.",
+    "naming": "pass \u2014 the plan introduces no code symbol, file name or comment; the removed values appear only as data (vocabulary values and aliases), and no changelog prose or ticket identifier is carried.",
+    "reasoning": "a finding \u2014 \u00a72's endpoint is not reachable from the dispatch its `data-status=\"implementable\"` declares, because releasing cannot be done from a detached worktree.",
+    "single_goal": "pass \u2014 \u00a71's five bullets are facets of one ruled change (\"the vocabulary names only physics\") closed on one gate (30 values, no removed names, no IDS lists), and \u00a72's deliverable is one tagged candidate.",
+    "wiring": "pass \u2014 `s2` depends on `physics-domain-vocabulary#s1`, and the blocking relationship resolves: `plan-blocks: imas-codex:domains-follow-the-physics` targets a live plan whose `s1` in turn depends on this plan's `s1` and `s2`."
+  },
+  "section_digests": {
+    "_document": "9ff054e9103e57c6592f2d218705a71b33f18350ac9343a5033ecb50d6ac679a",
+    "s1": "aa6d352181d0fc83d822e72c977c6e4154c6118d935535fd74fd2dc8fd1b29fd",
+    "s2": "781b1dd506c868252119714ec6ee5b1a289ddaccb64192e64657f2ba6f5ce8dc"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-11-29T17:17:25.165474+00:00",
+  "total": null
+}
