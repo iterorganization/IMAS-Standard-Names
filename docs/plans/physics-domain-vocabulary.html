@@ -24,7 +24,7 @@
 <title>The Physics-Domain Vocabulary Names Physics | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="5">
+<meta name="plan-version" content="6">
 <meta name="plan-modified" content="2026-11-29">
 </head>
 <body>
@@ -48,19 +48,19 @@
 <li>Every tag alias maps to one of the 30 values. A test fails when an alias maps to a value outside them. Planting an alias to <code>core_plasma_physics</code> in a copy makes it fail, and that run's log is committed beside the negative-control log.</li>
 <li>No IDS list remains on any surface. The vocabulary file's domain entries carry none. The domain entries of the published catalog dataset carry no IDS key, rather than an empty one. Nothing in the package reads a per-domain IDS list, and no comment or docstring describes one.</li>
 <li>Validation accepts <code>plasma_state</code> and refuses each of the three removed values by name.</li>
-<li>No file in the package names a removed value, and that includes the standard-name examples resource.</li>
+<li>No file in the package or in its user documentation under <code>docs/</code> names a removed value or states the old count of 32 values. That includes the standard-name examples resource and the style guide. Plans and evidence records describe past state and are excluded.</li>
 <li>The vocabulary contract test pins the new set. Restoring <code>core_plasma_physics</code> in a copy of the vocabulary makes that test fail. The log of that run is committed at <code>docs/evidence/fragments/physics-domain-vocabulary/negative-control.log</code>.</li>
 <li>The whole test suite adds no failure at head against base.</li>
 </ul>
 
 <h2 id="s2">A release candidate carries the vocabulary</h2>
 <section data-reckon="section" data-id="s2" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="standard" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
-<p>imas-codex validates every stored domain against this vocabulary, and its catalog export groups names by domain. It needs a tagged release, not only the editable checkout.</p>
+<p>imas-codex validates every stored domain against this vocabulary, and its catalog export groups names by domain. It needs a tagged release, not only the editable checkout. The release recipe runs only from <code>main</code> in the main checkout, so the coordinating session cuts the tag. A dispatched node verifies the tagged candidate.</p>
 <p><strong>Done when:</strong></p>
 <ul>
-<li>A release candidate newer than <code>v0.12.0rc1</code> is tagged through the repository's release recipe, from the head that carries §1.</li>
+<li>The coordinating session tags a release candidate newer than <code>v0.12.0rc1</code> through the repository's release recipe, from the head that carries §1.</li>
 <li>Its release notes name the rename, the retirement, the merge and the removal of the IDS lists.</li>
-<li>An install of the tagged candidate into a clean environment reports the 30 values of §1. Its output is committed at <code>docs/evidence/fragments/physics-domain-vocabulary/clean-install.log</code>.</li>
+<li>An install of the tagged candidate into a clean environment reports the 30 values of §1. It also reports the version it resolved and the path it imported from, and that path lies outside any checkout. As a control, an install of <code>v0.12.0rc1</code> into a second clean environment reports the old set, including <code>core_plasma_physics</code>. Both outputs are committed at <code>docs/evidence/fragments/physics-domain-vocabulary/clean-install.log</code>.</li>
 </ul>
 
 <section data-reckon="followups" id="followups" class="r-followups">
