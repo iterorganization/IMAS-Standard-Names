@@ -24,8 +24,8 @@
 <title>The Physics-Domain Vocabulary Names Physics | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="3">
-<meta name="plan-modified" content="2026-11-23">
+<meta name="plan-version" content="4">
+<meta name="plan-modified" content="2026-11-29">
 </head>
 <body>
 <main class="plan-doc">
@@ -44,6 +44,7 @@
 <ul>
 <li>The vocabulary file and the generated domain enumeration carry the same 30 values, read in one run. <code>plasma_state</code> is among them. <code>core_plasma_physics</code>, <code>plasma_measurement_diagnostics</code> and <code>computational_workflow</code> are not.</li>
 <li>The descriptions of <code>plasma_state</code>, <code>transport</code> and <code>data_management</code> state the scopes above.</li>
+<li>The descriptions of <code>edge_plasma_physics</code>, <code>divertor_physics</code> and <code>plasma_wall_interactions</code> state disjoint scopes that match the boundary rule. <code>edge_plasma_physics</code> keeps the scrape-off layer and edge plasma. Divertor loci belong to <code>divertor_physics</code> and wall loci to <code>plasma_wall_interactions</code>.</li>
 <li>No domain entry carries an IDS list.</li>
 <li>Validation accepts <code>plasma_state</code> and refuses each of the three removed values by name.</li>
 <li>No file in the package names a removed value, and that includes the standard-name examples resource.</li>
