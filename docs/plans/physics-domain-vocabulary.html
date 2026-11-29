@@ -24,7 +24,7 @@
 <title>The Physics-Domain Vocabulary Names Physics | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="4">
+<meta name="plan-version" content="5">
 <meta name="plan-modified" content="2026-11-29">
 </head>
 <body>
@@ -45,7 +45,8 @@
 <li>The vocabulary file and the generated domain enumeration carry the same 30 values, read in one run. <code>plasma_state</code> is among them. <code>core_plasma_physics</code>, <code>plasma_measurement_diagnostics</code> and <code>computational_workflow</code> are not.</li>
 <li>The descriptions of <code>plasma_state</code>, <code>transport</code> and <code>data_management</code> state the scopes above.</li>
 <li>The descriptions of <code>edge_plasma_physics</code>, <code>divertor_physics</code> and <code>plasma_wall_interactions</code> state disjoint scopes that match the boundary rule. <code>edge_plasma_physics</code> keeps the scrape-off layer and edge plasma. Divertor loci belong to <code>divertor_physics</code> and wall loci to <code>plasma_wall_interactions</code>.</li>
-<li>No domain entry carries an IDS list.</li>
+<li>Every tag alias maps to one of the 30 values. A test fails when an alias maps to a value outside them. Planting an alias to <code>core_plasma_physics</code> in a copy makes it fail, and that run's log is committed beside the negative-control log.</li>
+<li>No IDS list remains on any surface. The vocabulary file's domain entries carry none. The domain entries of the published catalog dataset carry no IDS key, rather than an empty one. Nothing in the package reads a per-domain IDS list, and no comment or docstring describes one.</li>
 <li>Validation accepts <code>plasma_state</code> and refuses each of the three removed values by name.</li>
 <li>No file in the package names a removed value, and that includes the standard-name examples resource.</li>
 <li>The vocabulary contract test pins the new set. Restoring <code>core_plasma_physics</code> in a copy of the vocabulary makes that test fail. The log of that run is committed at <code>docs/evidence/fragments/physics-domain-vocabulary/negative-control.log</code>.</li>
