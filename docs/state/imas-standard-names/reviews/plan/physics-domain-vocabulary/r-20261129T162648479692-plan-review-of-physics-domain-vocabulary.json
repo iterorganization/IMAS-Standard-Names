@@ -1,0 +1,90 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-11-29T16:39:38.843Z",
+  "dispatched_at": "2026-11-29T16:33:22Z",
+  "findings": [
+    {
+      "anchor": "imas_standard_names/grammar/vocabularies/physics_domains.yml:279",
+      "id": "reuse_search-1",
+      "reason": "\u00a71 must add a done-when (or extend the contract test) that `TAG_TO_PHYSICS_DOMAIN` carries no removed target, or the retirement ships a dangling alias the plan currently declares impossible.",
+      "text": "the `tag_aliases` block still targets two values the plan removes: `core-physics: core_plasma_physics` (line 279) and `utilities: computational_workflow` (line 300). `render_tag_module` emits these verbatim into `grammar/tag_types.py` as `TAG_TO_PHYSICS_DOMAIN` (generate.py:887-891), so without repointing them to `plasma_state` and `data_management` the generated module maps tag names to domain values absent from `PHYSICS_DOMAINS`; no test asserts `TAG_TO_PHYSICS_DOMAIN` values are members of the enum (grep of tests/ shows none), so the drift is silent and \u00a71's \"same 30 values\" gate does not see it",
+      "type": "reuse_search",
+      "would_change": true
+    },
+    {
+      "anchor": "imas_standard_names/catalog/dataset.py:1337",
+      "id": "duplicate_owner-1",
+      "reason": "the plan must decide the published endpoint too (retire the `ids` key from the dataset vocabulary, or state it publishes empty) and delete the dead `ids_mapping` field, otherwise \"no IDS list\" is true of the YAML and false of the package's published and internal surface.",
+      "text": "the per-domain IDS list the plan drops is not dead data: `build_site_dataset` publishes `physics_domains[].ids` at dataset.py:1332-1340 from the same YAML, so \"No domain entry carries an IDS list\" empties the published field for every domain with no retirement stated, and any consumer of the catalog JSON sees the array vanish silently. The same IDS data also has a second, now-unused code owner at `grammar_codegen/physics_domain_spec.py:25` (`ids_mapping`, loaded at lines 44-54, never read by codegen or anywhere else) plus the loader docstring `\"\"\"... optional list of associated IMAS IDS names.\"\"\"` and the YAML header comment at `vocabularies/physics_domains.yml:3-4`, all of which keep naming the concept the plan retires",
+      "type": "duplicate_owner",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "82ca0aff5fd0e25b31904c146bf105ce4ddbaca9",
+  "plan_fingerprint": "bbb1d9decbdaa905bb88905bc9d00d2493798d644d212080a6760d23cb54863d",
+  "plan_slug": "physics-domain-vocabulary",
+  "plan_version": 4,
+  "project": "imas-standard-names",
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "0e5663d204e958ae9310bf7f2fe9209c5f8d5d63",
+      "commit_basis": "edit",
+      "finding": "reuse_search-1",
+      "note": "\u00a71 done-when now requires every tag alias to map to one of the 30 values, with a test that fails on a planted alias to core_plasma_physics (0e5663d)",
+      "reason": "",
+      "when": "2026-11-29T17:05:22.218746+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "0e5663d204e958ae9310bf7f2fe9209c5f8d5d63",
+      "commit_basis": "edit",
+      "finding": "duplicate_owner-1",
+      "note": "\u00a71 done-when now requires no IDS list on any surface: none in the vocabulary file, no IDS key on the published dataset's domain entries, no reader or docstring of a per-domain IDS list (0e5663d)",
+      "reason": "",
+      "when": "2026-11-29T17:05:23.715099+00:00"
+    }
+  ],
+  "responses": {
+    "duplicate_owner-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "0e5663d204e958ae9310bf7f2fe9209c5f8d5d63",
+      "commit_basis": "edit",
+      "note": "\u00a71 done-when now requires no IDS list on any surface: none in the vocabulary file, no IDS key on the published dataset's domain entries, no reader or docstring of a per-domain IDS list (0e5663d)",
+      "reason": "",
+      "when": "2026-11-29T17:05:23.715099+00:00"
+    },
+    "reuse_search-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "0e5663d204e958ae9310bf7f2fe9209c5f8d5d63",
+      "commit_basis": "edit",
+      "note": "\u00a71 done-when now requires every tag alias to map to one of the 30 values, with a test that fails on a planted alias to core_plasma_physics (0e5663d)",
+      "reason": "",
+      "when": "2026-11-29T17:05:22.218746+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/.config/reckon/crew/reviews/imas-standard-names/plan-physics-domain-vocabulary.v4.json",
+  "review_run_id": "r-20261129T162648479692-plan-review-of-physics-domain-vocabulary",
+  "reviewed_blob_sha": "a417f8d700c509ac43d3fc8a3f13c78e5676d55f",
+  "rubric": "design",
+  "rubric_items": {
+    "deep_module": "pass \u2014 the whole change is a source-vocabulary edit hidden behind one loader (`PhysicsDomainSpec.load`, which parses/normalises the YAML into domains, descriptions, categories, aliases) and one renderer (`render_tag_module`, which emits the enum, the descriptions map, the ordered tuple and the alias map); no new surface is proposed, so the complexity stays behind the interface that already holds it.",
+    "duplicate_owner": "a finding \u2014 the physics-domain vocabulary is parsed by two independent loaders (`grammar_codegen/physics_domain_spec.py` and `catalog/dataset.py` via `vocab_loaders._load_yaml`), and the per-domain IDS list the plan removes is published by `catalog/dataset.py:1337`, so removing it from the YAML silently empties a published field.",
+    "interface_budget": "pass \u2014 public_definitions 0, cli_options 0, mcp_views 0, refusal_families 0; the only public surface the plan's sections touch is the `PhysicsDomain` enum, which \u00a71 shrinks from 32 to 30 values and names in its own text every value it retires (`plasma_measurement_diagnostics`), merges (`computational_workflow` \u2192 `data_management`) and renames (`core_plasma_physics` \u2192 `plasma_state`), so no addition goes unaccounted.",
+    "reuse_search": "a finding \u2014 the endpoint is reachable by extending the existing `physics_domains.yml` \u2192 `grammar_codegen/physics_domain_spec.py` (`PhysicsDomainSpec.load`) \u2192 `grammar_codegen/generate.py` (`render_tag_module`) \u2192 `grammar/tag_types.py` (`PhysicsDomain`) pipeline, but two existing consumers of the domain-name set \u2014 the `tag_aliases` table rendered into `TAG_TO_PHYSICS_DOMAIN`, and the published catalog vocabulary \u2014 are not accounted for.",
+    "thin_wrapper": "pass \u2014 the plan proposes no wrapper or adapter layer; the endpoint edits the authoritative vocabulary file and regenerates through the existing codegen step, so there is no added layer over existing machinery to justify."
+  },
+  "section_digests": {
+    "_document": "9ff054e9103e57c6592f2d218705a71b33f18350ac9343a5033ecb50d6ac679a",
+    "s1": "5c5c5f97cd647f405b3f330fe276539792b1bd21639535dbf189162af285943e",
+    "s2": "781b1dd506c868252119714ec6ee5b1a289ddaccb64192e64657f2ba6f5ce8dc"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-11-29T16:46:11.284235+00:00",
+  "total": null
+}
