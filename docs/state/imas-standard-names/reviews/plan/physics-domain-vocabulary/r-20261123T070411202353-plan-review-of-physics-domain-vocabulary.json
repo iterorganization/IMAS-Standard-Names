@@ -17,7 +17,30 @@
   "plan_slug": "physics-domain-vocabulary",
   "plan_version": 3,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "9f5b7638e3481db483dfc33b3f32cf3596a74c35",
+      "commit_basis": "edit",
+      "finding": "reasoning-1",
+      "note": "\u00a71 now narrows edge_plasma_physics, divertor_physics and plasma_wall_interactions to disjoint scopes matching the boundary rule: edge_plasma_physics keeps the scrape-off layer and edge plasma, and divertor and wall loci belong to their own domains",
+      "reason": "",
+      "when": "2026-11-29T15:23:31.163288+00:00"
+    }
+  ],
+  "responses": {
+    "reasoning-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "9f5b7638e3481db483dfc33b3f32cf3596a74c35",
+      "commit_basis": "edit",
+      "note": "\u00a71 now narrows edge_plasma_physics, divertor_physics and plasma_wall_interactions to disjoint scopes matching the boundary rule: edge_plasma_physics keeps the scrape-off layer and edge plasma, and divertor and wall loci belong to their own domains",
+      "reason": "",
+      "when": "2026-11-29T15:23:31.163288+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261123T070411202353-plan-review-of-physics-domain-vocabulary.json",
   "review_run_id": "r-20261123T070411202353-plan-review-of-physics-domain-vocabulary",
   "reviewed_blob_sha": "b75897a1e6c28da1c87e89b931ae038b5df6cfad",
   "rubric": "content",
