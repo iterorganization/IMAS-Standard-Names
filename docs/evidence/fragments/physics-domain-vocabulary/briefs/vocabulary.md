@@ -16,7 +16,7 @@ done-when is the measure. This brief adds the reuse map from the design review
 | Published dataset | `imas_standard_names/catalog/dataset.py` (`build_site_dataset`, lines 1332-1340) | Its domain entries carry no `ids` key, rather than an empty list. Update `tests/catalog/test_dataset.py` to match. |
 | Examples resource | `imas_standard_names/resources/standard_name_examples/core_plasma_physics.yml` | Rename it for `plasma_state`, and change its `physics_domain` values. |
 | Model docstrings | `imas_standard_names/models.py` (lines 16 and 24) | Example values change to `plasma_state`. |
-| User documentation | `docs/development/style-guide.md:147` ("32 values, e.g., `core_plasma_physics`"), `docs/schema.md:27`, `docs/schema_tool_redesign.md:54` | State 30 values and use a live value. Leave `docs/plans/` and `docs/evidence/` alone: they record past state. |
+| User documentation | `docs/development/style-guide.md:147` ("32 values, e.g., `core_plasma_physics`"), `docs/schema.md:27`, `docs/schema_tool_redesign.md:54` | State 30 values and use a live value. Leave exactly these alone, because they record past state: `docs/plans/`, `docs/evidence/`, `docs/archive/` and `docs/catalog-expert-review-remediation.html`. Sweep every other file under `docs/`. |
 | Tests | 22 test files name a removed value. Find them with `grep -ln "core_plasma_physics\|computational_workflow\|plasma_measurement_diagnostics" tests/*.py tests/*/*.py` | Change each to the live value. Do not delete a test to make it pass. |
 
 The vocabulary contract test that pins the set is the place to add the two checks:
