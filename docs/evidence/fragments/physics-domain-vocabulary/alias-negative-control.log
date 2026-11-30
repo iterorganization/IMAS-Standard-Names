@@ -1,4 +1,4 @@
-# revision: 5bfe8296dc730f38db5bb1b20373d403b3e47477 (base) with a tag alias planted in a scratch copy
+# revision: 7eaf707f978fc62e057324e9ca470d14eacb5c1d with a tag alias planted in a scratch copy of that head, which carries these checks
 # tree: /tmp/reckon-crew-scratch/r-20261129T201451687241-physics-domain-vocabulary-s1/neg2-OXvm
 # cwd: /tmp/reckon-crew-scratch/r-20261129T201451687241-physics-domain-vocabulary-s1/neg2-OXvm
 # command: /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q tests/test_physics_domain_field.py::test_every_tag_alias_targets_a_live_physics_domain
