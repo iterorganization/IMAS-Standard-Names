@@ -271,6 +271,27 @@ segments:
     optional: true
     vocabulary: subjects
     description: "Particle species or plasma entity"
+  - id: charge_class
+    optional: true
+    vocabulary: charge_classes
+    description: >
+      Charge class of a single species subject — whether the name counts the
+      ions or the neutral particles of that species. Single-token closed
+      segment, rendered IMMEDIATELY AFTER the subject because it qualifies the
+      species itself, before any state refinement:
+      <population>_<subject>_<charge_class>_<state>_<channel>_<base>.
+      ion = the ions of that species, summed over every positive charge state,
+      with neutral excluded (beryllium_ion_density is the density of beryllium
+      ions of every charge state, excluding neutral beryllium); neutral = the
+      neutral particles of that species, atoms and molecules, with ions
+      excluded (deuterium_neutral_density is the density of neutral deuterium,
+      excluding deuterium ions). It is a separate part of the parse, not a
+      compound subject token: the subject stays the species, so the two
+      charge-class variants of one species group together. Valid on the
+      fusion-fuel, hydrogenic and impurity-element subjects; the bare species
+      subject remains parseable, and reaction pairs, singly-classed subjects
+      (alpha_particle, ion, neutral, electron) and non-species entities gain
+      neither charge class.
   - id: state
     optional: true
     vocabulary: states
@@ -466,6 +487,9 @@ vocabularies:
   coordinate_axes: !include vocabularies/coordinate_axes.yml
   section_planes: !include vocabularies/section_planes.yml
   subjects: !include vocabularies/subjects.yml
+  # charge_class: states, for one species, whether the name counts the ions
+  # or the neutrals. Renders immediately after the subject.
+  charge_classes: !include vocabularies/charge_classes.yml
   states: !include vocabularies/states.yml
   # Orthogonal single-token modifiers compose independently of the subject.
   populations: !include vocabularies/populations.yml

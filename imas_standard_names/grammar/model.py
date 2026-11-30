@@ -47,6 +47,7 @@ from imas_standard_names.grammar.model_types import (
     BinaryOperator,
     Channel,
     ChannelQualifier,
+    ChargeClass,
     Component,
     Coordinate,
     Decomposition,
@@ -126,6 +127,36 @@ _GEOMETRY_REPRESENTATION_BASES: dict[str, frozenset[str]] = {
 _AGGREGATION_VALUES: frozenset[str] = frozenset(a.value for a in Aggregation)
 _POPULATION_VALUES: frozenset[str] = frozenset(p.value for p in Population)
 _STATE_VALUES: frozenset[str] = frozenset(s.value for s in State)
+_CHARGE_CLASS_VALUES: frozenset[str] = frozenset(c.value for c in ChargeClass)
+# Species subjects that admit a charge class. Every fusion-fuel isotope and
+# impurity element states, when named, whether the quantity counts the ions or
+# the neutrals; hydrogenic (the hydrogen isotopes taken together) gains both.
+# Reaction pairs (deuterium_tritium, …), subjects already of one charge class
+# (alpha_particle, ion, neutral, electron, neutron) and non-species entities
+# gain neither.
+_CHARGE_CLASS_SUBJECTS: frozenset[str] = frozenset(
+    {
+        "hydrogen",
+        "hydrogenic",
+        "deuterium",
+        "tritium",
+        "helium",
+        "helium_3",
+        "helium_4",
+        "carbon",
+        "nitrogen",
+        "neon",
+        "argon",
+        "boron",
+        "beryllium",
+        "tungsten",
+        "iron",
+        "lithium",
+        "oxygen",
+        "krypton",
+        "xenon",
+    }
+)
 _ORBIT_VALUES: frozenset[str] = frozenset(o.value for o in Orbit)
 _SECTION_PLANE_VALUES: frozenset[str] = frozenset(p.value for p in SectionPlane)
 _GEOMETRY_REPRESENTATION_VALUES: frozenset[str] = frozenset(
@@ -568,6 +599,7 @@ def _ir_to_model_dict(ir: StandardNameIR) -> dict[str, str]:
         else:
             # physical_base: fold uncategorized qualifiers back as prefix
             subject = None
+            charge_class = None
             device = None
             transformation_token = None
             aggregation = None
@@ -642,6 +674,20 @@ def _ir_to_model_dict(ir: StandardNameIR) -> dict[str, str]:
                     # (no following subject) it falls through to the subject
                     # branch below (deuterium_tritium_density).
                     segment_qualifiers.append(q.token)
+                elif q.token in _CHARGE_CLASS_VALUES and subject is not None:
+                    # ion/neutral are also species subjects (ion_density,
+                    # neutral_density). When a species subject precedes the
+                    # token, it is the charge class of that species:
+                    # beryllium_ion_density -> subject=beryllium,
+                    # charge_class=ion.
+                    if charge_class is not None:
+                        msg = (
+                            f"Two 'charge_class' tokens ('{charge_class}' and "
+                            f"'{q.token}') cannot stack in a single name; the "
+                            f"charge_class segment admits at most one token."
+                        )
+                        raise ValueError(msg)
+                    charge_class = q.token
                 elif q.token in _SUBJECT_VALUES:
                     if subject is not None:
                         msg = (
@@ -732,6 +778,8 @@ def _ir_to_model_dict(ir: StandardNameIR) -> dict[str, str]:
                 d["population"] = population
             if subject:
                 d["subject"] = subject
+            if charge_class:
+                d["charge_class"] = charge_class
             if state:
                 d["state"] = state
             if device:
@@ -1004,6 +1052,7 @@ def _model_to_ir(model: StandardName) -> StandardNameIR:
                 model.channel_qualifier,
                 model.qualifier,
                 model.state,
+                model.charge_class,
             )
             # A base-modifying bare prefix is outermost within the base
             # expression: <transform>_<subject>_<base>.
@@ -1095,6 +1144,7 @@ def _decompose_physical_base(
     channel_qualifier: ChannelQualifier | None = None,
     segment_qualifiers: tuple[QualifierToken, ...] = (),
     state: State | None = None,
+    charge_class: ChargeClass | None = None,
 ) -> tuple[QuantityOrCarrier, list[Qualifier]]:
     """Decompose a physical_base string into IR base + qualifiers.
 
@@ -1149,6 +1199,11 @@ def _decompose_physical_base(
         qualifiers.append(Qualifier(token=_value_of(population)))
     if subject:
         qualifiers.append(Qualifier(token=_value_of(subject)))
+    if charge_class:
+        # The charge class refines the species itself, so it renders
+        # immediately after the subject and before any state:
+        # <population>_<subject>_<charge_class>_<state>_<base>.
+        qualifiers.append(Qualifier(token=_value_of(charge_class)))
     if state:
         # State binds tighter than the species block — rendered immediately
         # after the subject, before the legacy device prefix and the
@@ -1210,6 +1265,12 @@ class StandardName(BaseModel):
     orbit: Orbit | None = None
     population: Population | None = None
     subject: Subject | None = None
+    # Charge class: single-token species-refinement segment stating whether the
+    # name counts the ions or the neutrals of the subject species (ion,
+    # neutral). Renders immediately AFTER the subject and BEFORE any state
+    # refinement: <population>_<subject>_<charge_class>_<state>_<base>
+    # (beryllium_ion_density, deuterium_neutral_density).
+    charge_class: ChargeClass | None = None
     # State: single-token subject-refinement segment (charge_state on ions,
     # internal_state on neutrals). Binds tighter than population — renders
     # immediately AFTER the subject: <population>_<subject>_<state>_<base>.
@@ -1332,6 +1393,27 @@ class StandardName(BaseModel):
         if self.position_value is not None and self.position is None:
             msg = "position_value can only be set when position is set"
             raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _check_charge_class_requires_eligible_subject(self) -> StandardName:
+        if self.charge_class is None:
+            return self
+        subject_tok = self.subject.value if self.subject is not None else None
+        if subject_tok is None:
+            raise ValueError(
+                f"charge class '{self.charge_class.value}' requires a species "
+                "subject — it states whether a species is counted as ions or "
+                "neutrals (e.g. beryllium_ion_density)"
+            )
+        if subject_tok not in _CHARGE_CLASS_SUBJECTS:
+            raise ValueError(
+                f"charge class '{self.charge_class.value}' is not valid on "
+                f"subject '{subject_tok}': it applies to fusion-fuel, "
+                "hydrogenic and impurity-element species only (not to "
+                "reaction pairs, singly-classed subjects such as "
+                "alpha_particle/ion/neutral/electron, or non-species entities)"
+            )
         return self
 
     @model_validator(mode="after")

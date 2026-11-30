@@ -118,6 +118,11 @@ class Subject(StrEnum):
     LITHIUM_6 = "lithium_6"
 
 
+class ChargeClass(StrEnum):
+    ION = "ion"
+    NEUTRAL = "neutral"
+
+
 class State(StrEnum):
     CHARGE_STATE = "charge_state"
     INTERNAL_STATE = "internal_state"
@@ -797,6 +802,7 @@ __all__ = [
     "Coordinate",
     "SectionPlane",
     "Subject",
+    "ChargeClass",
     "State",
     "Population",
     "Orbit",
