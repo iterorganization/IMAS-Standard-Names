@@ -24,7 +24,7 @@
 <title>The Physics-Domain Vocabulary Names Physics | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="17">
+<meta name="plan-version" content="18">
 <meta name="plan-modified" content="2026-11-30">
 </head>
 <body>
@@ -96,6 +96,9 @@
 </div>
 <div class="r-comment" data-section="s1" data-id="c-run-r-20261130T022645963816-review-of-physics-domain-vocabulary-s1-7b99c5ea10f4" data-who="reckon-build" data-when="2026-11-30T02:33:45.501Z">
     <div class="r-comment-body"><p>Reviewed delta 77cd972..7b99c5e (commits 6b99863, 571a0e8, ec1d73d, 7b99c5e): the prior review's three findings are closed — the general domain description rewritten in both surfaces, a real no-ids-key test added at tests/catalog/test_dataset.py:1488 with a matching red mutation log, and the two corrected control-log headers; scores 19/15/19/18/19/20 for goal_fidelity/evidence/scope_discipline/durability/fit/reuse, with one non-blocking provenance mislabel on the no-ids control-log header.</p></div>
+</div>
+<div class="r-comment" data-section="s1" data-id="c-run-r-20261129T201451687241-physics-domain-vocabulary-s1" data-who="reckon-build" data-when="2026-11-30T02:26:00Z">
+    <div class="r-comment-body"><p>The vocabulary carries 30 values in both the YAML and the generated enum — plasma_state in, core_plasma_physics/plasma_measurement_diagnostics/computational_workflow out, every IDS list gone, descriptions stating the ruled scopes, the general domain described by physics rather than storage — with no added suite failures at head against base, and three committed mutation logs showing the set-pin, alias and no-ids checks each fail on a regressed copy.</p></div>
 </div>
 <div class="r-comment" data-section="s3" data-id="c-run-r-20261130T021926927226-review-of-physics-domain-vocabulary-s3-c465192bbb3d" data-who="reckon-build" data-when="2026-11-30T02:28:53.703Z">
     <div class="r-comment-body"><p>Reviewed c465192 against base e8cd6c1 and scored goal_fidelity 19, evidence 18, scope_discipline 16, durability 19, fit 19, reuse 20 (total 111), with 0 added failures and two non-blocking findings (the grammar-terms.log head arm pins no revision sha; the source manifest overstates standard_terms() coverage of the physical base).</p></div>
