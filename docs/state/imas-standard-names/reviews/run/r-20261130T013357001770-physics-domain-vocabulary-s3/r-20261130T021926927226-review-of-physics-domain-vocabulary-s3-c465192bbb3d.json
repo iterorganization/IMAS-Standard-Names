@@ -1,0 +1,68 @@
+{
+  "absent": [],
+  "absent_items": [],
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "call_site_count": 8,
+  "call_sites": [
+    "imas_standard_names/grammar/parser.py:161",
+    "imas_standard_names/grammar/parser.py:163",
+    "imas_standard_names/models.py:138",
+    "imas_standard_names/grammar/terms.py:49",
+    "imas_standard_names/grammar/context.py:880",
+    "imas_standard_names/grammar/constants.py:65",
+    "imas_standard_names/catalog/dataset.py:1241",
+    "imas_standard_names/validation/semantic.py:531"
+  ],
+  "completed_at": "2026-11-30T02:28:53.703Z",
+  "dispatched_at": "2026-11-30T02:20:05Z",
+  "findings": [
+    {
+      "file": "docs/evidence/fragments/physics-domain-vocabulary/grammar-terms.log",
+      "line": "3",
+      "severity": "non-blocking",
+      "text": "non-blocking: the head arm's header records no revision sha, so the six ACCEPTED lines cannot be tied to the committed tree from the evidence alone; the definitions in the log do match the committed YAML, so this is provenance rather than correctness."
+    },
+    {
+      "file": "/home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T013357001770-physics-domain-vocabulary-s3/manifest.md",
+      "line": "20",
+      "severity": "non-blocking",
+      "text": "non-blocking: the manifest says the three definitions are what standard_terms() returns, but that accessor covers only loci and geometry carriers (imas_standard_names/grammar/terms.py:47-70) and the log itself records \"TERM flux_expansion_factor present=False\"; the committed evidence fragment states the split correctly."
+    }
+  ],
+  "item_aggregate": 6,
+  "item_verdicts": {
+    "call_sites": "verified 8 production call site(s)",
+    "diff": "read commit by commit against e8cd6c1: e00fb64 registers the three terms and adds tests/grammar/test_effective_boundary_and_flux_expansion_terms.py, 05aee60 and c465192 add only the evidence logs and the evidence fragment, and the 707 added lines touch nothing outside section 3's terms.",
+    "done_when": "the done_when's measure is the six-spelling base/head arm, the unchanged-spelling arm, the mutation control and a suite pair; docs/evidence/fragments/physics-domain-vocabulary/grammar-terms.log records 6/6 REFUSED at base and 6/6 ACCEPTED round_trip=True at head ending EXIT=0, records the two existing spellings resolving to identical base and locus tokens and minimum_safety_factor still REFUSED as a locus, and grammar-terms-negative-control.log runs one mutation arm per term ending in \"1 failed, 13 passed\" EXIT=1, \"2 failed, 12 passed\" EXIT=1 and \"3 failed, 11 passed\" EXIT=1.",
+    "goal": "the node's goal is that the grammar gains effective_plasma_boundary, safety_factor_minimum_position and flux_expansion_factor with their ruled definitions; imas_standard_names/grammar/vocabularies/locus_registry.yml:594 and :807 add the two position loci and imas_standard_names/grammar/vocabularies/physical_bases.yml:205 adds the base, each carrying the plan's definition.",
+    "manifest": "read; it states status complete, names c465192 as head with 2448 passed and EXIT=0 at head against 2 failed, 2432 passed and EXIT=1 at base, attributes both base failures to a git-archive tree with no .git (the control log records \"2 passed\" EXIT=0), and lists the three suite log paths plus the negative-control log.",
+    "write_paths": "the node declared only the evidence fragment and the figure directory, and six of the seven changed paths (the two vocabularies, generated model_types.py, the new test, both logs) sit outside that declaration although each is what plan section 3's done-when directs."
+  },
+  "justifications": {
+    "durability": "tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:52 indexes the registry by the literal token and :112 requires ParseError for minimum_safety_factor as a locus, and the committed mutation arms show all three reddening when the term is deleted; the definition assertions at :55 and :64 compare against independent literals rather than against a value the test handed in.",
+    "evidence": "docs/evidence/fragments/physics-domain-vocabulary/grammar-terms.log ends in a bare EXIT=0 line carrying both arms, but its head header names no head sha, only \"e8cd6c1 + the worktree vocabulary change under test\", so the accepted arm cannot be pinned to a revision from the log alone.",
+    "fit": "the new entry restates its neighbours' aliases/kind/definition shape at imas_standard_names/grammar/vocabularies/physical_bases.yml:205 beside flux_limiter_coefficient, and no token, symbol or comment carries a plan label or ticket reference.",
+    "goal_fidelity": "both loci declare type position with allowed_relations [at, of] at imas_standard_names/grammar/vocabularies/locus_registry.yml:594 and :807, and the base declares kind scalar with the ruled outboard-midplane-over-location definition at imas_standard_names/grammar/vocabularies/physical_bases.yml:205.",
+    "reuse": "the change extends the existing vocabulary owners rather than forking them, since locus_registry.yml and physical_bases.yml are the registries the parser already reads, and a search for an existing flux-expansion base or locus found only the live two-locus name ratio_of_poloidal_magnetic_field_at_outboard_midplane_separatrix_to_poloidal_magnetic_field_at_strike_point, which the definition references rather than duplicates.",
+    "scope_discipline": "every added line serves plan section 3 and nothing else, but the manifest's declared paths named only docs/evidence and docs/figures, so imas_standard_names/grammar/vocabularies/physical_bases.yml:205 and the other five source and test paths were written outside the declaration."
+  },
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the node's goal is that the grammar gains effective_plasma_boundary, safety_factor_minimum_position and flux_expansion_factor with their ruled definitions; imas_standard_names/grammar/vocabularies/locus_registry.yml:594 and :807 add the two position loci and imas_standard_names/grammar/vocabularies/physical_bases.yml:205 adds the base, each carrying the plan's definition.\nVERDICT done_when: the done_when's measure is the six-spelling base/head arm, the unchanged-spelling arm, the mutation control and a suite pair; docs/evidence/fragments/physics-domain-vocabulary/grammar-terms.log records 6/6 REFUSED at base and 6/6 ACCEPTED round_trip=True at head ending EXIT=0, records the two existing spellings resolving to identical base and locus tokens and minimum_safety_factor still REFUSED as a locus, and grammar-terms-negative-control.log runs one mutation arm per term ending in \"1 failed, 13 passed\" EXIT=1, \"2 failed, 12 passed\" EXIT=1 and \"3 failed, 11 passed\" EXIT=1.\nVERDICT write_paths: the node declared only the evidence fragment and the figure directory, and six of the seven changed paths (the two vocabularies, generated model_types.py, the new test, both logs) sit outside that declaration although each is what plan section 3's done-when directs.\nVERDICT manifest: read; it states status complete, names c465192 as head with 2448 passed and EXIT=0 at head against 2 failed, 2432 passed and EXIT=1 at base, attributes both base failures to a git-archive tree with no .git (the control log records \"2 passed\" EXIT=0), and lists the three suite log paths plus the negative-control log.\nVERDICT diff: read commit by commit against e8cd6c1: e00fb64 registers the three terms and adds tests/grammar/test_effective_boundary_and_flux_expansion_terms.py, 05aee60 and c465192 add only the evidence logs and the evidence fragment, and the 707 added lines touch nothing outside section 3's terms.\nCALL_SITES: imas_standard_names/grammar/parser.py:161, imas_standard_names/grammar/parser.py:163, imas_standard_names/models.py:138, imas_standard_names/grammar/terms.py:49, imas_standard_names/grammar/context.py:880, imas_standard_names/grammar/constants.py:65, imas_standard_names/catalog/dataset.py:1241, imas_standard_names/validation/semantic.py:531\nSCORE goal_fidelity: 19\nJUSTIFICATION goal_fidelity: both loci declare type position with allowed_relations [at, of] at imas_standard_names/grammar/vocabularies/locus_registry.yml:594 and :807, and the base declares kind scalar with the ruled outboard-midplane-over-location definition at imas_standard_names/grammar/vocabularies/physical_bases.yml:205.\nSCORE evidence: 18\nJUSTIFICATION evidence: docs/evidence/fragments/physics-domain-vocabulary/grammar-terms.log ends in a bare EXIT=0 line carrying both arms, but its head header names no head sha, only \"e8cd6c1 + the worktree vocabulary change under test\", so the accepted arm cannot be pinned to a revision from the log alone.\nSCORE scope_discipline: 16\nJUSTIFICATION scope_discipline: every added line serves plan section 3 and nothing else, but the manifest's declared paths named only docs/evidence and docs/figures, so imas_standard_names/grammar/vocabularies/physical_bases.yml:205 and the other five source and test paths were written outside the declaration.\nSCORE durability: 19\nJUSTIFICATION durability: tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:52 indexes the registry by the literal token and :112 requires ParseError for minimum_safety_factor as a locus, and the committed mutation arms show all three reddening when the term is deleted; the definition assertions at :55 and :64 compare against independent literals rather than against a value the test handed in.\nSCORE fit: 19\nJUSTIFICATION fit: the new entry restates its neighbours' aliases/kind/definition shape at imas_standard_names/grammar/vocabularies/physical_bases.yml:205 beside flux_limiter_coefficient, and no token, symbol or comment carries a plan label or ticket reference.\nSCORE reuse: 20\nJUSTIFICATION reuse: the change extends the existing vocabulary owners rather than forking them, since locus_registry.yml and physical_bases.yml are the registries the parser already reads, and a search for an existing flux-expansion base or locus found only the live two-locus name ratio_of_poloidal_magnetic_field_at_outboard_midplane_separatrix_to_poloidal_magnetic_field_at_strike_point, which the definition references rather than duplicates.\nFINDING docs/evidence/fragments/physics-domain-vocabulary/grammar-terms.log:3 non-blocking: the head arm's header records no revision sha, so the six ACCEPTED lines cannot be tied to the committed tree from the evidence alone; the definitions in the log do match the committed YAML, so this is provenance rather than correctness.\nFINDING /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T013357001770-physics-domain-vocabulary-s3/manifest.md:20 non-blocking: the manifest says the three definitions are what standard_terms() returns, but that accessor covers only loci and geometry carriers (imas_standard_names/grammar/terms.py:47-70) and the log itself records \"TERM flux_expansion_factor present=False\"; the committed evidence fragment states the split correctly.",
+  "review_run_id": "r-20261130T021926927226-review-of-physics-domain-vocabulary-s3-c465192bbb3d",
+  "reviewed_base_sha": "e8cd6c13b635713a87a1582d4eccfcefb4200f8b",
+  "reviewed_head_sha": "c465192bbb3dbd975ba4fdf01f61fbdaf4ff0398",
+  "reviewed_run_id": "r-20261130T013357001770-physics-domain-vocabulary-s3",
+  "scores": {
+    "durability": 19,
+    "evidence": 18,
+    "fit": 19,
+    "goal_fidelity": 19,
+    "reuse": 20,
+    "scope_discipline": 16
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-11-30T02:29:02.842881+00:00",
+  "total": 111
+}
