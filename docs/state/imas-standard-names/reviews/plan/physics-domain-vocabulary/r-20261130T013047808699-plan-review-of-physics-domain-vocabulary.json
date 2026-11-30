@@ -1,0 +1,51 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-11-30T01:35:39.976Z",
+  "dispatched_at": "2026-11-30T01:31:13Z",
+  "findings": [
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:63",
+      "id": "evidence_paths-1",
+      "reason": "the node's produced evidence set (one combined log or two separate files) depends on resolving which measurement lives where, and an ambiguous path yields evidence a reader cannot open.",
+      "text": "line 63 commits the strict-parse results of the tagged candidate and its control to docs/evidence/fragments/physics-domain-vocabulary/clean-install.log \"beside the domain-value check\", while line 64 commits the domain-value results to that same clean-install.log; two distinct measurements share one path and the file that is \"beside\" the domain-value check is never named, so a later reader cannot tell which file holds the domain-value check",
+      "type": "evidence_paths",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:48",
+      "id": "evidence_paths-2",
+      "reason": "a required evidence artifact with no path cannot be committed to a known location or opened in review, so the done-when must name the file it is checked against.",
+      "text": "the alias-plant negative-control run's log is required \"committed beside the negative-control log\", which names a directory relation and a sibling artifact but no filename, so this done-when names no path a later reader can open",
+      "type": "evidence_paths",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "6eac1bf9719e2a82af3174a5eba17e505100bc4d",
+  "plan_fingerprint": "bd967ad06983d77510f595df3ad48221a880befd1a2d0c8a5cfdc1e661894a0d",
+  "plan_slug": "physics-domain-vocabulary",
+  "plan_version": 11,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261130T013047808699-plan-review-of-physics-domain-vocabulary",
+  "reviewed_blob_sha": "914c03e4e446c646b62caab0ac73bf84814bda07",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 docs/schema.md, docs/schema_tool_redesign.md, docs/development/style-guide.md, docs/catalog-expert-review-remediation.html, docs/plans, docs/evidence, docs/archive and v0.12.0rc1 all resolve; imas-codex:sn-case-file-generation#s5 (id=\"s5\") and imas-codex:domains-follow-the-physics resolve; the three loci the plan calls already-registered (pedestal_top, geometric_axis, x_point) are present in locus_registry.yml; the cited live ratio name parses strictly and round-trips.",
+    "done_when": "pass \u2014 each of the three sections names a measurable done-when with a declared negative control: s1 plants an alias and restores core_plasma_physics, s2 controls against a v0.12.0rc1 install, s3 removes a term; each measure can fail.",
+    "evidence_paths": "a finding \u2014 two done-when bullets in s2 assign distinct measurement sets to one log path (clean-install.log) while also pointing to a \"beside\" file that is never named, and s1's alias-run log names a directory relation rather than a path.",
+    "naming": "pass \u2014 the plan carries no plan labels, stage names, ticket numbers or version tags into the vocabulary values or term spellings; f-pdv-001 is a plan artifact, and no symbol or comment is claimed to need a tracker entry.",
+    "reasoning": "pass \u2014 the stated root cause (domains inherited from IDS paths, not judged from the quantity) matches its own evidence (1,042 names group by IDS; re-read 587/310/145 by physics); the endpoint is checkable (30 values, alias mapping, descriptions, negative-control logs, clean install) and every measure can fail; the sections name surfaces and measurable outcomes, not a code path, step sequence, formula or function to extend.",
+    "single_goal": "pass \u2014 s1 is the vocabulary change, s2 is the tagged release carrying it, s3 is the three grammar terms; each is one verdict.",
+    "wiring": "pass \u2014 every relationship resolves and is directed correctly: s2 depends-on s1 and s3 (both implemented first), and the plan's plan-blocks names imas-codex:domains-follow-the-physics, whose own s1 depends back on physics-domain-vocabulary#s1 and #s2."
+  },
+  "section_digests": {
+    "_document": "69b09b65c58b2836437937e16e44229b15555cca97302fcccb14c3c4482794c2",
+    "s1": "1e3426b5041b2c2e836b763910349e8edb89e75a56d196a6b949fe1bb483f73e",
+    "s2": "44e5d83fdfc8fe98c953cf3d9bda24942f18c2ae58543a3d7364682c4400cff5",
+    "s3": "f7c1a64190bb29b88afbe84c2a7e4dcd307de07c89d9639c108de752eb277154"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-11-30T01:35:49.815887+00:00",
+  "total": null
+}
