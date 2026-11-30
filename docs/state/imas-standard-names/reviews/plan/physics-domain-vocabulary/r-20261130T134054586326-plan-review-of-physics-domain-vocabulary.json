@@ -53,6 +53,16 @@
       "note": "Section 5 now names hydrogenic as gaining both forms, beside the reaction pairs and alpha_particle that gain neither; the seven spellings fix the remaining cases",
       "reason": "",
       "when": "2026-11-30T14:30:12.565033+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "82db013facd34c40bbf017584ba1a32e112f3321",
+      "commit_basis": "edit",
+      "finding": "reasoning-1",
+      "note": "Section 4 now states the mechanism: at the fixed strike angle tolerances set, target heat flux is the parallel flux times the sine of that angle, and the parallel flux falls with B_t/B_u, about R_u/R_t, so poloidal widening is offset; the total is described as the area growth in the poloidal plane, swept toroidally",
+      "reason": "",
+      "when": "2026-11-30T14:30:15.033304+00:00"
     }
   ],
   "responses": {
@@ -64,6 +74,15 @@
       "note": "Section 5 now names hydrogenic as gaining both forms, beside the reaction pairs and alpha_particle that gain neither; the seven spellings fix the remaining cases",
       "reason": "",
       "when": "2026-11-30T14:30:12.565033+00:00"
+    },
+    "reasoning-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "82db013facd34c40bbf017584ba1a32e112f3321",
+      "commit_basis": "edit",
+      "note": "Section 4 now states the mechanism: at the fixed strike angle tolerances set, target heat flux is the parallel flux times the sine of that angle, and the parallel flux falls with B_t/B_u, about R_u/R_t, so poloidal widening is offset; the total is described as the area growth in the poloidal plane, swept toroidally",
+      "reason": "",
+      "when": "2026-11-30T14:30:15.033304+00:00"
     },
     "wiring-1": {
       "action": "acted",
