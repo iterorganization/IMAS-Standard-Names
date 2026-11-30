@@ -35,8 +35,10 @@ edge plasma, while divertor loci belong to <code>divertor_physics</code> and wal
 
 <p id="physics-domain-vocabulary-s1-suite">
 The whole test suite was run at base (<code>5bfe829</code>) and at head (<code>7eaf707</code>) as
-one <code>all_debug</code> job each. Head: 2437 passed, 0 failed, <code>EXIT=0</code>. Base: 2434
-collected, 2 failed, <code>EXIT=1</code>. The two base failures are
+one <code>all_debug</code> job each. Head: <code>2437 passed, 32 skipped, 80 xfailed, 8 warnings
+in 997.31s (0:16:37)</code> with <code>EXIT=0</code>. Base: <code>2 failed, 2432 passed, 32
+skipped, 80 xfailed, 8 warnings in 886.90s (0:14:46)</code> with <code>EXIT=1</code>. The two
+base failures are
 <code>tests/issues/test_gh_repo.py::test_remote_url</code> and
 <code>tests/test_repository.py::test_remote_url</code>, both raising
 <code>NotADirectoryError</code> because the base arm ran in a <code>git archive</code> extraction
