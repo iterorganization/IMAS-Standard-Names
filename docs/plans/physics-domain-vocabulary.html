@@ -24,7 +24,7 @@
 <title>The Physics-Domain Vocabulary Names Physics | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="29">
+<meta name="plan-version" content="30">
 <meta name="plan-modified" content="2026-12-01">
 </head>
 <body>
@@ -99,6 +99,9 @@
 </section>
 
 <section data-reckon="comments" id="comments" class="r-comments">
+<div class="r-comment" data-section="_top" data-id="c-s5-followup-eligible-set" data-who="reckon-build" data-when="2026-11-30T23:25:00Z">
+    <div class="r-comment-body"><p>Left open at landing, non-blocking: the species that may take a charge class are a hardcoded set in <code>imas_standard_names/grammar/model.py</code> that restates the two comment-delimited groups of <code>subjects.yml</code>. It leaves out <code>lithium_6</code>, and a species added to those groups later would quietly gain no charge class. That set should be derived from the vocabulary in the next release candidate. Also noted by the review: the case <code>beryllium_tungsten_density</code> in the refusal test is refused by the double-subject rule, not the eligibility gate, and the seven-spelling log ran one commit before the reviewed head.</p></div>
+</div>
 <div class="r-comment" data-section="s1" data-id="c-run-r-20261130T015039107080-review-of-physics-domain-vocabulary-s1-77cd972f1073" data-who="reckon-build" data-when="2026-11-30T02:01:28.538Z">
     <div class="r-comment-body"><p>Reviewed r-20261129T201451687241-physics-domain-vocabulary-s1 at base 5bfe8296..head 77cd972f; parsed record scores goal_fidelity 19, evidence 16, scope_discipline 17, durability 16, fit 18, reuse 20 (total 106), added_failure_count 0 with no added ids, and four non-blocking findings (mislabelled negative-control revision header; `general` description still IDS-framed; no test for the absent dataset `ids` key; residual 32-value text in docs/state review records).</p></div>
 </div>
@@ -123,8 +126,8 @@
 <div class="r-comment" data-section="s5" data-id="c-run-r-20261130T180539080908-review-of-pdv-species-charge-class-part-e4dadfb009b6" data-who="reckon-build" data-when="2026-11-30T23:16:37.431Z">
     <div class="r-comment-body"><p>Review of r-20261130T150111411209-pdv-species-charge-class-part at base a516b323..head e4dadfb009: scores goal_fidelity 19, evidence 16, scope_discipline 15, durability 18, fit 18, reuse 19 (total 105), added_failure_count 0 with no added ids, and three non-blocking findings (evidence arm pinned at 2cbf63d not reviewed head; hardcoded eligible-subject set excludes lithium_6 and will not track subjects.yml; one parametrized negative case is refused by the pre-existing double-subject rule).</p></div>
 </div>
-<div class="r-comment" data-section="_top" data-id="c-s5-followup-eligible-set" data-who="reckon-build" data-when="2026-11-30T23:25:00Z">
-    <div class="r-comment-body"><p>Left open at landing, non-blocking: the species that may take a charge class are a hardcoded set in <code>imas_standard_names/grammar/model.py</code> that restates the two comment-delimited groups of <code>subjects.yml</code>. It leaves out <code>lithium_6</code>, and a species added to those groups later would quietly gain no charge class. That set should be derived from the vocabulary in the next release candidate. Also noted by the review: the case <code>beryllium_tungsten_density</code> in the refusal test is refused by the double-subject rule, not the eligibility gate, and the seven-spelling log ran one commit before the reviewed head.</p></div>
+<div class="r-comment" data-section="s5" data-id="c-run-r-20261130T150111411209-pdv-species-charge-class-part" data-who="reckon-build" data-when="2026-11-30T18:05:15.667Z">
+    <div class="r-comment-body"><p>docs/evidence/fragments/physics-domain-vocabulary/pdv-species-charge-class-part.html</p></div>
 </div>
 </section>
 </main>
