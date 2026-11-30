@@ -25,6 +25,6 @@ round-trip.</p>
 <ul id="pdv-flux-expansion-triple-ul2">
 <li>Base and head arms of the six-spelling probe are in <code>flux-expansion-terms.log</code>. At base the two new quantities are absent (<code>present=False</code>) and the two spellings carry <code>projection=component</code>; at head both quantities are present as scalar bases and all six spellings parse with <code>projection=None</code>.</li>
 <li>The contract test pins each of the three definitions and asserts <code>projection is None</code> and a scalar base for all six spellings. Two mutations of a head copy make it fail: deleting the toroidal base (3 failed, <code>EXIT=1</code>), and restoring the single pre-change definition with both new terms removed (8 failed, <code>EXIT=1</code>). Both are recorded in <code>flux-expansion-negative-control.log</code>.</li>
-<li>The whole suite shows no failure added at head against base, base arm at revision <code>9e7e6f1bba26</code> and head arm at revision <code>60031847689a</code> (one log per arm).</li>
+<li>The whole suite shows no failure added at head against base, base arm at revision <code>9e7e6f1bba26</code> and head arm at revision <code>60031847689a</code> (one log per arm). Base arm: <code>2 failed, 2450 passed, 32 skipped, 80 xfailed, 8 warnings in 1246.96s (0:20:46)</code>, both failures a no-git extraction artifact. Head arm: <code>2461 passed, 32 skipped, 80 xfailed, 8 warnings in 1203.73s (0:20:03)</code>.</li>
 </ul>
 </section>
