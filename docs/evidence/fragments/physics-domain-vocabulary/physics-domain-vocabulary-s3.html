@@ -61,6 +61,11 @@
     <code>minimum_safety_factor</code> remains refused as a locus. Removing any
     one of the three terms from a copy of the vocabulary makes the new contract
     test fail, three for three, with <code>EXIT=1</code>
-    (<code>grammar-terms-negative-control.log</code>).
+    (<code>grammar-terms-negative-control.log</code>). The whole test suite at
+    head <code>e00fb64</code> (2448 passed, 0 failed, <code>EXIT=0</code>) adds
+    no failure against base <code>e8cd6c1</code> (2432 passed, 2 failed,
+    <code>EXIT=1</code>), and both base failures are a scratch-tree artifact:
+    they are the remote-URL tests, which pass in the same base tree once a
+    <code>.git</code> is present (<code>EXIT=0</code>).
   </p>
 </section>
