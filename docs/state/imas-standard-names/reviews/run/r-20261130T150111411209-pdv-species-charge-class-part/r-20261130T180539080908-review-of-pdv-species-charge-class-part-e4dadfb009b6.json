@@ -1,0 +1,53 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "call_sites": [
+    "imas_standard_names/validation/semantic.py:306",
+    "imas_standard_names/validation/semantic.py:342",
+    "imas_standard_names/grammar/context.py:533",
+    "imas_standard_names/graph/spec.py:174",
+    "imas_standard_names/grammar_codegen/generate.py:main"
+  ],
+  "completed_at": "2026-11-30T23:16:37.431Z",
+  "dispatched_at": "2026-11-30T22:42:59Z",
+  "findings": [
+    "docs/evidence/fragments/physics-domain-vocabulary/species-charge-class.log:2 non-blocking: the dedicated evidence arm ran at head rev 2cbf63d, not the reviewed head e4dadfb, so the seven-spelling measurement is pinned one commit behind the landed change (the intervening commit 1b0efaf only registers the template segment kind, and the e4dadfb suite arm covers the same tests).",
+    "imas_standard_names/grammar/model.py:137 non-blocking: the eligible-subject set is a hardcoded frozenset that restates the fuel-isotope and impurity-element groups which subjects.yml records only as comments, and it excludes lithium_6, a species subject of an impurity element, so a new impurity added to the vocabulary would silently not gain a charge class.",
+    "tests/grammar/test_charge_class_segment.py:159 non-blocking: the case beryllium_tungsten_density in test_ineligible_subject_charge_class_is_refused is refused by the pre-existing double-subject rule rather than by the charge-class eligibility gate, so it does not exercise the gate its neighbours parameterize."
+  ],
+  "justifications": {
+    "durability": "tests/grammar/test_charge_class_segment.py:178 fails when either charge class is removed from charge_classes.yml, shown red in species-charge-class-negative-control.log:28, and the parse test at line 75 reddens if the model.py charge_class branch or the eligible-subject set regresses.",
+    "evidence": "docs/evidence/fragments/physics-domain-vocabulary/species-charge-class.log:2 pins its head arm at 2cbf63d rather than the reviewed head e4dadfb, so the dedicated arm is one commit stale, though the e4dadfb suite arm in species-charge-class-suite-head.log:3 exercises the same 28 tests and passes.",
+    "fit": "imas_standard_names/grammar/model.py:1399 follows the surrounding model_validator(mode='after') idiom and the segment is documented in docs/grammar-reference.md:102 alongside the other vocabularies; no name carries a plan or ticket identifier.",
+    "goal_fidelity": "imas_standard_names/grammar/model.py:1273 adds charge_class to the flat StandardName beside state, and the parse -> model -> compose round-trip in tests/grammar/test_charge_class_segment.py:75 holds for all seven ruled spellings.",
+    "reuse": "No existing owner of species charge class or of fuel-isotope/impurity-element group membership exists (searched imas_standard_names/grammar for impurity/fuel/group), and the change extends the segment machinery in constants.py:141 rather than duplicating it.",
+    "scope_discipline": "Every changed path belongs to \u00a75, but the source manifest's orientation_write_paths (manifest.md:3) names only evidence paths (no grammar source or tests), so the declared scope understates the delivered change."
+  },
+  "project": "imas-standard-names",
+  "review_run_id": "r-20261130T180539080908-review-of-pdv-species-charge-class-part-e4dadfb009b6",
+  "reviewed_base": "a516b3231a35e12075939a1e3118d1e3cf02d244",
+  "reviewed_base_sha": "a516b3231a35e12075939a1e3118d1e3cf02d244",
+  "reviewed_head": "e4dadfb009b60b4394afdfb533534a508784a428",
+  "reviewed_head_sha": "e4dadfb009b60b4394afdfb533534a508784a428",
+  "reviewed_run_id": "r-20261130T150111411209-pdv-species-charge-class-part",
+  "rubric": "six-dimension",
+  "scores": {
+    "durability": 18,
+    "evidence": 16,
+    "fit": 18,
+    "goal_fidelity": 19,
+    "reuse": 19,
+    "scope_discipline": 15
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-11-30T23:16:44.573249+00:00",
+  "total": 105,
+  "verdicts": {
+    "diff": "Read a516b323..e4dadfb commit by commit; seven source files add the charge_class segment, two test files pin it, one evidence fragment and four logs record it, and nothing outside \u00a75 is touched.",
+    "done_when": "Read the done_when against docs/evidence/fragments/physics-domain-vocabulary/species-charge-class.log; the log records base 7/7 refused and head 7/7 parsed with subject + separate charge_class, 11 bare and 1999 corpus names identical, 58 subjects unchanged, and zero collisions against the 3149-name live snapshot.",
+    "goal": "Read the node goal (grammar parses an ion or neutral charge class as a separate part after a species subject) against imas_standard_names/grammar/model.py:137,1399 and the seven ruled spellings; every spelling parses strict with subject and a separate charge_class, ineligible subjects are refused, and bare species spellings are unchanged.",
+    "manifest": "Read the source node's manifest; it reports 28 passing tests, the base arm at a516b32 (2450 passed, 2 no-git failures) and the head arm at e4dadfb (2481 passed, 0 failed, EXIT=0), and names its logs.",
+    "write_paths": "Read the declared write paths (the evidence fragment and a figures directory) against the delivered diff; the diff's grammar, test and docs changes lie outside them but are all \u00a75 work the done_when requires, and the dispatch states the whole worktree is writable."
+  }
+}
