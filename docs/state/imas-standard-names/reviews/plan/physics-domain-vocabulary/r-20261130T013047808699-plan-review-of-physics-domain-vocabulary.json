@@ -25,7 +25,24 @@
   "plan_slug": "physics-domain-vocabulary",
   "plan_version": 11,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "declined",
+      "by": "",
+      "finding": "evidence_paths-1",
+      "reason": "one log by design: clean-install.log holds every check run against each install (the domain values and the grammar-term parses, candidate and control), and both bullets name that same file; 'beside' means alongside in that log, not a second file",
+      "when": "2026-11-30T01:40:02.369389+00:00"
+    }
+  ],
+  "responses": {
+    "evidence_paths-1": {
+      "action": "declined",
+      "by": "",
+      "reason": "one log by design: clean-install.log holds every check run against each install (the domain values and the grammar-term parses, candidate and control), and both bullets name that same file; 'beside' means alongside in that log, not a second file",
+      "when": "2026-11-30T01:40:02.369389+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261130T013047808699-plan-review-of-physics-domain-vocabulary.json",
   "review_run_id": "r-20261130T013047808699-plan-review-of-physics-domain-vocabulary",
   "reviewed_blob_sha": "914c03e4e446c646b62caab0ac73bf84814bda07",
   "rubric": "content",
