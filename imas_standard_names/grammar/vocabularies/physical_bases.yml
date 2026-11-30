@@ -202,6 +202,21 @@ bases:
     # maximum_of_<channel>_flux_at_<locus> / minimum_of_..., never as an infix
     # extremum qualifier inside the base (energy_peak_flux, energy_maximum_flux).
     extremum_is_transformation: true
+  flux_expansion_factor:
+    # Ratio of poloidal field on the outboard-midplane separatrix to that at
+    # the location the name states, on the same flux surface. A ratio between
+    # two loci is not a field value, so it is its own base; the reference
+    # location and direction are fixed here and never left to the name.
+    aliases: []
+    kind: scalar
+    definition: >-
+      The poloidal magnetic-field strength on the separatrix at the outboard
+      midplane, divided by the poloidal magnetic-field strength at the
+      location the name states, on the same flux surface. It expresses how
+      much the flux bundle expands between the midplane and that location, so
+      it exceeds one where the flux bundle widens toward a divertor target.
+      The reference location and the direction are part of the definition and
+      are never left to a name.
   # Dimensionless flux-limiter coefficient (e.g. the factor alpha_m bounding a
   # transport flux to a fraction of its free-streaming value). A specific,
   # named base preferred over the generic 'coefficient' for these quantities.
