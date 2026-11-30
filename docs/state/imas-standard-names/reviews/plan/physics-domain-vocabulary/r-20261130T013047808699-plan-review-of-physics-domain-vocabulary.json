@@ -32,6 +32,13 @@
       "finding": "evidence_paths-1",
       "reason": "one log by design: clean-install.log holds every check run against each install (the domain values and the grammar-term parses, candidate and control), and both bullets name that same file; 'beside' means alongside in that log, not a second file",
       "when": "2026-11-30T01:40:02.369389+00:00"
+    },
+    {
+      "action": "declined",
+      "by": "",
+      "finding": "evidence_paths-2",
+      "reason": "section 1 is building now; its brief names the file as docs/evidence/fragments/physics-domain-vocabulary/alias-negative-control.log and the run's own review checks it there; rewriting a running section's done-when for a filename would reopen its coverage mid-build for no change in the deliverable",
+      "when": "2026-11-30T01:40:08.613783+00:00"
     }
   ],
   "responses": {
@@ -40,6 +47,12 @@
       "by": "",
       "reason": "one log by design: clean-install.log holds every check run against each install (the domain values and the grammar-term parses, candidate and control), and both bullets name that same file; 'beside' means alongside in that log, not a second file",
       "when": "2026-11-30T01:40:02.369389+00:00"
+    },
+    "evidence_paths-2": {
+      "action": "declined",
+      "by": "",
+      "reason": "section 1 is building now; its brief names the file as docs/evidence/fragments/physics-domain-vocabulary/alias-negative-control.log and the run's own review checks it there; rewriting a running section's done-when for a filename would reopen its coverage mid-build for no change in the deliverable",
+      "when": "2026-11-30T01:40:08.613783+00:00"
     }
   },
   "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261130T013047808699-plan-review-of-physics-domain-vocabulary.json",
