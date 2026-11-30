@@ -135,7 +135,7 @@ physics_domains:
   # --- General ---
 
   general:
-    description: Universal plasma physics quantities appearing across multiple IDS
+    description: Quantities not specific to any one area of plasma physics, such as basic geometry, time and generic coordinates
     category: general
 
   # --- Advanced Physics ---

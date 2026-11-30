@@ -72,7 +72,7 @@ PHYSICS_DOMAIN_DESCRIPTIONS: dict[str, str] = {
     "structural_components": "Vacuum vessel, cryostat, structural support systems",
     "plant_systems": "Power supplies, cooling systems, vacuum systems, plant infrastructure",
     "data_management": "Summary data products, integrated analysis results, data archival, auxiliary data, atomic and molecular data, geometry definitions, and computational tools",
-    "general": "Universal plasma physics quantities appearing across multiple IDS",
+    "general": "Quantities not specific to any one area of plasma physics, such as basic geometry, time and generic coordinates",
     "gyrokinetics": "Gyrokinetic theory, simulation, and turbulence modeling",
 }
 
