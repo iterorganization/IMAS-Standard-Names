@@ -7,7 +7,7 @@
 <meta name="reckon-type" content="plan">
 <meta name="plan-slug" content="physics-domain-vocabulary">
 <meta name="plan-title" content="The Physics-Domain Vocabulary Names Physics">
-<meta name="plan-summary" content="Rename core_plasma_physics to plasma_state, retire and merge the non-physics domains, drop the per-domain IDS lists, and release it.">
+<meta name="plan-summary" content="Rename core_plasma_physics to plasma_state, retire non-physics domains, drop IDS lists, add three ruled grammar terms, and release it.">
 <meta name="plan-status" content="active">
 <meta name="plan-roi" content="high">
 <meta name="plan-effort-hours" content="5.0">
@@ -19,12 +19,12 @@
 <meta name="plan-owner" content="Simon McIntosh">
 <meta name="plan-tags" content="grammar,release,vocabulary">
 <meta name="plan-blocks" content="imas-codex:domains-follow-the-physics">
-<meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;implementable&quot;,&quot;s2&quot;:&quot;implementable&quot;}">
-<meta name="plan-section-depends-on" content="{&quot;s2&quot;:[&quot;physics-domain-vocabulary#s1&quot;]}">
+<meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;implementable&quot;,&quot;s2&quot;:&quot;implementable&quot;,&quot;s3&quot;:&quot;implementable&quot;}">
+<meta name="plan-section-depends-on" content="{&quot;s2&quot;:[&quot;physics-domain-vocabulary#s1&quot;,&quot;physics-domain-vocabulary#s3&quot;]}">
 <title>The Physics-Domain Vocabulary Names Physics | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="7">
+<meta name="plan-version" content="9">
 <meta name="plan-modified" content="2026-11-30">
 </head>
 <body>
@@ -58,9 +58,27 @@
 <p>imas-codex validates every stored domain against this vocabulary, and its catalog export groups names by domain. It needs a tagged release, not only the editable checkout. The release recipe runs only from <code>main</code> in the main checkout, so the coordinating session cuts the tag. A dispatched node verifies the tagged candidate.</p>
 <p><strong>Done when:</strong></p>
 <ul>
-<li>The coordinating session tags a release candidate newer than <code>v0.12.0rc1</code> through the repository's release recipe, from the head that carries §1.</li>
-<li>Its release notes name the rename, the retirement, the merge and the removal of the IDS lists.</li>
+<li>The coordinating session tags a release candidate newer than <code>v0.12.0rc1</code> through the repository's release recipe, from the head that carries §1 and §3.</li>
+<li>Its release notes name the rename, the retirement, the merge and the removal of the IDS lists, and the three grammar terms of §3 with their definitions.</li>
+<li>The clean install of the tagged candidate also parses <code>pressure_at_effective_plasma_boundary</code>, <code>safety_factor_at_safety_factor_minimum_position</code> and <code>flux_expansion_factor_at_limiter</code> strictly, and the control install of <code>v0.12.0rc1</code> refuses all three. Both outputs are in the same committed log.</li>
 <li>An install of the tagged candidate into a clean environment reports the 30 values of §1. It also reports the version it resolved and the path it imported from, and that path lies outside any checkout. As a control, an install of <code>v0.12.0rc1</code> into a second clean environment reports the old set, including <code>core_plasma_physics</code>. Both outputs are committed at <code>docs/evidence/fragments/physics-domain-vocabulary/clean-install.log</code>.</li>
+</ul>
+
+<h2 id="s3">The grammar gains the three ruled terms</h2>
+<section data-reckon="section" data-id="s3" data-effort-hours="3.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="standard" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+<p>Lead ruling, 2026-11-30: the grammar gains all three terms that imas-codex's grammar reading proposed (<code>imas-codex:sn-case-file-generation#s5</code>). Each was checked against the 3,149 live names and every registered term, and no collision or second spelling was found. The terms are:</p>
+<ul>
+<li><code>effective_plasma_boundary</code>, a position locus. Its definition: the plasma boundary a source selects for a quantity when it is not the last closed flux surface. That is the flux surface the source names as its plasma boundary, which may be a computational or fitted boundary rather than the outermost closed field line. <code>plasma_boundary</code> keeps its ruled meaning, exactly the last closed flux surface.</li>
+<li><code>safety_factor_minimum_position</code>, a position locus. Its definition: the surface on which the signed safety factor reaches its minimum. With reversed shear and negative q, this is a different surface from the registered <code>minimum_absolute_safety_factor</code>, where |q| is minimum. <code>minimum_safety_factor</code> stays a live name for the value, not a locus.</li>
+<li><code>flux_expansion_factor</code>, a physical base. Its definition: the ratio of the poloidal magnetic-field strength at one stated location to that at another, expressing the local expansion of the flux bundle between them. The two-locus <code>ratio_of_…_to_…</code> form stays admissible for one-off names.</li>
+</ul>
+<p><strong>Done when:</strong></p>
+<ul>
+<li>These six spellings parse strictly at head, and each round-trips: composing it from its parsed parts gives the same spelling. The six are <code>pressure_at_effective_plasma_boundary</code>, <code>density_at_effective_plasma_boundary</code>, <code>safety_factor_at_safety_factor_minimum_position</code>, <code>normalized_poloidal_flux_coordinate_at_safety_factor_minimum_position</code>, <code>flux_expansion_factor_at_limiter</code> and <code>flux_expansion_factor_of_divertor_target</code>. At base, all six are refused. Both results are in one run, committed at <code>docs/evidence/fragments/physics-domain-vocabulary/grammar-terms.log</code>.</li>
+<li>Each term carries its definition above wherever the grammar documents its terms.</li>
+<li>Existing meanings are unchanged. <code>pressure_at_plasma_boundary</code> and <code>safety_factor_at_minimum_absolute_safety_factor</code> parse to the same parts at head as at base, and <code>minimum_safety_factor</code> is not accepted as a locus. These results are in the same log.</li>
+<li>A grammar contract test pins the three terms. Removing any one of them in a copy makes that test fail, and the log of that run is committed at <code>docs/evidence/fragments/physics-domain-vocabulary/grammar-terms-negative-control.log</code>.</li>
+<li>The whole test suite adds no failure at head against base.</li>
 </ul>
 
 <section data-reckon="followups" id="followups" class="r-followups">
