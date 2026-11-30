@@ -1,0 +1,255 @@
+# negative control for the flux-expansion contract test
+# each arm is a copy of head with one mutation; the pinned contract test must fail
+# command: /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q tests/grammar/test_effective_boundary_and_flux_expansion_terms.py
+
+== arm neg_toroidal ==
+# copy: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/neg_toroidal
+module.__file__: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/neg_toroidal/imas_standard_names/__init__.py
+....F.F..F.............                                                  [100%]
+=================================== FAILURES ===================================
+_ test_flux_expansion_base_is_documented_scalar[toroidal_flux_expansion_factor-The toroidal flux expansion, R_t / R_u, on the same flux surface, where R is the major radius, u the separatrix at the outboard midplane and t the location the name states. It approximately equals B_u / B_t (total magnetic-field strength) where the toroidal field dominates. It is the factor by which the parallel heat flux falls between the midplane and that location, it has no poloidal component, and it is one of the two factors whose product is flux_expansion_factor.] _
+
+token = 'toroidal_flux_expansion_factor'
+definition = 'The toroidal flux expansion, R_t / R_u, on the same flux surface, where R is the major radius, u the separatrix at th... that location, it has no poloidal component, and it is one of the two factors whose product is flux_expansion_factor.'
+
+    @pytest.mark.parametrize(
+        ("token", "definition"), tuple(_FLUX_EXPANSION_DEFINITIONS.items())
+    )
+    def test_flux_expansion_base_is_documented_scalar(token: str, definition: str) -> None:
+>       base = load_physical_bases().bases[token]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'toroidal_flux_expansion_factor'
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:89: KeyError
+_ test_flux_expansion_spelling_names_a_scalar_base[toroidal_flux_expansion_factor_of_divertor_target] _
+
+name = 'toroidal_flux_expansion_factor_of_divertor_target'
+
+    @pytest.mark.parametrize(
+        "name",
+        (
+            "toroidal_flux_expansion_factor_of_divertor_target",
+            "poloidal_flux_expansion_factor_of_divertor_target",
+            "flux_expansion_factor_of_divertor_target",
+            "toroidal_flux_expansion_factor_at_limiter",
+            "poloidal_flux_expansion_factor_at_limiter",
+            "flux_expansion_factor_at_limiter",
+        ),
+    )
+    def test_flux_expansion_spelling_names_a_scalar_base(name: str) -> None:
+        parsed = parse(name, strict=True)
+    
+        assert compose(parsed.ir) == name
+>       assert parsed.ir.projection is None
+E       AssertionError: assert AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>) is None
+E        +  where AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>) = StandardNameIR(operators=[], projection=AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>....OF: 'of'>, token='divertor_target', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None).projection
+E        +    where StandardNameIR(operators=[], projection=AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>....OF: 'of'>, token='divertor_target', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None) = ParseResult(ir=StandardNameIR(operators=[], projection=AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONEN...='divertor_target', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None), diagnostics=[]).ir
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:118: AssertionError
+_ test_flux_expansion_spelling_names_a_scalar_base[toroidal_flux_expansion_factor_at_limiter] _
+
+name = 'toroidal_flux_expansion_factor_at_limiter'
+
+    @pytest.mark.parametrize(
+        "name",
+        (
+            "toroidal_flux_expansion_factor_of_divertor_target",
+            "poloidal_flux_expansion_factor_of_divertor_target",
+            "flux_expansion_factor_of_divertor_target",
+            "toroidal_flux_expansion_factor_at_limiter",
+            "poloidal_flux_expansion_factor_at_limiter",
+            "flux_expansion_factor_at_limiter",
+        ),
+    )
+    def test_flux_expansion_spelling_names_a_scalar_base(name: str) -> None:
+        parsed = parse(name, strict=True)
+    
+        assert compose(parsed.ir) == name
+>       assert parsed.ir.projection is None
+E       AssertionError: assert AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>) is None
+E        +  where AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>) = StandardNameIR(operators=[], projection=AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>...Relation.AT: 'at'>, token='limiter', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None).projection
+E        +    where StandardNameIR(operators=[], projection=AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>...Relation.AT: 'at'>, token='limiter', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None) = ParseResult(ir=StandardNameIR(operators=[], projection=AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONEN...>, token='limiter', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None), diagnostics=[]).ir
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:118: AssertionError
+=========================== short test summary info ============================
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_flux_expansion_base_is_documented_scalar[toroidal_flux_expansion_factor-The toroidal flux expansion, R_t / R_u, on the same flux surface, where R is the major radius, u the separatrix at the outboard midplane and t the location the name states. It approximately equals B_u / B_t (total magnetic-field strength) where the toroidal field dominates. It is the factor by which the parallel heat flux falls between the midplane and that location, it has no poloidal component, and it is one of the two factors whose product is flux_expansion_factor.]
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_flux_expansion_spelling_names_a_scalar_base[toroidal_flux_expansion_factor_of_divertor_target]
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_flux_expansion_spelling_names_a_scalar_base[toroidal_flux_expansion_factor_at_limiter]
+3 failed, 20 passed in 0.88s
+EXIT=1
+
+== arm neg_definition ==
+# copy: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/neg_definition
+module.__file__: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/neg_definition/imas_standard_names/__init__.py
+..FFFFFF.FF............                                                  [100%]
+=================================== FAILURES ===================================
+_ test_flux_expansion_base_is_documented_scalar[flux_expansion_factor-The total flux expansion, B_pol,u / B_pol,t: the poloidal magnetic-field strength on the separatrix at the outboard midplane, divided by the poloidal magnetic-field strength at the location the name states, on the same flux surface. It is the product of toroidal_flux_expansion_factor (R_t / R_u) and poloidal_flux_expansion_factor ((B_pol,u R_u) / (B_pol,t R_t)), and it is the factor by which the area a flux bundle crosses grows, measured in the poloidal plane perpendicular to the flux surfaces and swept toroidally. Here u is the separatrix at the outboard midplane and t is the location the name states. It equals the data dictionary's divertors/divertor/target/flux_expansion, and the reference location and direction are part of the definition and are never left to a name.] _
+
+token = 'flux_expansion_factor'
+definition = 'The total flux expansion, B_pol,u / B_pol,t: the poloidal magnetic-field strength on the separatrix at the outboard m...rget/flux_expansion, and the reference location and direction are part of the definition and are never left to a name.'
+
+    @pytest.mark.parametrize(
+        ("token", "definition"), tuple(_FLUX_EXPANSION_DEFINITIONS.items())
+    )
+    def test_flux_expansion_base_is_documented_scalar(token: str, definition: str) -> None:
+        base = load_physical_bases().bases[token]
+    
+        assert base.kind == "scalar"
+>       assert base.definition == definition
+E       AssertionError: assert 'The poloidal...ft to a name.' == 'The total fl...ft to a name.'
+E         
+E         - The total flux expansion, B_pol,u / B_pol,t: the poloidal magnetic-field strength on the separatrix at the outboard midplane, divided by the poloidal magnetic-field strength at the location the name states, on the same flux surface. It is the product of toroidal_flux_expansion_factor (R_t / R_u) and poloidal_flux_expansion_factor ((B_pol,u R_u) / (B_pol,t R_t)), and it is the factor by which the area a flux bundle crosses grows, measured in the poloidal plane perpendicular to the flux surfaces and swept toroidally. Here u is the separatrix at the outboard midplane and...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:92: AssertionError
+_ test_flux_expansion_base_is_documented_scalar[poloidal_flux_expansion_factor-The poloidal flux expansion, (B_pol,u R_u) / (B_pol,t R_t), on the same flux surface, where B_pol is the poloidal magnetic-field strength, R the major radius, u the separatrix at the outboard midplane and t the location the name states. It is the factor by which the spacing between two neighbouring flux surfaces widens in the poloidal plane, and it is one of the two factors whose product is flux_expansion_factor.] _
+
+token = 'poloidal_flux_expansion_factor'
+definition = 'The poloidal flux expansion, (B_pol,u R_u) / (B_pol,t R_t), on the same flux surface, where B_pol is the poloidal mag...g flux surfaces widens in the poloidal plane, and it is one of the two factors whose product is flux_expansion_factor.'
+
+    @pytest.mark.parametrize(
+        ("token", "definition"), tuple(_FLUX_EXPANSION_DEFINITIONS.items())
+    )
+    def test_flux_expansion_base_is_documented_scalar(token: str, definition: str) -> None:
+>       base = load_physical_bases().bases[token]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'poloidal_flux_expansion_factor'
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:89: KeyError
+_ test_flux_expansion_base_is_documented_scalar[toroidal_flux_expansion_factor-The toroidal flux expansion, R_t / R_u, on the same flux surface, where R is the major radius, u the separatrix at the outboard midplane and t the location the name states. It approximately equals B_u / B_t (total magnetic-field strength) where the toroidal field dominates. It is the factor by which the parallel heat flux falls between the midplane and that location, it has no poloidal component, and it is one of the two factors whose product is flux_expansion_factor.] _
+
+token = 'toroidal_flux_expansion_factor'
+definition = 'The toroidal flux expansion, R_t / R_u, on the same flux surface, where R is the major radius, u the separatrix at th... that location, it has no poloidal component, and it is one of the two factors whose product is flux_expansion_factor.'
+
+    @pytest.mark.parametrize(
+        ("token", "definition"), tuple(_FLUX_EXPANSION_DEFINITIONS.items())
+    )
+    def test_flux_expansion_base_is_documented_scalar(token: str, definition: str) -> None:
+>       base = load_physical_bases().bases[token]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'toroidal_flux_expansion_factor'
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:89: KeyError
+__________ test_total_flux_expansion_documents_itself_as_the_product ___________
+
+    def test_total_flux_expansion_documents_itself_as_the_product() -> None:
+        definition = load_physical_bases().bases["flux_expansion_factor"].definition
+    
+>       assert "product" in definition.casefold()
+E       AssertionError: assert 'product' in 'the poloidal magnetic-field strength on the separatrix at the outboard midplane, divided by the poloidal magnetic-fie...d a divertor target. the reference location and the direction are part of the definition and are never left to a name.'
+E        +  where 'the poloidal magnetic-field strength on the separatrix at the outboard midplane, divided by the poloidal magnetic-fie...d a divertor target. the reference location and the direction are part of the definition and are never left to a name.' = <built-in method casefold of str object at 0x7f1e6d94a500>()
+E        +    where <built-in method casefold of str object at 0x7f1e6d94a500> = 'The poloidal magnetic-field strength on the separatrix at the outboard midplane, divided by the poloidal magnetic-fie...d a divertor target. The reference location and the direction are part of the definition and are never left to a name.'.casefold
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:98: AssertionError
+_ test_flux_expansion_spelling_names_a_scalar_base[toroidal_flux_expansion_factor_of_divertor_target] _
+
+name = 'toroidal_flux_expansion_factor_of_divertor_target'
+
+    @pytest.mark.parametrize(
+        "name",
+        (
+            "toroidal_flux_expansion_factor_of_divertor_target",
+            "poloidal_flux_expansion_factor_of_divertor_target",
+            "flux_expansion_factor_of_divertor_target",
+            "toroidal_flux_expansion_factor_at_limiter",
+            "poloidal_flux_expansion_factor_at_limiter",
+            "flux_expansion_factor_at_limiter",
+        ),
+    )
+    def test_flux_expansion_spelling_names_a_scalar_base(name: str) -> None:
+        parsed = parse(name, strict=True)
+    
+        assert compose(parsed.ir) == name
+>       assert parsed.ir.projection is None
+E       AssertionError: assert AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>) is None
+E        +  where AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>) = StandardNameIR(operators=[], projection=AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>....OF: 'of'>, token='divertor_target', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None).projection
+E        +    where StandardNameIR(operators=[], projection=AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>....OF: 'of'>, token='divertor_target', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None) = ParseResult(ir=StandardNameIR(operators=[], projection=AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONEN...='divertor_target', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None), diagnostics=[]).ir
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:118: AssertionError
+_ test_flux_expansion_spelling_names_a_scalar_base[poloidal_flux_expansion_factor_of_divertor_target] _
+
+name = 'poloidal_flux_expansion_factor_of_divertor_target'
+
+    @pytest.mark.parametrize(
+        "name",
+        (
+            "toroidal_flux_expansion_factor_of_divertor_target",
+            "poloidal_flux_expansion_factor_of_divertor_target",
+            "flux_expansion_factor_of_divertor_target",
+            "toroidal_flux_expansion_factor_at_limiter",
+            "poloidal_flux_expansion_factor_at_limiter",
+            "flux_expansion_factor_at_limiter",
+        ),
+    )
+    def test_flux_expansion_spelling_names_a_scalar_base(name: str) -> None:
+        parsed = parse(name, strict=True)
+    
+        assert compose(parsed.ir) == name
+>       assert parsed.ir.projection is None
+E       AssertionError: assert AxisProjection(axis='poloidal', shape=<ProjectionShape.COMPONENT: 'component'>) is None
+E        +  where AxisProjection(axis='poloidal', shape=<ProjectionShape.COMPONENT: 'component'>) = StandardNameIR(operators=[], projection=AxisProjection(axis='poloidal', shape=<ProjectionShape.COMPONENT: 'component'>....OF: 'of'>, token='divertor_target', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None).projection
+E        +    where StandardNameIR(operators=[], projection=AxisProjection(axis='poloidal', shape=<ProjectionShape.COMPONENT: 'component'>....OF: 'of'>, token='divertor_target', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None) = ParseResult(ir=StandardNameIR(operators=[], projection=AxisProjection(axis='poloidal', shape=<ProjectionShape.COMPONEN...='divertor_target', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None), diagnostics=[]).ir
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:118: AssertionError
+_ test_flux_expansion_spelling_names_a_scalar_base[toroidal_flux_expansion_factor_at_limiter] _
+
+name = 'toroidal_flux_expansion_factor_at_limiter'
+
+    @pytest.mark.parametrize(
+        "name",
+        (
+            "toroidal_flux_expansion_factor_of_divertor_target",
+            "poloidal_flux_expansion_factor_of_divertor_target",
+            "flux_expansion_factor_of_divertor_target",
+            "toroidal_flux_expansion_factor_at_limiter",
+            "poloidal_flux_expansion_factor_at_limiter",
+            "flux_expansion_factor_at_limiter",
+        ),
+    )
+    def test_flux_expansion_spelling_names_a_scalar_base(name: str) -> None:
+        parsed = parse(name, strict=True)
+    
+        assert compose(parsed.ir) == name
+>       assert parsed.ir.projection is None
+E       AssertionError: assert AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>) is None
+E        +  where AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>) = StandardNameIR(operators=[], projection=AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>...Relation.AT: 'at'>, token='limiter', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None).projection
+E        +    where StandardNameIR(operators=[], projection=AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONENT: 'component'>...Relation.AT: 'at'>, token='limiter', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None) = ParseResult(ir=StandardNameIR(operators=[], projection=AxisProjection(axis='toroidal', shape=<ProjectionShape.COMPONEN...>, token='limiter', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None), diagnostics=[]).ir
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:118: AssertionError
+_ test_flux_expansion_spelling_names_a_scalar_base[poloidal_flux_expansion_factor_at_limiter] _
+
+name = 'poloidal_flux_expansion_factor_at_limiter'
+
+    @pytest.mark.parametrize(
+        "name",
+        (
+            "toroidal_flux_expansion_factor_of_divertor_target",
+            "poloidal_flux_expansion_factor_of_divertor_target",
+            "flux_expansion_factor_of_divertor_target",
+            "toroidal_flux_expansion_factor_at_limiter",
+            "poloidal_flux_expansion_factor_at_limiter",
+            "flux_expansion_factor_at_limiter",
+        ),
+    )
+    def test_flux_expansion_spelling_names_a_scalar_base(name: str) -> None:
+        parsed = parse(name, strict=True)
+    
+        assert compose(parsed.ir) == name
+>       assert parsed.ir.projection is None
+E       AssertionError: assert AxisProjection(axis='poloidal', shape=<ProjectionShape.COMPONENT: 'component'>) is None
+E        +  where AxisProjection(axis='poloidal', shape=<ProjectionShape.COMPONENT: 'component'>) = StandardNameIR(operators=[], projection=AxisProjection(axis='poloidal', shape=<ProjectionShape.COMPONENT: 'component'>...Relation.AT: 'at'>, token='limiter', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None).projection
+E        +    where StandardNameIR(operators=[], projection=AxisProjection(axis='poloidal', shape=<ProjectionShape.COMPONENT: 'component'>...Relation.AT: 'at'>, token='limiter', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None) = ParseResult(ir=StandardNameIR(operators=[], projection=AxisProjection(axis='poloidal', shape=<ProjectionShape.COMPONEN...>, token='limiter', qualifiers=(), type=<LocusType.POSITION: 'position'>, value=None), mechanism=None), diagnostics=[]).ir
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:118: AssertionError
+=========================== short test summary info ============================
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_flux_expansion_base_is_documented_scalar[flux_expansion_factor-The total flux expansion, B_pol,u / B_pol,t: the poloidal magnetic-field strength on the separatrix at the outboard midplane, divided by the poloidal magnetic-field strength at the location the name states, on the same flux surface. It is the product of toroidal_flux_expansion_factor (R_t / R_u) and poloidal_flux_expansion_factor ((B_pol,u R_u) / (B_pol,t R_t)), and it is the factor by which the area a flux bundle crosses grows, measured in the poloidal plane perpendicular to the flux surfaces and swept toroidally. Here u is the separatrix at the outboard midplane and t is the location the name states. It equals the data dictionary's divertors/divertor/target/flux_expansion, and the reference location and direction are part of the definition and are never left to a name.]
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_flux_expansion_base_is_documented_scalar[poloidal_flux_expansion_factor-The poloidal flux expansion, (B_pol,u R_u) / (B_pol,t R_t), on the same flux surface, where B_pol is the poloidal magnetic-field strength, R the major radius, u the separatrix at the outboard midplane and t the location the name states. It is the factor by which the spacing between two neighbouring flux surfaces widens in the poloidal plane, and it is one of the two factors whose product is flux_expansion_factor.]
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_flux_expansion_base_is_documented_scalar[toroidal_flux_expansion_factor-The toroidal flux expansion, R_t / R_u, on the same flux surface, where R is the major radius, u the separatrix at the outboard midplane and t the location the name states. It approximately equals B_u / B_t (total magnetic-field strength) where the toroidal field dominates. It is the factor by which the parallel heat flux falls between the midplane and that location, it has no poloidal component, and it is one of the two factors whose product is flux_expansion_factor.]
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_total_flux_expansion_documents_itself_as_the_product
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_flux_expansion_spelling_names_a_scalar_base[toroidal_flux_expansion_factor_of_divertor_target]
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_flux_expansion_spelling_names_a_scalar_base[poloidal_flux_expansion_factor_of_divertor_target]
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_flux_expansion_spelling_names_a_scalar_base[toroidal_flux_expansion_factor_at_limiter]
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_flux_expansion_spelling_names_a_scalar_base[poloidal_flux_expansion_factor_at_limiter]
+8 failed, 15 passed in 0.76s
+EXIT=1

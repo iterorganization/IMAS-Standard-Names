@@ -1,0 +1,46 @@
+# command: /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/check_terms.py
+# base revision: 9e7e6f1bba26776a6636535fa1ddcde752a0ca56 (tree /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/base)
+# head revision: 9e7e6f1bba26776a6636535fa1ddcde752a0ca56 + this node's vocabulary and test change
+# base arm imports via PYTHONPATH=/home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/base
+# head arm imports via PYTHONPATH=/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/pdv-flux-expansion-triple
+# interpreter: /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python
+# note: at base, the two new spellings are ADMITTED but only as a vector-component
+# projection of the total flux_expansion_factor (projection=component); neither new
+# quantity is registered as a base (present=False). The head arm registers both as
+# scalar bases and admits the spellings with projection=None, naming a scalar.
+
+== arm base ==
+cwd: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch
+module.__file__: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/base/imas_standard_names/__init__.py
+
+-- six spellings --
+ACCEPTED toroidal_flux_expansion_factor_of_divertor_target round_trip=True base=flux_expansion_factor projection=component
+ACCEPTED poloidal_flux_expansion_factor_of_divertor_target round_trip=True base=flux_expansion_factor projection=component
+ACCEPTED flux_expansion_factor_of_divertor_target round_trip=True base=flux_expansion_factor projection=None
+ACCEPTED toroidal_flux_expansion_factor_at_limiter round_trip=True base=flux_expansion_factor projection=component
+ACCEPTED poloidal_flux_expansion_factor_at_limiter round_trip=True base=flux_expansion_factor projection=component
+ACCEPTED flux_expansion_factor_at_limiter round_trip=True base=flux_expansion_factor projection=None
+
+-- new quantity registration --
+TERM toroidal_flux_expansion_factor present=False
+TERM poloidal_flux_expansion_factor present=False
+TERM flux_expansion_factor present=True states_product=False
+arm_exit_base=0
+
+== arm head ==
+cwd: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch
+module.__file__: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/pdv-flux-expansion-triple/imas_standard_names/__init__.py
+
+-- six spellings --
+ACCEPTED toroidal_flux_expansion_factor_of_divertor_target round_trip=True base=toroidal_flux_expansion_factor projection=None
+ACCEPTED poloidal_flux_expansion_factor_of_divertor_target round_trip=True base=poloidal_flux_expansion_factor projection=None
+ACCEPTED flux_expansion_factor_of_divertor_target round_trip=True base=flux_expansion_factor projection=None
+ACCEPTED toroidal_flux_expansion_factor_at_limiter round_trip=True base=toroidal_flux_expansion_factor projection=None
+ACCEPTED poloidal_flux_expansion_factor_at_limiter round_trip=True base=poloidal_flux_expansion_factor projection=None
+ACCEPTED flux_expansion_factor_at_limiter round_trip=True base=flux_expansion_factor projection=None
+
+-- new quantity registration --
+TERM toroidal_flux_expansion_factor present=True kind=scalar
+TERM poloidal_flux_expansion_factor present=True kind=scalar
+TERM flux_expansion_factor present=True states_product=True
+arm_exit_head=0
