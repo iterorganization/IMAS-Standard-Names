@@ -1,0 +1,66 @@
+<!-- Landing record for the three ruled grammar terms. -->
+<section id="physics-domain-vocabulary-s3-landing">
+  <p>
+    Registered three governed grammar terms. Two are position loci in
+    <code>grammar/vocabularies/locus_registry.yml</code>
+    (<code>effective_plasma_boundary</code>,
+    <code>safety_factor_minimum_position</code>) and one is a physical base in
+    <code>grammar/vocabularies/physical_bases.yml</code>
+    (<code>flux_expansion_factor</code>). Each carries the ruled definition on
+    its vocabulary entry, the one surface the grammar documents terms on; the
+    definition is returned by <code>standard_terms()</code> for the loci and by
+    the vocabulary-definition accessor for the base.
+    <code>grammar/model_types.py</code> was regenerated from the vocabulary, so
+    the <code>Position</code> enumeration carries both new loci.
+  </p>
+  <table id="physics-domain-vocabulary-s3-terms">
+    <thead>
+      <tr><th>term</th><th>segment</th><th>distinct from</th><th>unblocks</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>effective_plasma_boundary</code></td>
+        <td>position locus, <code>at</code>/<code>of</code></td>
+        <td><code>plasma_boundary</code> (the last closed flux surface exactly)</td>
+        <td><code>pressure_at_effective_plasma_boundary</code>, <code>density_at_effective_plasma_boundary</code></td>
+      </tr>
+      <tr>
+        <td><code>safety_factor_minimum_position</code></td>
+        <td>position locus, <code>at</code>/<code>of</code></td>
+        <td><code>minimum_absolute_safety_factor</code> (minimum of |q|, a different surface under reversed shear)</td>
+        <td><code>safety_factor_at_safety_factor_minimum_position</code>, <code>normalized_poloidal_flux_coordinate_at_safety_factor_minimum_position</code></td>
+      </tr>
+      <tr>
+        <td><code>flux_expansion_factor</code></td>
+        <td>physical base, scalar</td>
+        <td><code>magnetic_field</code> (a single-locus field value)</td>
+        <td><code>flux_expansion_factor_at_limiter</code>, <code>flux_expansion_factor_of_divertor_target</code></td>
+      </tr>
+    </tbody>
+  </table>
+  <p id="physics-domain-vocabulary-s3-definitions">
+    The <code>effective_plasma_boundary</code> definition states that it is the
+    flux surface a source names as its plasma boundary when that is not the last
+    closed flux surface, and that the latter is <code>plasma_boundary</code>.
+    The <code>safety_factor_minimum_position</code> definition states the surface
+    on which the signed safety factor reaches its minimum, distinct from the
+    absolute-value minimum and from <code>minimum_safety_factor</code>, which is
+    the value rather than a locus. The <code>flux_expansion_factor</code>
+    definition fixes the reference and the direction: the outboard-midplane
+    separatrix poloidal field divided by the poloidal field at the location the
+    name states, on the same flux surface, so it exceeds one where the flux
+    bundle widens toward a target.
+  </p>
+  <p id="physics-domain-vocabulary-s3-measure">
+    Measure: the six unblocked spellings parse strictly and round-trip at head
+    and are all refused at base, in one run
+    (<code>grammar-terms.log</code>). The two unchanged spellings,
+    <code>pressure_at_plasma_boundary</code> and
+    <code>safety_factor_at_minimum_absolute_safety_factor</code>, resolve to the
+    same base and locus tokens at head as at base, and
+    <code>minimum_safety_factor</code> remains refused as a locus. Removing any
+    one of the three terms from a copy of the vocabulary makes the new contract
+    test fail, three for three, with <code>EXIT=1</code>
+    (<code>grammar-terms-negative-control.log</code>).
+  </p>
+</section>

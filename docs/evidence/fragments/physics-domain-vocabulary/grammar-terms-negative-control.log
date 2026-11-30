@@ -1,0 +1,409 @@
+# command: pytest tests/grammar/test_effective_boundary_and_flux_expansion_terms.py in a copy of the head tree with one term removed
+# head revision: e8cd6c13b635713a87a1582d4eccfcefb4200f8b (vocabulary files uncommitted at run time; copied from the worktree)
+# mutation: delete one governed term from its vocabulary YAML in a scratch copy, then run the contract test
+=== mutation: effective_plasma_boundary removed ===
+# module.__file__: /tmp/39486-fleet-1319168/s3/negctl/effective_plasma_boundary/imas_standard_names/__init__.py
+# cwd: /tmp/39486-fleet-1319168/s3/negctl/effective_plasma_boundary
+F.............                                                           [100%]
+=================================== FAILURES ===================================
+_ test_position_locus_is_registered_with_its_definition[effective_plasma_boundary-The plasma boundary a source selects for a quantity when it is not the last closed flux surface: the flux surface the source names as its plasma boundary, which may be a computational or fitted boundary rather than the outermost closed field line. The last closed flux surface itself is plasma_boundary, and remains a distinct locus.] _
+
+token = 'effective_plasma_boundary'
+definition = 'The plasma boundary a source selects for a quantity when it is not the last closed flux surface: the flux surface the...the outermost closed field line. The last closed flux surface itself is plasma_boundary, and remains a distinct locus.'
+
+    @pytest.mark.parametrize(
+        ("token", "definition"),
+        (
+            ("effective_plasma_boundary", EFFECTIVE_PLASMA_BOUNDARY_DEFINITION),
+            ("safety_factor_minimum_position", SAFETY_FACTOR_MINIMUM_POSITION_DEFINITION),
+        ),
+    )
+    def test_position_locus_is_registered_with_its_definition(
+        token: str, definition: str
+    ) -> None:
+>       locus = load_locus_registry().loci[token]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'effective_plasma_boundary'
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:52: KeyError
+=========================== short test summary info ============================
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_position_locus_is_registered_with_its_definition[effective_plasma_boundary-The plasma boundary a source selects for a quantity when it is not the last closed flux surface: the flux surface the source names as its plasma boundary, which may be a computational or fitted boundary rather than the outermost closed field line. The last closed flux surface itself is plasma_boundary, and remains a distinct locus.]
+1 failed, 13 passed in 0.56s
+EXIT=1
+=== mutation: safety_factor_minimum_position removed ===
+# module.__file__: /tmp/39486-fleet-1319168/s3/negctl/safety_factor_minimum_position/imas_standard_names/__init__.py
+# cwd: /tmp/39486-fleet-1319168/s3/negctl/safety_factor_minimum_position
+.F........F...                                                           [100%]
+=================================== FAILURES ===================================
+_ test_position_locus_is_registered_with_its_definition[safety_factor_minimum_position-The surface on which the signed safety factor reaches its minimum. With reversed shear and negative safety factor, this is a different surface from minimum_absolute_safety_factor, where the absolute value is minimum, and it is distinct from minimum_safety_factor, which is the value rather than a locus.] _
+
+token = 'safety_factor_minimum_position'
+definition = 'The surface on which the signed safety factor reaches its minimum. With reversed shear and negative safety factor, th... the absolute value is minimum, and it is distinct from minimum_safety_factor, which is the value rather than a locus.'
+
+    @pytest.mark.parametrize(
+        ("token", "definition"),
+        (
+            ("effective_plasma_boundary", EFFECTIVE_PLASMA_BOUNDARY_DEFINITION),
+            ("safety_factor_minimum_position", SAFETY_FACTOR_MINIMUM_POSITION_DEFINITION),
+        ),
+    )
+    def test_position_locus_is_registered_with_its_definition(
+        token: str, definition: str
+    ) -> None:
+>       locus = load_locus_registry().loci[token]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'safety_factor_minimum_position'
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:52: KeyError
+__ test_safety_factor_minimum_position_is_distinct_from_the_absolute_minimum ___
+
+    def test_safety_factor_minimum_position_is_distinct_from_the_absolute_minimum() -> None:
+        registry = load_locus_registry()
+    
+>       assert {"minimum_absolute_safety_factor", "safety_factor_minimum_position"} <= set(
+            registry.loci
+        )
+E       AssertionError: assert {'minimum_abs...mum_position'} <= {'active_limi...a_strap', ...}
+E         
+E         Extra items in the left set:
+E         'safety_factor_minimum_position'
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:98: AssertionError
+=========================== short test summary info ============================
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_position_locus_is_registered_with_its_definition[safety_factor_minimum_position-The surface on which the signed safety factor reaches its minimum. With reversed shear and negative safety factor, this is a different surface from minimum_absolute_safety_factor, where the absolute value is minimum, and it is distinct from minimum_safety_factor, which is the value rather than a locus.]
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_safety_factor_minimum_position_is_distinct_from_the_absolute_minimum
+2 failed, 12 passed in 0.55s
+EXIT=1
+=== mutation: flux_expansion_factor removed ===
+# module.__file__: /tmp/39486-fleet-1319168/s3/negctl/flux_expansion_factor/imas_standard_names/__init__.py
+# cwd: /tmp/39486-fleet-1319168/s3/negctl/flux_expansion_factor
+..F....FF.....                                                           [100%]
+=================================== FAILURES ===================================
+____________ test_flux_expansion_factor_is_a_documented_scalar_base ____________
+
+    def test_flux_expansion_factor_is_a_documented_scalar_base() -> None:
+>       base = load_physical_bases().bases["flux_expansion_factor"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'flux_expansion_factor'
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:60: KeyError
+_ test_unblocked_spelling_parses_strictly_and_round_trips[flux_expansion_factor_at_limiter] _
+
+name = 'flux_expansion_factor_at_limiter'
+
+    @pytest.mark.parametrize(
+        "name",
+        (
+            "pressure_at_effective_plasma_boundary",
+            "density_at_effective_plasma_boundary",
+            "safety_factor_at_safety_factor_minimum_position",
+            "normalized_poloidal_flux_coordinate_at_safety_factor_minimum_position",
+            "flux_expansion_factor_at_limiter",
+            "flux_expansion_factor_of_divertor_target",
+        ),
+    )
+    def test_unblocked_spelling_parses_strictly_and_round_trips(name: str) -> None:
+>       assert compose(parse(name, strict=True).ir) == name
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+imas_standard_names/grammar/parser.py:2250: in parse
+    result = _parse_uncached(name, v, strict=strict)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+imas_standard_names/grammar/parser.py:2189: in _parse_uncached
+    base, qualifiers, projection = _match_base_with_qualifiers(s, v)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'flux_expansion_factor'
+v = Vocabularies(axes=frozenset({'z', 'poloidal', 'normalized_vertical', 'toroidal', 'y', 'radial', 'normalized_poloidal',...qualifiable_loci=frozenset({'separatrix', 'divertor_target', 'divertor_plate', 'midplane', 'x_point', 'strike_point'}))
+_allow_projection = True
+
+    def _match_base_with_qualifiers(
+        s: str, v: Vocabularies, *, _allow_projection: bool = True
+    ) -> tuple[QuantityOrCarrier, list[Qualifier], AxisProjection | None]:
+        """Match ``s`` as ``[axis_][qualifier_]*(base|carrier)``.
+    
+        Resolution priority: carrier > base > axis > qualifier.
+    
+        When ``_allow_projection`` is True (the default), an axis prefix
+        followed by a resolvable base/carrier is interpreted as a projection:
+        axis + quantity base → COMPONENT, axis + carrier → COORDINATE.
+        Nested projections (projection inside a projection) are blocked by
+        recursing with ``_allow_projection=False``.
+    
+        Returns ``(base_or_carrier, qualifiers, projection_or_none)``.
+        """
+    
+        if s in v.carrier_aliases:
+            return (
+                QuantityOrCarrier(token=v.carrier_aliases[s], kind=BaseKind.GEOMETRY),
+                [],
+                None,
+            )
+        if s in v.base_aliases:
+            return (
+                QuantityOrCarrier(token=v.base_aliases[s], kind=BaseKind.QUANTITY),
+                [],
+                None,
+            )
+        if s in v.carriers:
+            return QuantityOrCarrier(token=s, kind=BaseKind.GEOMETRY), [], None
+        if s in v.bases:
+            return QuantityOrCarrier(token=s, kind=BaseKind.QUANTITY), [], None
+    
+        parts = s.split("_")
+    
+        # A plane token may also be a projection axis (poloidal). When the
+        # remainder is explicitly cross-sectional, the section-plane reading is
+        # authoritative and must win before projection matching.
+        for split in range(len(parts) - 1, 0, -1):
+            prefix = "_".join(parts[:split])
+            rest = "_".join(parts[split:])
+            section_plane = v.section_planes.get(prefix)
+            if section_plane is None or not rest:
+                continue
+            try:
+                base, deeper, inner_proj = _match_base_with_qualifiers(
+                    rest, v, _allow_projection=False
+                )
+            except ParseError:
+                continue
+            cross_sectional = base.token == "cross_section" or any(
+                qualifier.token == "cross_sectional" for qualifier in deeper
+            )
+            if inner_proj is not None or not cross_sectional:
+                continue
+            return (
+                base,
+                [Qualifier(token=section_plane, category="section_plane"), *deeper],
+                None,
+            )
+    
+        # --- Priority 3: axis prefix → projection ---
+        if _allow_projection:
+            projection_axes = v.axes | v.component_axes
+            for split in range(len(parts) - 1, 0, -1):
+                prefix = "_".join(parts[:split])
+                rest = "_".join(parts[split:])
+                if prefix not in projection_axes or not rest:
+                    continue
+                try:
+                    base, quals, inner_proj = _match_base_with_qualifiers(
+                        rest, v, _allow_projection=False
+                    )
+                except ParseError:
+                    continue
+                if inner_proj is not None:
+                    continue  # nested projections not allowed
+                shape = (
+                    ProjectionShape.COORDINATE
+                    if base.kind is BaseKind.GEOMETRY
+                    else ProjectionShape.COMPONENT
+                )
+                allowed_axes = (
+                    v.axes
+                    if shape is ProjectionShape.COORDINATE
+                    else (v.component_axes or v.axes)
+                )
+                if prefix not in allowed_axes:
+                    continue
+                return base, quals, AxisProjection(axis=prefix, shape=shape)
+    
+        # --- Priority 4: qualifier prefix ---
+        for split in range(len(parts) - 1, 0, -1):
+            prefix = "_".join(parts[:split])
+            rest = "_".join(parts[split:])
+            if prefix not in v.qualifiers:
+                continue
+            if not rest:
+                continue
+            try:
+                base, deeper, proj = _match_base_with_qualifiers(
+                    rest, v, _allow_projection=_allow_projection
+                )
+            except ParseError:
+                continue
+            return (
+                base,
+                [
+                    Qualifier(token=prefix, category=v.qualifier_categories.get(prefix)),
+                    *deeper,
+                ],
+                proj,
+            )
+    
+        suggestions = get_close_matches(s, list(v.base_universe()), n=3)
+>       raise ParseError(
+            f"residue {s!r} does not match any physical_base or geometry_carrier; "
+            f"nearest candidates: {suggestions or '(none)'}",
+            suggestions=suggestions,
+            residue=s,
+        )
+E       imas_standard_names.grammar.parser.ParseError: residue 'flux_expansion_factor' does not match any physical_base or geometry_carrier; nearest candidates: ['peaking_factor']
+
+imas_standard_names/grammar/parser.py:1435: ParseError
+_ test_unblocked_spelling_parses_strictly_and_round_trips[flux_expansion_factor_of_divertor_target] _
+
+name = 'flux_expansion_factor_of_divertor_target'
+
+    @pytest.mark.parametrize(
+        "name",
+        (
+            "pressure_at_effective_plasma_boundary",
+            "density_at_effective_plasma_boundary",
+            "safety_factor_at_safety_factor_minimum_position",
+            "normalized_poloidal_flux_coordinate_at_safety_factor_minimum_position",
+            "flux_expansion_factor_at_limiter",
+            "flux_expansion_factor_of_divertor_target",
+        ),
+    )
+    def test_unblocked_spelling_parses_strictly_and_round_trips(name: str) -> None:
+>       assert compose(parse(name, strict=True).ir) == name
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+imas_standard_names/grammar/parser.py:2250: in parse
+    result = _parse_uncached(name, v, strict=strict)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+imas_standard_names/grammar/parser.py:2189: in _parse_uncached
+    base, qualifiers, projection = _match_base_with_qualifiers(s, v)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'flux_expansion_factor'
+v = Vocabularies(axes=frozenset({'z', 'poloidal', 'normalized_vertical', 'toroidal', 'y', 'radial', 'normalized_poloidal',...qualifiable_loci=frozenset({'separatrix', 'divertor_target', 'divertor_plate', 'midplane', 'x_point', 'strike_point'}))
+_allow_projection = True
+
+    def _match_base_with_qualifiers(
+        s: str, v: Vocabularies, *, _allow_projection: bool = True
+    ) -> tuple[QuantityOrCarrier, list[Qualifier], AxisProjection | None]:
+        """Match ``s`` as ``[axis_][qualifier_]*(base|carrier)``.
+    
+        Resolution priority: carrier > base > axis > qualifier.
+    
+        When ``_allow_projection`` is True (the default), an axis prefix
+        followed by a resolvable base/carrier is interpreted as a projection:
+        axis + quantity base → COMPONENT, axis + carrier → COORDINATE.
+        Nested projections (projection inside a projection) are blocked by
+        recursing with ``_allow_projection=False``.
+    
+        Returns ``(base_or_carrier, qualifiers, projection_or_none)``.
+        """
+    
+        if s in v.carrier_aliases:
+            return (
+                QuantityOrCarrier(token=v.carrier_aliases[s], kind=BaseKind.GEOMETRY),
+                [],
+                None,
+            )
+        if s in v.base_aliases:
+            return (
+                QuantityOrCarrier(token=v.base_aliases[s], kind=BaseKind.QUANTITY),
+                [],
+                None,
+            )
+        if s in v.carriers:
+            return QuantityOrCarrier(token=s, kind=BaseKind.GEOMETRY), [], None
+        if s in v.bases:
+            return QuantityOrCarrier(token=s, kind=BaseKind.QUANTITY), [], None
+    
+        parts = s.split("_")
+    
+        # A plane token may also be a projection axis (poloidal). When the
+        # remainder is explicitly cross-sectional, the section-plane reading is
+        # authoritative and must win before projection matching.
+        for split in range(len(parts) - 1, 0, -1):
+            prefix = "_".join(parts[:split])
+            rest = "_".join(parts[split:])
+            section_plane = v.section_planes.get(prefix)
+            if section_plane is None or not rest:
+                continue
+            try:
+                base, deeper, inner_proj = _match_base_with_qualifiers(
+                    rest, v, _allow_projection=False
+                )
+            except ParseError:
+                continue
+            cross_sectional = base.token == "cross_section" or any(
+                qualifier.token == "cross_sectional" for qualifier in deeper
+            )
+            if inner_proj is not None or not cross_sectional:
+                continue
+            return (
+                base,
+                [Qualifier(token=section_plane, category="section_plane"), *deeper],
+                None,
+            )
+    
+        # --- Priority 3: axis prefix → projection ---
+        if _allow_projection:
+            projection_axes = v.axes | v.component_axes
+            for split in range(len(parts) - 1, 0, -1):
+                prefix = "_".join(parts[:split])
+                rest = "_".join(parts[split:])
+                if prefix not in projection_axes or not rest:
+                    continue
+                try:
+                    base, quals, inner_proj = _match_base_with_qualifiers(
+                        rest, v, _allow_projection=False
+                    )
+                except ParseError:
+                    continue
+                if inner_proj is not None:
+                    continue  # nested projections not allowed
+                shape = (
+                    ProjectionShape.COORDINATE
+                    if base.kind is BaseKind.GEOMETRY
+                    else ProjectionShape.COMPONENT
+                )
+                allowed_axes = (
+                    v.axes
+                    if shape is ProjectionShape.COORDINATE
+                    else (v.component_axes or v.axes)
+                )
+                if prefix not in allowed_axes:
+                    continue
+                return base, quals, AxisProjection(axis=prefix, shape=shape)
+    
+        # --- Priority 4: qualifier prefix ---
+        for split in range(len(parts) - 1, 0, -1):
+            prefix = "_".join(parts[:split])
+            rest = "_".join(parts[split:])
+            if prefix not in v.qualifiers:
+                continue
+            if not rest:
+                continue
+            try:
+                base, deeper, proj = _match_base_with_qualifiers(
+                    rest, v, _allow_projection=_allow_projection
+                )
+            except ParseError:
+                continue
+            return (
+                base,
+                [
+                    Qualifier(token=prefix, category=v.qualifier_categories.get(prefix)),
+                    *deeper,
+                ],
+                proj,
+            )
+    
+        suggestions = get_close_matches(s, list(v.base_universe()), n=3)
+>       raise ParseError(
+            f"residue {s!r} does not match any physical_base or geometry_carrier; "
+            f"nearest candidates: {suggestions or '(none)'}",
+            suggestions=suggestions,
+            residue=s,
+        )
+E       imas_standard_names.grammar.parser.ParseError: residue 'flux_expansion_factor' does not match any physical_base or geometry_carrier; nearest candidates: ['peaking_factor']
+
+imas_standard_names/grammar/parser.py:1435: ParseError
+=========================== short test summary info ============================
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_flux_expansion_factor_is_a_documented_scalar_base
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_unblocked_spelling_parses_strictly_and_round_trips[flux_expansion_factor_at_limiter]
+FAILED tests/grammar/test_effective_boundary_and_flux_expansion_terms.py::test_unblocked_spelling_parses_strictly_and_round_trips[flux_expansion_factor_of_divertor_target]
+3 failed, 11 passed in 0.69s
+EXIT=1

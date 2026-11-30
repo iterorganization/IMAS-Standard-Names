@@ -591,6 +591,15 @@ loci:
     type: position
     allowed_relations: [at, of]
     definition: The spatial location identified as the ece channel emission position in the relevant plasma, diagnostic, or plant context.
+  effective_plasma_boundary:
+    type: position
+    allowed_relations: [at, of]
+    definition: >-
+      The plasma boundary a source selects for a quantity when it is not the
+      last closed flux surface: the flux surface the source names as its
+      plasma boundary, which may be a computational or fitted boundary rather
+      than the outermost closed field line. The last closed flux surface
+      itself is plasma_boundary, and remains a distinct locus.
   emissivity_peak:
     type: position
     allowed_relations: [at, of]
@@ -795,6 +804,15 @@ loci:
     type: position
     allowed_relations: [at, of]
     definition: The spatial location identified as the post sawtooth crash in the relevant plasma, diagnostic, or plant context.
+  safety_factor_minimum_position:
+    type: position
+    allowed_relations: [at, of]
+    definition: >-
+      The surface on which the signed safety factor reaches its minimum. With
+      reversed shear and negative safety factor, this is a different surface
+      from minimum_absolute_safety_factor, where the absolute value is
+      minimum, and it is distinct from minimum_safety_factor, which is the
+      value rather than a locus.
   sawtooth_inversion_radius:
     type: position
     allowed_relations: [at, of]
