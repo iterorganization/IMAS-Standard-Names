@@ -33,7 +33,30 @@
   "plan_slug": "physics-domain-vocabulary",
   "plan_version": 23,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "f0a8b70af1eead4cf635b2f731f02f20a8ef43aa",
+      "commit_basis": "edit",
+      "finding": "evidence_paths-1",
+      "note": "Section 4's suite arms are committed at flux-expansion-suite-base.log and flux-expansion-suite-head.log",
+      "reason": "",
+      "when": "2026-11-30T15:00:38.177037+00:00"
+    }
+  ],
+  "responses": {
+    "evidence_paths-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "f0a8b70af1eead4cf635b2f731f02f20a8ef43aa",
+      "commit_basis": "edit",
+      "note": "Section 4's suite arms are committed at flux-expansion-suite-base.log and flux-expansion-suite-head.log",
+      "reason": "",
+      "when": "2026-11-30T15:00:38.177037+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261130T143101761035-plan-review-of-physics-domain-vocabulary.json",
   "review_run_id": "r-20261130T143101761035-plan-review-of-physics-domain-vocabulary",
   "reviewed_blob_sha": "79a45a4ebd67faa2dc9fd0027b6b67c737eaa80e",
   "rubric": "content",
