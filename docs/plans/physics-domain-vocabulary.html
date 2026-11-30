@@ -24,7 +24,7 @@
 <title>The Physics-Domain Vocabulary Names Physics | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="14">
+<meta name="plan-version" content="15">
 <meta name="plan-modified" content="2026-11-30">
 </head>
 <body>
@@ -96,6 +96,9 @@
 </div>
 <div class="r-comment" data-section="s3" data-id="c-run-r-20261130T021926927226-review-of-physics-domain-vocabulary-s3-c465192bbb3d" data-who="reckon-build" data-when="2026-11-30T02:28:53.703Z">
     <div class="r-comment-body"><p>Reviewed c465192 against base e8cd6c1 and scored goal_fidelity 19, evidence 18, scope_discipline 16, durability 19, fit 19, reuse 20 (total 111), with 0 added failures and two non-blocking findings (the grammar-terms.log head arm pins no revision sha; the source manifest overstates standard_terms() coverage of the physical base).</p></div>
+</div>
+<div class="r-comment" data-section="s3" data-id="c-run-r-20261130T013357001770-physics-domain-vocabulary-s3" data-who="reckon-build" data-when="2026-11-30T02:19:19.339Z">
+    <div class="r-comment-body"><p>Registered effective_plasma_boundary and safety_factor_minimum_position as position loci and flux_expansion_factor as a scalar physical base, each with its ruled definition on the vocabulary entry; the six unblocked spellings now parse strictly and round-trip (6/6 at head, 0/6 at base in grammar-terms.log), the two existing spellings keep their base and locus tokens, minimum_safety_factor stays refused as a locus, and removing any one term from a copy makes the new contract test fail (3/3, EXIT=1); the whole suite adds no failure at head (2448 passed, EXIT=0) against base (2432 passed, 2 failed, both a scratch-tree artifact).</p></div>
 </div>
 </section>
 </main>
