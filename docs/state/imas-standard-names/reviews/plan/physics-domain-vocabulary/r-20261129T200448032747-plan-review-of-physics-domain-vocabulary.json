@@ -25,7 +25,30 @@
   "plan_slug": "physics-domain-vocabulary",
   "plan_version": 6,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "572446fffeee5f5e4b13ede4336dafbb9dd13e3e",
+      "commit_basis": "edit",
+      "finding": "reasoning-1",
+      "note": "s1 now makes plasma_state the umbrella: a quantity that also fits a more specific domain belongs there, and transport holds fluxes, coefficients, convection velocities, confinement times, neoclassical currents and source terms, with thermal_energy_confinement_time, bootstrap_current_density and convection_velocity named as transport and electron_temperature, ion_density as plasma_state; the done-when requires the plasma_state description to state the precedence (572446f)",
+      "reason": "",
+      "when": "2026-11-30T01:17:44.152213+00:00"
+    }
+  ],
+  "responses": {
+    "reasoning-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "572446fffeee5f5e4b13ede4336dafbb9dd13e3e",
+      "commit_basis": "edit",
+      "note": "s1 now makes plasma_state the umbrella: a quantity that also fits a more specific domain belongs there, and transport holds fluxes, coefficients, convection velocities, confinement times, neoclassical currents and source terms, with thermal_energy_confinement_time, bootstrap_current_density and convection_velocity named as transport and electron_temperature, ion_density as plasma_state; the done-when requires the plasma_state description to state the precedence (572446f)",
+      "reason": "",
+      "when": "2026-11-30T01:17:44.152213+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261129T200448032747-plan-review-of-physics-domain-vocabulary.json",
   "review_run_id": "r-20261129T200448032747-plan-review-of-physics-domain-vocabulary",
   "reviewed_blob_sha": "ec400d316f794b6eede345e9af11e6bb62230146",
   "rubric": "content",
