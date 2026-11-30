@@ -24,7 +24,7 @@
 <title>The Physics-Domain Vocabulary Names Physics | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="26">
+<meta name="plan-version" content="27">
 <meta name="plan-modified" content="2026-11-30">
 </head>
 <body>
@@ -116,6 +116,9 @@
 </div>
 <div class="r-comment" data-section="s4" data-id="c-run-r-20261130T160529407055-review-of-pdv-flux-expansion-triple-043604a5acbf" data-who="reckon-build" data-when="2026-11-30T16:34:34.144Z">
     <div class="r-comment-body"><p>Reviewed r-20261130T143048529974-pdv-flux-expansion-triple at base 9e7e6f1..head 043604a; parsed record scores goal_fidelity 18, evidence 16, scope_discipline 15, durability 19, fit 18, reuse 20 (total 106), added_failure_count 0 with no added ids, and two non-blocking findings (base arm actually admits four of six spellings as component projections where the fragment says two and the done_when says refuses; head suite arm revision 6003184 differs from reviewed head 043604a, docs-only delta).</p></div>
+</div>
+<div class="r-comment" data-section="s4" data-id="c-run-r-20261130T143048529974-pdv-flux-expansion-triple" data-who="reckon-build" data-when="2026-11-30T16:05:14.266Z">
+    <div class="r-comment-body"><p>Registered toroidal_flux_expansion_factor and poloidal_flux_expansion_factor as scalar physical bases and rewrote flux_expansion_factor as their product; all six target spellings parse strictly and round-trip with projection=None (base arm: both new quantities absent, the two spellings only a vector-component projection of the total; contract test red under two mutations; whole suite head 2461 passed and 0 failed vs base 2450 passed and 2 failed, the two base failures both a no-git extraction artifact).</p></div>
 </div>
 </section>
 </main>
