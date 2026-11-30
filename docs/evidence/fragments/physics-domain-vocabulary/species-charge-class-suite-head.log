@@ -1,0 +1,71 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+ssss.................................................................... [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+..............................................................s.s....... [ 61%]
+.......sss....s.ss.........ss..s..s......s.s..............sss....s.ss... [ 63%]
+......ss..s..s........ssss.............................................. [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+......x................................xxxxxxxxxxxxxxxxxxx.............. [ 74%]
+........................................................................ [ 77%]
+...................................x.xxx.x.............................. [ 80%]
+..x...x.x............................................................... [ 83%]
+...............................x........................................ [ 86%]
+...................................x..x................................. [ 88%]
+..................................xxxx.x.....xxx..xxxxxxxxxx.x...xxxx.xx [ 91%]
+xxxx.....xx.xx..xx.xxxxxxxx.x........................................... [ 94%]
+...............................x..x..x...........xx..................... [ 97%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../../imas-standard-names/.venv/lib/python3.13/site-packages/_pytest/python.py:124
+  /home/ITER/mcintos/Code/imas-standard-names/.venv/lib/python3.13/site-packages/_pytest/python.py:124: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/issues/test_gh_repo.py::test_remote_regex_match, argvalues type: product
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../../../../imas-standard-names/.venv/lib/python3.13/site-packages/_pytest/python.py:124
+  /home/ITER/mcintos/Code/imas-standard-names/.venv/lib/python3.13/site-packages/_pytest/python.py:124: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_repository.py::test_remote_regex_match, argvalues type: product
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+tests/issues/test_links.py::test_update_links
+  /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/pdv-species-charge-class-part/tests/issues/test_links.py:10: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(temp_dir=tmp_path):
+
+tests/issues/test_queries.py::test_has_standardname
+tests/issues/test_queries.py::test_has_not_standardname
+tests/issues/test_queries.py::test_get_standardname
+tests/issues/test_queries.py::test_get_standardname_error
+  /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/pdv-species-charge-class-part/tests/issues/conftest.py:41: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(temp_dir=path) as temp_dir:
+
+tests/issues/test_update_links.py::test_update_links
+  /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/pdv-species-charge-class-part/tests/issues/test_update_links.py:10: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(temp_dir=tmp_path):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2481 passed, 32 skipped, 80 xfailed, 8 warnings in 1088.10s (0:18:08)
+EXIT=0
+DONE_head
