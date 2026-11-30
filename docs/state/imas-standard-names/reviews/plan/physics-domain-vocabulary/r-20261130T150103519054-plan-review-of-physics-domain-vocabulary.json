@@ -1,0 +1,69 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-11-30T15:30:28.239Z",
+  "dispatched_at": "2026-11-30T15:07:12Z",
+  "findings": [
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:51",
+      "id": "done_when-1",
+      "reason": "without `docs/state/` in the exclusion set (or a narrowing to user documentation) the \"exactly this set\" clause contradicts the plan's own principle that records of past state are exempt, and a re-run of \u00a71's sweep still fails on files no node should edit.",
+      "text": "\u00a71 is `done`, but its sweep clause (\"Every other file under docs/ is swept\") omits `docs/state/` from the exclusion set while seven generated files under `docs/state/imas-standard-names/` (reviews/plan, reviews/run and runs) still name a removed value or the old 32-value count, so the done-when as written cannot be satisfied without hand-editing generated run records \u2014 a defect the previous review already logged and the author did not fold into the exclusion set",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:86",
+      "id": "done_when-2",
+      "reason": "a node could ship a control that does not fire; the section must state that the total now requires a definition-text/product assertion (toroidal\u00b7poloidal) for the \"restore \u00a73\" mutation to fail, or drop that mutation as a control.",
+      "text": "the flux-expansion negative control says \"restoring \u00a73's single definition\" makes the contract test fail, but \u00a74 itself asserts the total `flux_expansion_factor` keeps \"the same poloidal-field ratio\" as \u00a73's single definition, so a test that pins the three definitions by value cannot distinguish the two and the third mutation will pass",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:62",
+      "id": "reasoning-1",
+      "reason": "a notes node told to describe charge-class \"subjects\" either invents a subject token that \u00a75's test rejects or contradicts \u00a75's own definition, so the phrase must read charge classes / charge-class qualifiers.",
+      "text": "\u00a72 requires the release notes to name \"the species charge-class subjects of \u00a75\", but \u00a75 states the charge class is \"not a compound subject token\" and its done-when requires that \"No subject token is added\" with a test asserting the subject vocabulary is unchanged, so \u00a72's wording describes a deliverable \u00a75 forbids",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:90",
+      "id": "reasoning-2",
+      "reason": "the 3,149 figure is corroborated elsewhere in imas-codex and the live names are obtainable from the imas-codex pipeline the plan already relies on, so the imprecise pointer does not misroute a mechanism; still worth correcting the citation.",
+      "text": "\u00a75's collision done-when bounds the check against \"the 3,149 live imas-codex names listed in `imas-codex:sn-case-file-generation#s5`'s collision check\", but that section states the collision check as a done-when requirement and lists no names, so the cited anchor supplies a method, not the named input",
+      "type": "reasoning",
+      "would_change": false
+    }
+  ],
+  "plan_commit": "f0a8b70af1eead4cf635b2f731f02f20a8ef43aa",
+  "plan_fingerprint": "bf71612d165b5ebc5ba36a7a36284ab266364248797a4023cd6a18cda6b5fe6a",
+  "plan_slug": "physics-domain-vocabulary",
+  "plan_version": 24,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261130T150103519054-plan-review-of-physics-domain-vocabulary",
+  "reviewed_blob_sha": "5cb538a7acdbfc73de9e7e200320c7f2e9a0a60b",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 docs/schema.md, docs/schema_tool_redesign.md, docs/development/style-guide.md, docs/catalog-expert-review-remediation.html, docs/evidence/fragments/physics-domain-vocabulary/, tag v0.12.0rc1 and imas-codex:sn-case-file-generation#s5 all resolve; extensionless hrefs were read as `<path>.html`.",
+    "done_when": "a finding \u2014 \u00a71 is marked done but its docs sweep (`docs/plans/physics-domain-vocabulary.html:51`) excludes only plans/evidence/archive, so generated `docs/state/` records fall inside the sweep and seven of them still state \"32 values\" or `core_plasma_physics`; and \u00a74's flux-expansion control at line 86 cannot fail on a value-pin.",
+    "evidence_paths": "pass \u2014 every gate, negative control and suite log sits under `docs/evidence/fragments/physics-domain-vocabulary/`, a committed durable directory that already holds the \u00a71 and \u00a73 logs, and no measure is written to a scratchpad or node-local temp path.",
+    "naming": "pass \u2014 the symbols the plan introduces are vocabulary values (plasma_state, flux_expansion_factor, ion/neutral charge class), named by the quantity they mean, with no plan labels, stage names, ticket numbers or changelog prose reaching code.",
+    "reasoning": "a finding \u2014 \u00a72 line 62 describes \u00a75's charge class as \"species charge-class subjects\" while \u00a75 defines it as explicitly not a subject and its test asserts no subject token is added; \u00a75 line 90 also attributes a list of 3,149 names to a section that lists none.",
+    "single_goal": "pass \u2014 each section names one deliverable (\u00a71 the physical-domain vocabulary, \u00a72 the tagged release, \u00a73 the three grammar terms, \u00a74 the flux-expansion decomposition, \u00a75 the charge-class axis).",
+    "wiring": "pass \u2014 plan-section-depends-on resolves (\u00a72->\u00a71,\u00a73,\u00a74,\u00a75; \u00a74->\u00a73), the \u00a71/\u00a73 `done` statuses match the landed vocabulary (plasma_state present, generated enum agrees, the three \u00a73 terms in locus_registry/physical_bases), and plan-blocks imas-codex:domains-follow-the-physics resolves to an existing plan."
+  },
+  "section_digests": {
+    "_document": "bd7d678fb7ec7171a418c5b705b4aebba02bdfc72c1780087f03a6d0ad16b604",
+    "s1": "1e3426b5041b2c2e836b763910349e8edb89e75a56d196a6b949fe1bb483f73e",
+    "s2": "95b7b24428c7703c9b426431a72bc0331ba5c57b9400d2a66911fa921683ab62",
+    "s3": "f7c1a64190bb29b88afbe84c2a7e4dcd307de07c89d9639c108de752eb277154",
+    "s4": "3de41410c3dcd15669d1a782339742d6dc9e875c5ef3040b27df84de76fcd7a3",
+    "s5": "df884b1db8e0ead01794757bcf29e81d6303efbb22f642c25b8b15b7e3361682"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-11-30T15:30:32.366856+00:00",
+  "total": null
+}
