@@ -53,6 +53,16 @@
       "note": "Section 5's suite arms are committed at species-charge-class-suite-base.log and species-charge-class-suite-head.log",
       "reason": "",
       "when": "2026-11-30T15:00:41.231109+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "f0a8b70af1eead4cf635b2f731f02f20a8ef43aa",
+      "commit_basis": "edit",
+      "finding": "reasoning-1",
+      "note": "Section 5 now makes the charge class a separate part of the parse, adds no subject token (a test asserts the subject vocabulary is unchanged), and states why: subjects are species only and ion is an independent axis; the running worker was stopped before any commit and is re-dispatched",
+      "reason": "",
+      "when": "2026-11-30T15:00:44.124545+00:00"
     }
   ],
   "responses": {
@@ -73,6 +83,15 @@
       "note": "Section 5's suite arms are committed at species-charge-class-suite-base.log and species-charge-class-suite-head.log",
       "reason": "",
       "when": "2026-11-30T15:00:41.231109+00:00"
+    },
+    "reasoning-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "f0a8b70af1eead4cf635b2f731f02f20a8ef43aa",
+      "commit_basis": "edit",
+      "note": "Section 5 now makes the charge class a separate part of the parse, adds no subject token (a test asserts the subject vocabulary is unchanged), and states why: subjects are species only and ion is an independent axis; the running worker was stopped before any commit and is re-dispatched",
+      "reason": "",
+      "when": "2026-11-30T15:00:44.124545+00:00"
     }
   },
   "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261130T143101761035-plan-review-of-physics-domain-vocabulary.json",
