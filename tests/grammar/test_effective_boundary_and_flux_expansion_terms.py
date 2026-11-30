@@ -29,14 +29,40 @@ SAFETY_FACTOR_MINIMUM_POSITION_DEFINITION = (
     "value rather than a locus."
 )
 FLUX_EXPANSION_FACTOR_DEFINITION = (
-    "The poloidal magnetic-field strength on the separatrix at the outboard "
-    "midplane, divided by the poloidal magnetic-field strength at the "
-    "location the name states, on the same flux surface. It expresses how "
-    "much the flux bundle expands between the midplane and that location, so "
-    "it exceeds one where the flux bundle widens toward a divertor target. "
-    "The reference location and the direction are part of the definition and "
-    "are never left to a name."
+    "The total flux expansion, B_pol,u / B_pol,t: the poloidal magnetic-field "
+    "strength on the separatrix at the outboard midplane, divided by the "
+    "poloidal magnetic-field strength at the location the name states, on the "
+    "same flux surface. It is the product of toroidal_flux_expansion_factor "
+    "(R_t / R_u) and poloidal_flux_expansion_factor ((B_pol,u R_u) / (B_pol,t "
+    "R_t)), and it is the factor by which the area a flux bundle crosses "
+    "grows, measured in the poloidal plane perpendicular to the flux surfaces "
+    "and swept toroidally. Here u is the separatrix at the outboard midplane "
+    "and t is the location the name states. It equals the data dictionary's "
+    "divertors/divertor/target/flux_expansion, and the reference location and "
+    "direction are part of the definition and are never left to a name."
 )
+POLOIDAL_FLUX_EXPANSION_FACTOR_DEFINITION = (
+    "The poloidal flux expansion, (B_pol,u R_u) / (B_pol,t R_t), on the same "
+    "flux surface, where B_pol is the poloidal magnetic-field strength, R the "
+    "major radius, u the separatrix at the outboard midplane and t the "
+    "location the name states. It is the factor by which the spacing between "
+    "two neighbouring flux surfaces widens in the poloidal plane, and it is "
+    "one of the two factors whose product is flux_expansion_factor."
+)
+TOROIDAL_FLUX_EXPANSION_FACTOR_DEFINITION = (
+    "The toroidal flux expansion, R_t / R_u, on the same flux surface, where "
+    "R is the major radius, u the separatrix at the outboard midplane and t "
+    "the location the name states. It approximately equals B_u / B_t (total "
+    "magnetic-field strength) where the toroidal field dominates. It is the "
+    "factor by which the parallel heat flux falls between the midplane and "
+    "that location, it has no poloidal component, and it is one of the two "
+    "factors whose product is flux_expansion_factor."
+)
+_FLUX_EXPANSION_DEFINITIONS = {
+    "flux_expansion_factor": FLUX_EXPANSION_FACTOR_DEFINITION,
+    "poloidal_flux_expansion_factor": POLOIDAL_FLUX_EXPANSION_FACTOR_DEFINITION,
+    "toroidal_flux_expansion_factor": TOROIDAL_FLUX_EXPANSION_FACTOR_DEFINITION,
+}
 
 
 @pytest.mark.parametrize(
@@ -56,11 +82,46 @@ def test_position_locus_is_registered_with_its_definition(
     assert locus.definition == definition
 
 
-def test_flux_expansion_factor_is_a_documented_scalar_base() -> None:
-    base = load_physical_bases().bases["flux_expansion_factor"]
+@pytest.mark.parametrize(
+    ("token", "definition"), tuple(_FLUX_EXPANSION_DEFINITIONS.items())
+)
+def test_flux_expansion_base_is_documented_scalar(token: str, definition: str) -> None:
+    base = load_physical_bases().bases[token]
 
     assert base.kind == "scalar"
-    assert base.definition == FLUX_EXPANSION_FACTOR_DEFINITION
+    assert base.definition == definition
+
+
+def test_total_flux_expansion_documents_itself_as_the_product() -> None:
+    definition = load_physical_bases().bases["flux_expansion_factor"].definition
+
+    assert "product" in definition.casefold()
+    assert "toroidal_flux_expansion_factor" in definition
+    assert "poloidal_flux_expansion_factor" in definition
+
+
+@pytest.mark.parametrize(
+    "name",
+    (
+        "toroidal_flux_expansion_factor_of_divertor_target",
+        "poloidal_flux_expansion_factor_of_divertor_target",
+        "flux_expansion_factor_of_divertor_target",
+        "toroidal_flux_expansion_factor_at_limiter",
+        "poloidal_flux_expansion_factor_at_limiter",
+        "flux_expansion_factor_at_limiter",
+    ),
+)
+def test_flux_expansion_spelling_names_a_scalar_base(name: str) -> None:
+    parsed = parse(name, strict=True)
+
+    assert compose(parsed.ir) == name
+    assert parsed.ir.projection is None
+    assert parsed.ir.base is not None
+    expected = next(
+        token for token in _FLUX_EXPANSION_DEFINITIONS if name.startswith(token)
+    )
+    assert parsed.ir.base.token == expected
+    assert load_physical_bases().bases[expected].kind == "scalar"
 
 
 @pytest.mark.parametrize(
