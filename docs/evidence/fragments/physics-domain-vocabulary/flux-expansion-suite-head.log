@@ -1,6 +1,7 @@
+# revision: 60031847689a09442f8f7597b4fee64f04b83beb
 # command: /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q tests
 # arm: head
-# revision: 6003184 + working tree (source commit registering the two bases)
+# note: run in the node worktree at the source commit registering the two bases
 # tree: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/pdv-flux-expansion-triple
 # host: 98dci4-clu-2020
 # started: 2026-11-30T15:29:57Z
