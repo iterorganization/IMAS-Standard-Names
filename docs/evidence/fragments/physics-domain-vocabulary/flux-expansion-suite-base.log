@@ -1,0 +1,346 @@
+# revision: 9e7e6f1bba26776a6636535fa1ddcde752a0ca56
+# command: /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q tests
+# arm: base
+# revision: 9e7e6f1bba26776a6636535fa1ddcde752a0ca56
+# tree: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/base
+# host: 98dci4-clu-2020
+# started: 2026-11-30T15:09:04Z
+# module.__file__: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/base/imas_standard_names/__init__.py
+# cwd: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/base
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+............................................ssss........................ [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+.................................s.s..............sss....s.ss.........ss [ 61%]
+..s..s......s.s..............sss....s.ss.........ss..s..s........ssss... [ 64%]
+.....................................F.................................. [ 67%]
+........................................................................ [ 70%]
+.................................................x...................... [ 73%]
+..........xxxxxxxxxxxxxxxxxxx........................................... [ 75%]
+........................................................................ [ 78%]
+......x.xxx.x................................x...x.x.................... [ 81%]
+........................................................................ [ 84%]
+..x..............................F...................................... [ 87%]
+......x..x.............................................................. [ 89%]
+.....xxxx.x.....xxx..xxxxxxxxxx.x...xxxx.xxxxxx.....xx.xx..xx.xxxxxxxx.x [ 92%]
+........................................................................ [ 95%]
+..x..x..x...........xx.................................................. [ 98%]
+............................................                             [100%]
+=================================== FAILURES ===================================
+_______________________________ test_remote_url ________________________________
+
+self = Repository(remote='origin', remote_url=None)
+
+    def _remote_url(self):
+        try:
+            return (
+>               subprocess.check_output(
+                    ["git", "config", "--get", f"remote.{self.remote}.url"],
+                    text=True,
+                    stderr=subprocess.PIPE,
+                )
+                .strip()
+                .replace(".git", "")
+            )
+
+imas_standard_names/issues/gh_repo.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/ITER/mcintos/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/lib/python3.13/subprocess.py:472: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'config', '--get', 'remote.origin.url'],)
+kwargs = {'stdout': -1, 'text': True, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'config', '--get', 'remote.origin.url']' returned non-zero exit status 1.
+
+/home/ITER/mcintos/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/lib/python3.13/subprocess.py:577: CalledProcessError
+
+The above exception was the direct cause of the following exception:
+
+    def test_remote_url():
+>       repo = Repository()
+               ^^^^^^^^^^^^
+
+tests/issues/test_gh_repo.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:5: in __init__
+    ???
+imas_standard_names/issues/gh_repo.py:15: in __post_init__
+    self.remote_url = self._remote_url()
+                      ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Repository(remote='origin', remote_url=None)
+
+    def _remote_url(self):
+        try:
+            return (
+                subprocess.check_output(
+                    ["git", "config", "--get", f"remote.{self.remote}.url"],
+                    text=True,
+                    stderr=subprocess.PIPE,
+                )
+                .strip()
+                .replace(".git", "")
+            )
+        except subprocess.CalledProcessError as error:
+>           raise NotADirectoryError(
+                f"Not a git repository or no remote named {self.remote}"
+            ) from error
+E           NotADirectoryError: Not a git repository or no remote named origin
+
+imas_standard_names/issues/gh_repo.py:46: NotADirectoryError
+_______________________________ test_remote_url ________________________________
+
+self = Repository(remote='origin', remote_url=None)
+
+    def _remote_url(self):
+        try:
+            return (
+>               subprocess.check_output(
+                    ["git", "config", "--get", f"remote.{self.remote}.url"],
+                    text=True,
+                    stderr=subprocess.PIPE,
+                )
+                .strip()
+                .replace(".git", "")
+            )
+
+imas_standard_names/issues/gh_repo.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/ITER/mcintos/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/lib/python3.13/subprocess.py:472: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['git', 'config', '--get', 'remote.origin.url'],)
+kwargs = {'stdout': -1, 'text': True, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['git', 'config', '--get', 'remote.origin.url']' returned non-zero exit status 1.
+
+/home/ITER/mcintos/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/lib/python3.13/subprocess.py:577: CalledProcessError
+
+The above exception was the direct cause of the following exception:
+
+    def test_remote_url():
+>       repo = Repository()
+               ^^^^^^^^^^^^
+
+tests/test_repository.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<string>:5: in __init__
+    ???
+imas_standard_names/issues/gh_repo.py:15: in __post_init__
+    self.remote_url = self._remote_url()
+                      ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Repository(remote='origin', remote_url=None)
+
+    def _remote_url(self):
+        try:
+            return (
+                subprocess.check_output(
+                    ["git", "config", "--get", f"remote.{self.remote}.url"],
+                    text=True,
+                    stderr=subprocess.PIPE,
+                )
+                .strip()
+                .replace(".git", "")
+            )
+        except subprocess.CalledProcessError as error:
+>           raise NotADirectoryError(
+                f"Not a git repository or no remote named {self.remote}"
+            ) from error
+E           NotADirectoryError: Not a git repository or no remote named origin
+
+imas_standard_names/issues/gh_repo.py:46: NotADirectoryError
+=============================== warnings summary ===============================
+../../../../../../../Code/imas-standard-names/.venv/lib/python3.13/site-packages/_pytest/python.py:124
+  /home/ITER/mcintos/Code/imas-standard-names/.venv/lib/python3.13/site-packages/_pytest/python.py:124: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/issues/test_gh_repo.py::test_remote_regex_match, argvalues type: product
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../../../../../../../Code/imas-standard-names/.venv/lib/python3.13/site-packages/_pytest/python.py:124
+  /home/ITER/mcintos/Code/imas-standard-names/.venv/lib/python3.13/site-packages/_pytest/python.py:124: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_repository.py::test_remote_regex_match, argvalues type: product
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+tests/issues/test_links.py::test_update_links
+  /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/base/tests/issues/test_links.py:10: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(temp_dir=tmp_path):
+
+tests/issues/test_queries.py::test_has_standardname
+tests/issues/test_queries.py::test_has_not_standardname
+tests/issues/test_queries.py::test_get_standardname
+tests/issues/test_queries.py::test_get_standardname_error
+  /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/base/tests/issues/conftest.py:41: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(temp_dir=path) as temp_dir:
+
+tests/issues/test_update_links.py::test_update_links
+  /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T143048529974-pdv-flux-expansion-triple/scratch/base/tests/issues/test_update_links.py:10: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(temp_dir=tmp_path):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/issues/test_gh_repo.py::test_remote_url - NotADirectoryError: No...
+FAILED tests/test_repository.py::test_remote_url - NotADirectoryError: Not a ...
+2 failed, 2450 passed, 32 skipped, 80 xfailed, 8 warnings in 1246.96s (0:20:46)
+EXIT=1

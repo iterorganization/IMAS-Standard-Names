@@ -203,20 +203,50 @@ bases:
     # extremum qualifier inside the base (energy_peak_flux, energy_maximum_flux).
     extremum_is_transformation: true
   flux_expansion_factor:
-    # Ratio of poloidal field on the outboard-midplane separatrix to that at
-    # the location the name states, on the same flux surface. A ratio between
-    # two loci is not a field value, so it is its own base; the reference
-    # location and direction are fixed here and never left to the name.
+    # The total flux expansion, the product of the toroidal and poloidal
+    # factors below. A ratio between two loci is not a field value, so it is
+    # its own base; the reference location and direction are fixed here and
+    # never left to the name. The bare spelling means the total because
+    # 'total' in this grammar aggregates species or parts, and this total is
+    # a product. The leading 'toroidal' / 'poloidal' tombstones the alternative
+    # of reading either as a vector component: both are scalar bases.
     aliases: []
     kind: scalar
     definition: >-
-      The poloidal magnetic-field strength on the separatrix at the outboard
-      midplane, divided by the poloidal magnetic-field strength at the
-      location the name states, on the same flux surface. It expresses how
-      much the flux bundle expands between the midplane and that location, so
-      it exceeds one where the flux bundle widens toward a divertor target.
-      The reference location and the direction are part of the definition and
-      are never left to a name.
+      The total flux expansion, B_pol,u / B_pol,t: the poloidal magnetic-field
+      strength on the separatrix at the outboard midplane, divided by the
+      poloidal magnetic-field strength at the location the name states, on the
+      same flux surface. It is the product of toroidal_flux_expansion_factor
+      (R_t / R_u) and poloidal_flux_expansion_factor ((B_pol,u R_u) / (B_pol,t
+      R_t)), and it is the factor by which the area a flux bundle crosses
+      grows, measured in the poloidal plane perpendicular to the flux surfaces
+      and swept toroidally. Here u is the separatrix at the outboard midplane
+      and t is the location the name states. It equals the data dictionary's
+      divertors/divertor/target/flux_expansion, and the reference location and
+      direction are part of the definition and are never left to a name.
+  poloidal_flux_expansion_factor:
+    # Toroidal and poloidal are the two factors whose product is the total
+    # flux_expansion_factor. They are scalar bases, not vector components.
+    aliases: []
+    kind: scalar
+    definition: >-
+      The poloidal flux expansion, (B_pol,u R_u) / (B_pol,t R_t), on the same
+      flux surface, where B_pol is the poloidal magnetic-field strength, R the
+      major radius, u the separatrix at the outboard midplane and t the
+      location the name states. It is the factor by which the spacing between
+      two neighbouring flux surfaces widens in the poloidal plane, and it is
+      one of the two factors whose product is flux_expansion_factor.
+  toroidal_flux_expansion_factor:
+    aliases: []
+    kind: scalar
+    definition: >-
+      The toroidal flux expansion, R_t / R_u, on the same flux surface, where
+      R is the major radius, u the separatrix at the outboard midplane and t
+      the location the name states. It approximately equals B_u / B_t (total
+      magnetic-field strength) where the toroidal field dominates. It is the
+      factor by which the parallel heat flux falls between the midplane and
+      that location, it has no poloidal component, and it is one of the two
+      factors whose product is flux_expansion_factor.
   # Dimensionless flux-limiter coefficient (e.g. the factor alpha_m bounding a
   # transport flux to a fraction of its free-streaming value). A specific,
   # named base preferred over the generic 'coefficient' for these quantities.

@@ -1,0 +1,30 @@
+<section id="pdv-flux-expansion-triple" data-plan="physics-domain-vocabulary">
+<h2 id="pdv-flux-expansion-triple-h">Flux expansion is three scalar quantities</h2>
+
+<p id="pdv-flux-expansion-triple-p1">The grammar registers <code>toroidal_flux_expansion_factor</code>,
+<code>poloidal_flux_expansion_factor</code> and <code>flux_expansion_factor</code> as three scalar
+physical bases. The total keeps its spelling and its value; the toroidal and poloidal factors are new.
+With <em>u</em> the separatrix at the outboard midplane and <em>t</em> the location a name states, on the
+same flux surface:</p>
+
+<ul id="pdv-flux-expansion-triple-ul1">
+<li><code>toroidal_flux_expansion_factor</code> = <em>R</em><sub>t</sub> / <em>R</em><sub>u</sub>, the factor by which the parallel heat flux falls between the midplane and that location; it has no poloidal component.</li>
+<li><code>poloidal_flux_expansion_factor</code> = (<em>B</em><sub>pol,u</sub> <em>R</em><sub>u</sub>) / (<em>B</em><sub>pol,t</sub> <em>R</em><sub>t</sub>), the factor by which the spacing between two neighbouring flux surfaces widens in the poloidal plane.</li>
+<li><code>flux_expansion_factor</code> = <em>B</em><sub>pol,u</sub> / <em>B</em><sub>pol,t</sub>, the total, the product of the other two and the data dictionary's <code>divertors/divertor/target/flux_expansion</code>.</li>
+</ul>
+
+<p id="pdv-flux-expansion-triple-p2">Two of the six target spellings parsed before this change, but only as a
+vector-component projection of the total: <code>toroidal_flux_expansion_factor_at_limiter</code> decomposed
+into axis <code>toroidal</code> projected as a component onto the scalar base <code>flux_expansion_factor</code>.
+That reading treats a scalar as if it had vector components. Registering the two multi-word bases lets
+longest-base matching resolve each spelling to its own scalar base, with no axis projection. All six
+(<code>…_of_divertor_target</code> and <code>…_at_limiter</code> for each of the three) parse strictly and
+round-trip.</p>
+
+<h3 id="pdv-flux-expansion-triple-evidence">Evidence</h3>
+<ul id="pdv-flux-expansion-triple-ul2">
+<li>Base and head arms of the six-spelling probe are in <code>flux-expansion-terms.log</code>. At base the two new quantities are absent (<code>present=False</code>) and the two spellings carry <code>projection=component</code>; at head both quantities are present as scalar bases and all six spellings parse with <code>projection=None</code>.</li>
+<li>The contract test pins each of the three definitions and asserts <code>projection is None</code> and a scalar base for all six spellings. Two mutations of a head copy make it fail: deleting the toroidal base (3 failed, <code>EXIT=1</code>), and restoring the single pre-change definition with both new terms removed (8 failed, <code>EXIT=1</code>). Both are recorded in <code>flux-expansion-negative-control.log</code>.</li>
+<li>The whole suite shows no failure added at head against base, base arm at revision <code>9e7e6f1bba26</code> and head arm at revision <code>60031847689a</code> (one log per arm). Base arm: <code>2 failed, 2450 passed, 32 skipped, 80 xfailed, 8 warnings in 1246.96s (0:20:46)</code>, both failures a no-git extraction artifact. Head arm: <code>2461 passed, 32 skipped, 80 xfailed, 8 warnings in 1203.73s (0:20:03)</code>.</li>
+</ul>
+</section>
