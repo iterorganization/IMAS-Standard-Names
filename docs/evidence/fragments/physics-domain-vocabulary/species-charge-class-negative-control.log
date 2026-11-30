@@ -1,0 +1,57 @@
+species charge class: negative control
+A copy of the head tree with one charge class removed from charge_classes.yml
+must make the contract test fail. Two runs, one per removed token; each runs
+with the copy as its own working directory so the copy's package is imported.
+
+=== run 1: removed '- ion' from charge_classes.yml ===
+copy: /tmp/39486-fleet-1319168/negctl
+charge_classes.yml tokens: - neutral 
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_two_charge_classes_are_pinned ______________________
+
+    def test_two_charge_classes_are_pinned() -> None:
+        # The contract: exactly two charge classes, and the vocabulary file drives
+        # them. Removing either from charge_classes.yml makes the loaded set
+        # disagree with the generated enum and fails here.
+        expected = frozenset({"ion", "neutral"})
+        assert frozenset(c.value for c in ChargeClass) == expected
+>       assert load_charge_classes() == expected
+E       AssertionError: assert frozenset({'neutral'}) == frozenset({'ion', 'neutral'})
+E         
+E         Extra items in the right set:
+E         'ion'
+E         Use -v to get more diff
+
+tests/grammar/test_charge_class_segment.py:178: AssertionError
+=========================== short test summary info ============================
+FAILED tests/grammar/test_charge_class_segment.py::test_two_charge_classes_are_pinned
+1 failed in 0.10s
+EXIT=1
+
+=== run 2: removed '- neutral' from charge_classes.yml ===
+copy: /tmp/39486-fleet-1319168/negctl2
+charge_classes.yml tokens: - ion 
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_two_charge_classes_are_pinned ______________________
+
+    def test_two_charge_classes_are_pinned() -> None:
+        # The contract: exactly two charge classes, and the vocabulary file drives
+        # them. Removing either from charge_classes.yml makes the loaded set
+        # disagree with the generated enum and fails here.
+        expected = frozenset({"ion", "neutral"})
+        assert frozenset(c.value for c in ChargeClass) == expected
+>       assert load_charge_classes() == expected
+E       AssertionError: assert frozenset({'ion'}) == frozenset({'ion', 'neutral'})
+E         
+E         Extra items in the right set:
+E         'neutral'
+E         Use -v to get more diff
+
+tests/grammar/test_charge_class_segment.py:178: AssertionError
+=========================== short test summary info ============================
+FAILED tests/grammar/test_charge_class_segment.py::test_two_charge_classes_are_pinned
+1 failed in 0.08s
+EXIT=1
+

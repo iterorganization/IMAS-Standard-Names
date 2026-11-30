@@ -312,6 +312,20 @@ def load_populations() -> frozenset[str]:
     return _load_flat_token_list("populations.yml", "populations")
 
 
+def load_charge_classes() -> frozenset[str]:
+    """Load charge-class tokens from ``charge_classes.yml``.
+
+    Charge-class tokens (ion, neutral) state, for a single species subject,
+    whether the name counts the ions or the neutral particles. Single-token
+    closed segment rendered immediately after the subject; the StandardName
+    model retains the token in the scalar ``charge_class`` segment. These
+    tokens are already species subject tokens — a name carries them as a
+    charge class only after a species subject, which the model decides by
+    position. Flat YAML list of string tokens.
+    """
+    return _load_flat_token_list("charge_classes.yml", "charge_classes")
+
+
 def load_states() -> frozenset[str]:
     """Load state-resolution tokens from ``states.yml``.
 
@@ -593,6 +607,7 @@ TEMPLATE_SEGMENT_KINDS: frozenset[str] = frozenset(
         "orbit",
         "population",
         "subject",
+        "charge_class",
         "state",
         "device",
         "zone",

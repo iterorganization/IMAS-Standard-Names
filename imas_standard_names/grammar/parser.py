@@ -109,6 +109,9 @@ class Vocabularies:
     flux_function_bases: frozenset[str] = field(default_factory=frozenset)
     extremum_infix_bases: frozenset[str] = field(default_factory=frozenset)
     qualifiers: frozenset[str] = field(default_factory=frozenset)
+    # Charge-class tokens (ion, neutral): for a single species subject, say
+    # whether the name counts the ions or the neutrals of that species.
+    charge_classes: frozenset[str] = field(default_factory=frozenset)
     # token → normalized category for the genuine modifier qualifiers
     # (qualifiers.yml). Empty for tokens that only peel as qualifiers via the
     # acceptance union (operators, loci, subjects); IR metadata only.
@@ -204,6 +207,9 @@ def load_default_vocabularies() -> Vocabularies:
     # State-resolution tokens (charge_state, internal_state) peel like
     # qualifiers; the model retains the single token in the ``state`` segment.
     state_quals = vocab_loaders.load_states()
+    # Charge-class tokens (ion, neutral) peel like qualifiers; the model keeps
+    # the second species-role token as the ``charge_class`` segment.
+    charge_class_quals = vocab_loaders.load_charge_classes()
     section_plane_values = vocab_loaders.load_section_planes()
     section_plane_quals = {f"{plane}_plane": plane for plane in section_plane_values}
     representation_quals = vocab_loaders.load_geometry_representations()
@@ -248,6 +254,7 @@ def load_default_vocabularies() -> Vocabularies:
         | population_quals
         | orbit_quals
         | state_quals
+        | charge_class_quals
         | section_plane_quals.keys()
         | representation_quals
         | prefix_op_quals
@@ -267,6 +274,7 @@ def load_default_vocabularies() -> Vocabularies:
     register_role(population_quals, "population")
     register_role(orbit_quals, "orbit")
     register_role(state_quals, "state")
+    register_role(charge_class_quals, "charge_class")
     register_role(frozenset(section_plane_quals), "section_plane")
     register_role(representation_quals, "geometry_representation")
     register_role(zone_quals, "zone")
@@ -313,6 +321,7 @@ def load_default_vocabularies() -> Vocabularies:
             if definition.extremum_is_transformation
         ),
         qualifiers=qualifiers,
+        charge_classes=frozenset(charge_class_quals),
         qualifier_categories=modifier_categories,
         qualifier_roles={
             token: frozenset(roles) for token, roles in qualifier_roles.items()

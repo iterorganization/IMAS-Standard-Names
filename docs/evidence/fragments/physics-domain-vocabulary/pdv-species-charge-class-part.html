@@ -1,0 +1,71 @@
+<!-- Landing record for the species charge class. -->
+<section id="pdv-species-charge-class-part-landing">
+  <p>
+    The grammar now parses an ion or neutral charge class as its own part after
+    a species subject. The segment is <code>charge_class</code>, defined once in
+    <code>grammar/vocabularies/charge_classes.yml</code> and declared in
+    <code>grammar/specification.yml</code> immediately after
+    <code>subject</code> and before <code>state</code>. It renders as
+    <code>&lt;population&gt;_&lt;subject&gt;_&lt;charge_class&gt;_&lt;state&gt;_&lt;channel&gt;_&lt;base&gt;</code>.
+  </p>
+  <p>
+    The charge class is not a compound subject token. The subject stays the
+    species, so the two charge-class variants of one species group together
+    under it, and every bare species spelling (<code>beryllium_density</code>)
+    keeps parsing with no charge class. <code>model_types.py</code> was
+    regenerated from the vocabulary, so the <code>ChargeClass</code>
+    enumeration carries both tokens, and the flat <code>StandardName</code>
+    model gained a <code>charge_class</code> field beside <code>state</code>.
+  </p>
+  <table id="pdv-species-charge-class-part-terms">
+    <thead>
+      <tr><th>name</th><th>subject</th><th>charge class</th><th>base</th><th>locus</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>beryllium_ion_density</code></td><td>beryllium</td><td>ion</td><td>density</td><td>—</td></tr>
+      <tr><td><code>deuterium_neutral_density</code></td><td>deuterium</td><td>neutral</td><td>density</td><td>—</td></tr>
+      <tr><td><code>nitrogen_ion_density_at_divertor_target</code></td><td>nitrogen</td><td>ion</td><td>density</td><td>at divertor_target</td></tr>
+      <tr><td><code>toroidal_beryllium_ion_velocity_at_pedestal_top</code></td><td>beryllium</td><td>ion</td><td>velocity</td><td>at pedestal_top</td></tr>
+      <tr><td><code>line_averaged_xenon_ion_density</code></td><td>xenon</td><td>ion</td><td>density</td><td>line_averaged</td></tr>
+      <tr><td><code>tungsten_ion_temperature</code></td><td>tungsten</td><td>ion</td><td>temperature</td><td>—</td></tr>
+      <tr><td><code>helium_3_neutral_density</code></td><td>helium_3</td><td>neutral</td><td>density</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p id="pdv-species-charge-class-part-definitions">
+    The <code>ion</code> definition states the ions of that species summed over
+    every positive charge state, neutral excluded; the <code>neutral</code>
+    definition states the neutral atoms and molecules, ions excluded. Both are
+    carried on the vocabulary entry, in the grammar reference's "Charge classes"
+    section, and in <code>specification.yml</code>. The class applies to the
+    fusion-fuel and hydrogenic subjects (hydrogen, hydrogenic, deuterium,
+    tritium, helium, helium_3, helium_4) and the impurity elements (carbon,
+    nitrogen, neon, argon, boron, beryllium, tungsten, iron, lithium, oxygen,
+    krypton, xenon); reaction pairs, subjects already of one charge class
+    (alpha_particle, ion, neutral, electron) and non-species entities gain
+    neither.
+  </p>
+  <p id="pdv-species-charge-class-part-measure">
+    Measure: the seven ruled spellings parse strictly and round-trip at head,
+    and every one is refused at base, in one run
+    (<code>species-charge-class.log</code>). The diff of the two arms changes
+    exactly those seven lines; every bare species name and every name drawn from
+    the grammar's own examples and tests (1999 names) has the same parts at head
+    as at base. The subject vocabulary is 58 tokens in both arms, so no subject
+    token was added. Against the live imas-codex snapshot (3149 names, digest
+    <code>cc8f8ed825b51813</code>) none of the seven rulings collides. Removing
+    either charge class from a copy of <code>charge_classes.yml</code> makes the
+    contract test fail (<code>species-charge-class-negative-control.log</code>).
+  </p>
+  <p id="pdv-species-charge-class-part-suite">
+    Whole test suite, one log per arm on the <code>rigel</code> partition. Head is
+    <code>2481 passed, 32 skipped, 80 xfailed, 8 warnings in 1088.10s</code> with
+    <code>EXIT=0</code> (<code>species-charge-class-suite-head.log</code>). The
+    base tree, extracted with <code>git archive</code> and so carrying no
+    <code>.git</code>, is <code>2450 passed</code> with two failures
+    (<code>species-charge-class-suite-base.log</code>); both are
+    <code>test_remote_url</code>, which shells out to git in the working
+    directory and so fails only because the archive has no repository. They pass
+    at head, where a real worktree is present. Head therefore adds no failure
+    against base.
+  </p>
+</section>
