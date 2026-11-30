@@ -23,6 +23,11 @@ the plan.
   the two comment-delimited blocks headed `Fusion fuel + isotopes` and `Impurity elements`;
   `alpha_particle` sits in the first block and gains neither form. Existing qualified subjects such
   as `ion_state`, `ion_charge_state`, `impurity_ion` and `neutral_state` must keep their meaning.
+- Section 5 adds no subject token. `AGENTS.md` (rule 2 of the composition rules) keeps `ion` and
+  `electron` as independent axes, and `subjects.yml` keeps subjects to species and entities, so the
+  charge class is a separate part of the parse. Find the existing segment whose slot follows the
+  subject, or the nearest one, before adding a new segment; a new segment is the last resort and the
+  manifest says why no existing one fits.
 - The collision list for section 5 is the 3,149 live imas-codex names in
   `/home/ITER/mcintos/Code/.reckon-worktrees/imas-codex-c994bf55fb01/8e101d1f-e306-47cb-a56a-48cba5e5c742/grammar-repair-rules/docs/evidence/fragments/sn-case-file-generation/`
   (`grammar-reading-checks.json`, the collision check, and `grammar-reading-checks.py` that produced it). Read it; never write there.
