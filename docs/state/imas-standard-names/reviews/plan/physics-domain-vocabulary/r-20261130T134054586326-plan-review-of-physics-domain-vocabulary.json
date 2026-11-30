@@ -1,0 +1,61 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-11-30T14:24:47.990Z",
+  "dispatched_at": "2026-11-30T14:05:57Z",
+  "findings": [
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:23",
+      "id": "wiring-1",
+      "reason": "\u00a73 is `done` and declared landed, so the missing edge changes no ordering or gate in the present queue; it only documents a dependency the plan already satisfies.",
+      "text": "the `plan-section-depends-on` map lists only `s2`, while \u00a74 builds two qualified names over \u00a73's `flux_expansion_factor` base and states it replaces \u00a73's definition; a future reopening of \u00a73 would let \u00a74 dispatch against an undefined base",
+      "type": "wiring",
+      "would_change": false
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:90",
+      "id": "done_when-1",
+      "reason": "the delimiters are unambiguous to a reader of the one file, and the done-when's seven concrete spellings fix the decisive cases, so the endpoint is checkable even if the exact enumeration is left to the reader.",
+      "text": "\u00a75 scopes its additions to \"every species subject in the fuel-isotope and impurity-element groups\", but those two groups exist only as YAML comment banners in `subjects.yml` (lines 40 and 50), not as structured data, so which subjects must gain `<species>_ion`/`<species>_neutral` is a matter of reading comments and a worker can reasonably include or omit edge entries such as `hydrogenic`",
+      "type": "done_when",
+      "would_change": false
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:86",
+      "id": "reasoning-1",
+      "reason": "the ruling's motivation would be written into the three terms' definitions and the release notes; a motivation that contradicts the plan's own formula propagates into every downstream definition of `toroidal_`/`poloidal_`/`flux_expansion_factor`.",
+      "text": "the section opens by asserting \"the flux expansion that lowers a divertor's design heat load is purely toroidal, with no poloidal component\", yet its own definitions make the target footprint-area growth factor the *total* = `B_pol,u / B_pol,t` (the toroidal `R_t/R_u` cancels in `A_wetted = 2\u03c0R_t\u00b7\u03b4p_t = \u03b4\u03c8/B_pol,t`), a pure poloidal-field ratio \u2014 so the component the section says is absent is exactly the one its total is built from, and the definitions are what the grammar docs and release notes will carry",
+      "type": "reasoning",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "01d0e5234b5a48b4f4e669895669cefaa7f95b3e",
+  "plan_fingerprint": "c51393b43c94b69b7cbf74fcf08f2b0490182d9a778c591ba849a2ad5c38c27b",
+  "plan_slug": "physics-domain-vocabulary",
+  "plan_version": 21,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261130T134054586326-plan-review-of-physics-domain-vocabulary",
+  "reviewed_blob_sha": "ddb9d299edadb2446f0f4c757f29d5d64ce95bb7",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 `v0.12.0rc1` exists as a tag, `docs/evidence/fragments/physics-domain-vocabulary/` holds the prior logs, `flux_expansion_factor` is in `physical_bases.yml:205`, `effective_plasma_boundary`/`safety_factor_minimum_position` are in `locus_registry.yml`, the cross-repo target `imas-codex:sn-case-file-generation#s5` resolves at `docs/plans/sn-case-file-generation.html`, and every token \u00a74/\u00a75 name (`toroidal`, `poloidal`, `line_averaged`, `pedestal_top`, `divertor_target`, `helium_3`, `xenon`, `tungsten`) is registered.",
+    "done_when": "a finding \u2014 \u00a75's set of subjects to qualify is defined by two YAML comment banners (\"Fusion fuel + isotopes\", \"Impurity elements\") in `subjects.yml`, not by structured group data, so the done-when's \"for every species subject in the groups\" leaves the enumerated set to inference.",
+    "evidence_paths": "pass \u2014 \u00a72 writes `docs/evidence/fragments/physics-domain-vocabulary/clean-install.log`, \u00a74 writes `flux-expansion-terms.log` and `flux-expansion-negative-control.log`, \u00a75 writes `species-charge-class.log` and its negative control, all under the evidence tree that already holds the \u00a71 and \u00a73 logs.",
+    "naming": "pass \u2014 \u00a74 and \u00a75 name terms and subjects by mechanism; the \u00a7-references live only in prose, and no plan label, ticket number or version tag reaches a symbol or filename.",
+    "reasoning": "a finding \u2014 \u00a74's opening claim that the heat-load-lowering expansion is \"purely toroidal, with no poloidal component\" is contradicted by \u00a74's own definition of the total.",
+    "single_goal": "pass \u2014 \u00a72 (cut and verify a release candidate), \u00a74 (add the three flux-expansion quantities), and \u00a75 (add the species charge-class subjects) each carry one deliverable.",
+    "wiring": "a finding \u2014 \u00a74 composes `toroidal_flux_expansion_factor` / `poloidal_flux_expansion_factor` over the `flux_expansion_factor` base that \u00a73 registers, and says it replaces \u00a73's definition, but the declaration carries no `s4: [physics-domain-vocabulary#s3]` depends-on (s3 is `done`, so no ordering effect today)."
+  },
+  "section_digests": {
+    "_document": "bd7d678fb7ec7171a418c5b705b4aebba02bdfc72c1780087f03a6d0ad16b604",
+    "s1": "1e3426b5041b2c2e836b763910349e8edb89e75a56d196a6b949fe1bb483f73e",
+    "s2": "95b7b24428c7703c9b426431a72bc0331ba5c57b9400d2a66911fa921683ab62",
+    "s3": "f7c1a64190bb29b88afbe84c2a7e4dcd307de07c89d9639c108de752eb277154",
+    "s4": "c09cd54ca48fee4754bc9a4d62835886dcb53a737946f5539c3cf6d99b974069",
+    "s5": "3af59190005b8d5825f9dafd30ef2d819d4bb4d1a2f48ca900b718ccfa9b30f1"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-11-30T14:24:52.784628+00:00",
+  "total": null
+}
