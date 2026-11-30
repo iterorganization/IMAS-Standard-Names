@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-12T16:23:18",
+  "updated": "2026-11-15T03:24:18",
   "project": "imas-standard-names",
   "doc": "crew",
   "data": {
@@ -163,7 +163,9 @@
           "session_id": "01a07642-fbe2-7d02-97de-ed56606becbb",
           "session_source": "pointer",
           "worktree": "/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/ship-s10-20260905/n-grdp-the-kind-pin-tolerates-new-bases"
-        }
+        },
+        "tool_steps": 21.0,
+        "orientation_input_tokens": 1564997.0
       },
       {
         "agent": {
@@ -318,7 +320,9 @@
           "session_id": "451f0139-ecb1-41fc-bfc4-ff33f8bff921",
           "session_source": "pointer",
           "worktree": "/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/ship-s10-20260905/n-grdp-the-reduction-operator-leads-the-name"
-        }
+        },
+        "tool_steps": 57.0,
+        "orientation_input_tokens": null
       },
       {
         "agent": {
@@ -381,7 +385,6 @@
           "status": "compatible"
         },
         "failure_classification": null,
-        "follow_on_paths": [],
         "gate": "passed",
         "gate_check": {
           "command": "parser precondition probe, focused pytest before and after each admission, built-entry probes, build-grammar --check",
@@ -479,7 +482,10 @@
           "session_id": "01a07642-fbe2-7d02-97de-ed56606becbb",
           "session_source": "pointer",
           "worktree": "/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/ship-s10-20260907/n-grdp-the-vocabulary-admits-an-instant-and-a-ratio"
-        }
+        },
+        "outside_scope_paths": [],
+        "tool_steps": 85.0,
+        "orientation_input_tokens": null
       },
       {
         "agent": {
@@ -524,7 +530,6 @@
           "status": "compatible"
         },
         "failure_classification": "malformed-node",
-        "follow_on_paths": [],
         "gate": "failed",
         "gate_check": {
           "command": "none; the run was stopped once the worktree was identified as the wrong repository",
@@ -632,7 +637,10 @@
           "session_id": "01a086d7-2622-77f0-a8c0-16004b2df053",
           "session_source": "stream",
           "worktree": "/home/ITER/mcintos/Code/.reckon-worktrees/imas-codex-c994bf55fb01/ship-s10-20260908/n-grdp-path-qualification-reads-the-wrong-field"
-        }
+        },
+        "outside_scope_paths": [],
+        "tool_steps": 12.0,
+        "orientation_input_tokens": null
       },
       {
         "agent": {
@@ -695,7 +703,6 @@
           "status": "compatible"
         },
         "failure_classification": null,
-        "follow_on_paths": [],
         "gate": "passed",
         "gate_check": {
           "command": "focused tests/test_semantic_path_qualification.py then the full ISN pytest suite, both against the main checkout environment with --no-sync",
@@ -811,7 +818,8 @@
           "session_id": "01a086d8-c8c3-7330-895f-2b2582b00271",
           "session_source": "stream",
           "worktree": "/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/ship-s10-20260908/n-grdp-path-qualification-field-selection"
-        }
+        },
+        "outside_scope_paths": []
       },
       {
         "agent": {
@@ -868,9 +876,6 @@
           "status": "compatible"
         },
         "failure_classification": "malformed-node",
-        "follow_on_paths": [
-          "v0.9.1"
-        ],
         "gate": "failed",
         "gate_check": null,
         "lane_receipt": {
@@ -980,7 +985,10 @@
           "session_id": "01a07642-fbe2-7d02-97de-ed56606becbb",
           "session_source": "pointer",
           "worktree": "/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/ship-s10-20260907/n-grdp-the-grammar-cuts-a-stable-patch-release"
-        }
+        },
+        "outside_scope_paths": [
+          "v0.9.1"
+        ]
       },
       {
         "agent": {
@@ -1046,7 +1054,6 @@
           "status": "no-execution-measure"
         },
         "failure_classification": null,
-        "follow_on_paths": [],
         "gate": "passed",
         "gate_check": {
           "command": "uv run pytest full ISN suite on all_debug job 1270459",
@@ -1180,10 +1187,11 @@
           "session_id": "01a09fbd-520e-77a1-bb7d-e981810f4a45",
           "session_source": "stream",
           "worktree": "/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/ship-s10-20260908/n-grdp-a-half-width-can-name-its-subject"
-        }
+        },
+        "outside_scope_paths": []
       }
     ],
     "holds": [],
-    "_version": 13
+    "_version": 14
   }
 }
