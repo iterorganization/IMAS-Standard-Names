@@ -24,7 +24,7 @@
 <title>The Physics-Domain Vocabulary Names Physics | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="24">
+<meta name="plan-version" content="25">
 <meta name="plan-modified" content="2026-11-30">
 </head>
 <body>
@@ -113,6 +113,9 @@
 </div>
 <div class="r-comment" data-section="s3" data-id="c-run-r-20261130T013357001770-physics-domain-vocabulary-s3" data-who="reckon-build" data-when="2026-11-30T02:19:19.339Z">
     <div class="r-comment-body"><p>Registered effective_plasma_boundary and safety_factor_minimum_position as position loci and flux_expansion_factor as a scalar physical base, each with its ruled definition on the vocabulary entry; the six unblocked spellings now parse strictly and round-trip (6/6 at head, 0/6 at base in grammar-terms.log), the two existing spellings keep their base and locus tokens, minimum_safety_factor stays refused as a locus, and removing any one term from a copy makes the new contract test fail (3/3, EXIT=1); the whole suite adds no failure at head (2448 passed, EXIT=0) against base (2432 passed, 2 failed, both a scratch-tree artifact).</p></div>
+</div>
+<div class="r-comment" data-section="s4" data-id="c-run-r-20261130T160529407055-review-of-pdv-flux-expansion-triple-043604a5acbf" data-who="reckon-build" data-when="2026-11-30T16:34:34.144Z">
+    <div class="r-comment-body"><p>Reviewed r-20261130T143048529974-pdv-flux-expansion-triple at base 9e7e6f1..head 043604a; parsed record scores goal_fidelity 18, evidence 16, scope_discipline 15, durability 19, fit 18, reuse 20 (total 106), added_failure_count 0 with no added ids, and two non-blocking findings (base arm actually admits four of six spellings as component projections where the fragment says two and the done_when says refuses; head suite arm revision 6003184 differs from reviewed head 043604a, docs-only delta).</p></div>
 </div>
 </section>
 </main>

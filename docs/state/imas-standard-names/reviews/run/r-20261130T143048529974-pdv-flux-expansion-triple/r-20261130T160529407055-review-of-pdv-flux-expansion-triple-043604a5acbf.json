@@ -1,0 +1,67 @@
+{
+  "absent": [],
+  "absent_items": [],
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "call_site_count": 5,
+  "call_sites": [
+    "imas_standard_names/grammar/vocab_loaders.py:204",
+    "imas_standard_names/grammar/parser.py:163",
+    "imas_standard_names/grammar/context.py:882",
+    "imas_standard_names/grammar/constants.py:65",
+    "imas_standard_names/catalog/dataset.py:1241"
+  ],
+  "completed_at": "2026-11-30T16:34:34.144Z",
+  "dispatched_at": "2026-11-30T16:12:48Z",
+  "findings": [
+    {
+      "file": "docs/evidence/fragments/physics-domain-vocabulary/pdv-flux-expansion-triple.html",
+      "id": "fd4a1c92e7b",
+      "line": "16",
+      "severity": "non-blocking",
+      "text": "non-blocking: the fragment (and its line 26, and flux-expansion-terms.log:7) say two of the six spellings carried projection=component at base, but the base arm shows four of six, since both new quantities at both loci project; the undercount misstates the fragment's own evidence."
+    },
+    {
+      "file": "docs/evidence/fragments/physics-domain-vocabulary/flux-expansion-suite-head.log",
+      "id": "f7e2b8d1a04",
+      "line": "1",
+      "severity": "non-blocking",
+      "text": "non-blocking: the head suite arm ran at 6003184, not the reviewed head 043604a; the three intervening commits are documentation-only so the result transfers, but after_suite.revision does not equal reviewed_head_sha."
+    }
+  ],
+  "item_aggregate": 6,
+  "item_verdicts": {
+    "call_sites": "verified 5 production call sites load/consume physical_bases.yml",
+    "diff": "read commit by commit against 9e7e6f1; 6003184 registers the two bases and parametrises the contract test, 3eda364/c14f441/043604a add only evidence logs and the fragment.",
+    "done_when": "flux-expansion-terms.log gates the six spellings at both arms, the contract test pins the three definitions and six spellings, flux-expansion-negative-control.log reddens 8 tests at EXIT=1, but the base arm admits rather than refuses the two new quantities.",
+    "goal": "the node goal is to make the six flux-expansion spellings parse as scalars; flux-expansion-terms.log head arm shows 6/6 ACCEPTED with round_trip=True and projection=None.",
+    "manifest": "read; status complete, commits 6003184..043604a, base arm 2 failed/2450 passed, head arm 0 failed/2461 passed, negative-control arms 3 and 8 failed with EXIT=1.",
+    "write_paths": "declared paths were the evidence fragment and figure dir; the diff also changes physical_bases.yml, the contract test and four evidence logs, all inside section 4's grammar scope but outside the literal declared paths."
+  },
+  "justifications": {
+    "durability": "tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:118 asserts projection is None against a literal spelling name, and flux-expansion-negative-control.log shows 8 failures at EXIT=1 when the pre-change single definition is restored.",
+    "evidence": "the six-spelling arms, the mutation log and both suite arms are committed with EXIT lines, but flux-expansion-terms.log base arm admits the two new quantities as component projections where the done_when says the base arm refuses them.",
+    "fit": "the YAML entries at physical_bases.yml:205-252 follow the surrounding base-entry schema with mechanism-only definitions and the contract test mirrors the existing position-locus parametrisation.",
+    "goal_fidelity": "physical_bases.yml:205-252 rewrites flux_expansion_factor as the product and registers poloidal_/toroidal_flux_expansion_factor as scalar bases, and the head arm in flux-expansion-terms.log shows all six spellings with projection=None.",
+    "reuse": "the change adds only vocabulary entries to the existing physical_bases.yml registry consumed by vocab_loaders.py:204; it forks no code and no other base-registration mechanism exists in imas_standard_names/grammar.",
+    "scope_discipline": "the diff stays inside section 4's grammar vocabulary, its contract test and its evidence, but the manifest declared only the fragment and figure dirs while landing physical_bases.yml and four logs outside them."
+  },
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the node goal is to make the six flux-expansion spellings parse as scalars; flux-expansion-terms.log head arm shows 6/6 ACCEPTED with round_trip=True and projection=None, base tokens named toroidal_/poloidal_/flux_expansion_factor.\nVERDICT done_when: docs/evidence/fragments/physics-domain-vocabulary/flux-expansion-terms.log gates the six spellings at both arms, tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:88-121 pins the three definitions and six spellings, and flux-expansion-negative-control.log reddens 8 tests at EXIT=1, but the base arm admits rather than refuses the two new quantities.\nVERDICT write_paths: the declared paths were the evidence fragment and the figure dir; the diff also changes physical_bases.yml, the contract test and four evidence logs, all within section 4's grammar scope but outside the literal declared paths.\nVERDICT manifest: read in full; status complete, commits 6003184..043604a, base arm 2 failed/2450 passed, head arm 0 failed/2461 passed, negative-control arms 3 and 8 failed.\nVERDICT diff: read commit by commit against 9e7e6f1; 6003184 registers the two bases and parametrises the contract test, and 3eda364/c14f441/043604a add only evidence logs and the fragment.\nCALL_SITES: imas_standard_names/grammar/vocab_loaders.py:204, imas_standard_names/grammar/parser.py:163, imas_standard_names/grammar/context.py:882, imas_standard_names/grammar/constants.py:65, imas_standard_names/catalog/dataset.py:1241\nSCORE goal_fidelity: 18\nJUSTIFICATION goal_fidelity: physical_bases.yml:205-252 rewrites flux_expansion_factor as the product and registers poloidal_/toroidal_flux_expansion_factor as scalar bases, and the head arm in flux-expansion-terms.log shows all six spellings with projection=None.\nSCORE evidence: 16\nJUSTIFICATION evidence: the six-spelling arms, the mutation log and both suite arms are committed with EXIT lines, but flux-expansion-terms.log base arm admits the two new quantities as component projections where the done_when says the base arm refuses them.\nSCORE scope_discipline: 15\nJUSTIFICATION scope_discipline: the diff stays inside section 4's grammar vocabulary, its contract test and its evidence, but the node's manifest declared only the fragment and figure dirs while landing physical_bases.yml and four logs outside them.\nSCORE durability: 19\nJUSTIFICATION durability: tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:118 asserts projection is None against a literal spelling name, and flux-expansion-negative-control.log shows 8 failures at EXIT=1 when the pre-change single definition is restored.\nSCORE fit: 18\nJUSTIFICATION fit: the YAML entries at physical_bases.yml:205-252 follow the surrounding base-entry schema with mechanism-only definitions and the contract test mirrors the existing position-locus parametrisation at tests/grammar/test_effective_boundary_and_flux_expansion_terms.py:44.\nSCORE reuse: 20\nJUSTIFICATION reuse: the change adds only vocabulary entries to the existing physical_bases.yml registry consumed by vocab_loaders.py:204; it forks no code and the search over imas_standard_names/grammar found no other base-registration mechanism.\nFINDING docs/evidence/fragments/physics-domain-vocabulary/pdv-flux-expansion-triple.html:16 non-blocking: the fragment (and its line 26, and flux-expansion-terms.log:7) say two of the six spellings carried projection=component at base, but the base arm shows four of six, since both new quantities at both loci project; the undercount misstates the evidence a reader would check.\nFINDING docs/evidence/fragments/physics-domain-vocabulary/flux-expansion-suite-head.log:1 non-blocking: the head suite arm ran at 6003184, not the reviewed head 043604a; the three intervening commits are documentation-only so the result transfers, but after_suite.revision does not equal reviewed_head_sha.\n",
+  "review_run_id": "r-20261130T160529407055-review-of-pdv-flux-expansion-triple-043604a5acbf",
+  "reviewed_base_sha": "9e7e6f1bba26776a6636535fa1ddcde752a0ca56",
+  "reviewed_head_sha": "043604a5acbf87ae4c4716518ebc3f764098420b",
+  "reviewed_run_id": "r-20261130T143048529974-pdv-flux-expansion-triple",
+  "scores": {
+    "durability": 19,
+    "evidence": 16,
+    "fit": 18,
+    "goal_fidelity": 18,
+    "reuse": 20,
+    "scope_discipline": 15
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-11-30T16:35:04.606213+00:00",
+  "total": 106
+}
