@@ -1,0 +1,76 @@
+{
+  "absent": [],
+  "absent_items": [],
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "call_site_count": 4,
+  "call_sites": [
+    "imas_standard_names/models.py:508",
+    "imas_standard_names/grammar/tags.py:14",
+    "imas_standard_names/catalog/dataset.py:1334",
+    "imas_standard_names/grammar_codegen/generate.py:128"
+  ],
+  "completed_at": "2026-11-30T02:01:28.538Z",
+  "dispatched_at": "2026-11-30T01:51:09Z",
+  "findings": [
+    {
+      "file": "docs/evidence/fragments/physics-domain-vocabulary/negative-control.log",
+      "line": "1",
+      "severity": "non-blocking",
+      "text": "non-blocking: the header names base revision 5bfe8296, but the check it records, `test_physics_domain_enum_pins_the_vocabulary_set`, is introduced only at head 7eaf707, so the mutated tree was the head and the provenance line names the wrong revision; `alias-negative-control.log:1` carries the same mislabel."
+    },
+    {
+      "file": "imas_standard_names/grammar/vocabularies/physics_domains.yml",
+      "line": "138",
+      "severity": "non-blocking",
+      "text": "non-blocking: the `general` description still defines the domain as quantities appearing across multiple IDS, the storage-derived framing the ruling retires, so one of the 30 descriptions contradicts the change's own principle; the same text is mirrored at `imas_standard_names/grammar/tag_types.py:75`."
+    },
+    {
+      "file": "tests/catalog/test_dataset.py",
+      "line": "1414",
+      "severity": "non-blocking",
+      "text": "non-blocking: no assertion covers the done-when item that the published dataset's domain entries carry no `ids` key, so re-adding `\"ids\": []` at `imas_standard_names/catalog/dataset.py:1334` would pass the suite."
+    },
+    {
+      "file": "docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261123T063009665657-plan-review-of-physics-domain-vocabulary.json",
+      "line": "17",
+      "severity": "non-blocking",
+      "text": "non-blocking: this stored plan-review record still states the old count of 32 values, and the done-when's exclusion set names only `docs/plans/`, `docs/evidence/`, `docs/archive/` and one investigation record; it is a generated record of past state, so it should be exempted rather than hand-edited."
+    }
+  ],
+  "item_aggregate": 6,
+  "item_verdicts": {
+    "call_sites": "verified 4 production call site(s)",
+    "diff": "read commit by commit (7eaf707, 6ec7355, 77cd972) against 5bfe8296; `physics_domains.yml` loses every `ids:` block, two domain entries and the alias targets move, `tag_types.py` and `entry_schema.json` are regenerated, `dataset.py:1334` drops the `ids` key, the loader drops `ids_mapping`, and the 22 test files are re-pointed rather than deleted.",
+    "done_when": "the done_when's measure is a suite pair plus committed mutation logs; `/home/ITER/mcintos/.config/reckon/crew/runs/r-20261129T201451687241-physics-domain-vocabulary-s1/suite/head.log` records `2437 passed, 32 skipped, 80 xfailed` and `EXIT=0`, and `suite/base.log` records `2 failed, 2432 passed` and `EXIT=1`, each with a `# revision:` header.",
+    "goal": "the node's goal is to make the physics-domain vocabulary name only physics; `imas_standard_names/grammar/vocabularies/physics_domains.yml` at 77cd972 carries exactly 30 values, with `plasma_state` in and `core_plasma_physics`, `plasma_measurement_diagnostics` and `computational_workflow` out.",
+    "manifest": "read; it records `2437 passed ... EXIT=0` at head and `2432 passed, 2 failed` at base with both log paths and `added_failures_at_head: 0`, and attributes the two base failures to a git-archive base tree with no `.git`.",
+    "write_paths": "the node declared `docs/evidence/fragments/physics-domain-vocabulary/physics-domain-vocabulary-s1.html` plus the figure directory, and the remaining 35 changed files are the vocabulary, codegen, dataset, examples, docs and tests that the brief's reuse map and gate explicitly direct."
+  },
+  "justifications": {
+    "durability": "`tests/test_physics_domain_field.py:137` compares the enum against an independent literal set and `:148` checks every alias target, both shown red by the committed mutation logs, but no test asserts the `ids` key is absent from `imas_standard_names/catalog/dataset.py:1334`'s entries.",
+    "evidence": "`docs/evidence/fragments/physics-domain-vocabulary/negative-control.log` and `alias-negative-control.log` each end `EXIT=1` on the named test, and both suite logs carry a `# revision:` header and a bare `EXIT=` line.",
+    "fit": "the change follows the existing `PhysicsDomainSpec.load` to `grammar_codegen/generate.py:128` to generated-module idiom and re-points `tests/*` rather than deleting them, marred only by a lost trailing newline in `imas_standard_names/grammar/vocabularies/physics_domains.yml` and drifted table padding at `docs/development/style-guide.md:141`.",
+    "goal_fidelity": "`imas_standard_names/grammar/vocabularies/physics_domains.yml` at head holds the 30 ruled values with the three retired slugs absent and the ruled scopes stated in the six named descriptions.",
+    "reuse": "the two new checks extend the existing contract module `tests/test_physics_domain_field.py`, and a search of `tests/` and `imas_standard_names/` for `TAG_TO_PHYSICS_DOMAIN` and `tag_alias` found no pre-existing validator to fork.",
+    "scope_discipline": "every changed file serves the brief's reuse map and gate at `physics_domains.yml`, `imas_standard_names/catalog/dataset.py:1334`, the docs sweep and the test re-point, with the generated catalog snapshot named under outside_scope rather than edited."
+  },
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the node's goal is to make the physics-domain vocabulary name only physics; `imas_standard_names/grammar/vocabularies/physics_domains.yml` at 77cd972 carries exactly 30 values, with `plasma_state` in and `core_plasma_physics`, `plasma_measurement_diagnostics` and `computational_workflow` out.\nVERDICT done_when: the done_when's measure is a suite pair plus committed mutation logs; `/home/ITER/mcintos/.config/reckon/crew/runs/r-20261129T201451687241-physics-domain-vocabulary-s1/suite/head.log` records `2437 passed, 32 skipped, 80 xfailed` and `EXIT=0`, and `suite/base.log` records `2 failed, 2432 passed` and `EXIT=1`, each with a `# revision:` header.\nVERDICT write_paths: the node declared `docs/evidence/fragments/physics-domain-vocabulary/physics-domain-vocabulary-s1.html` plus the figure directory, and the remaining 35 changed files are the vocabulary, codegen, dataset, examples, docs and tests that the brief's reuse map and gate explicitly direct.\nVERDICT manifest: read; it records `2437 passed ... EXIT=0` at head and `2432 passed, 2 failed` at base with both log paths and `added_failures_at_head: 0`, and attributes the two base failures to a git-archive base tree with no `.git`.\nVERDICT diff: read commit by commit (7eaf707, 6ec7355, 77cd972) against 5bfe8296; `physics_domains.yml` loses every `ids:` block, two domain entries and the alias targets move, `tag_types.py` and `entry_schema.json` are regenerated, `dataset.py:1334` drops the `ids` key, the loader drops `ids_mapping`, and the 22 test files are re-pointed rather than deleted.\nCALL_SITES: imas_standard_names/models.py:508, imas_standard_names/grammar/tags.py:14, imas_standard_names/catalog/dataset.py:1334, imas_standard_names/grammar_codegen/generate.py:128\nSCORE goal_fidelity: 19\nJUSTIFICATION goal_fidelity: `imas_standard_names/grammar/vocabularies/physics_domains.yml` at head holds the 30 ruled values with the three retired slugs absent and the ruled scopes stated in the six named descriptions.\nSCORE evidence: 16\nJUSTIFICATION evidence: `docs/evidence/fragments/physics-domain-vocabulary/negative-control.log` and `alias-negative-control.log` each end `EXIT=1` on the named test, and both suite logs carry a `# revision:` header and a bare `EXIT=` line.\nSCORE scope_discipline: 17\nJUSTIFICATION scope_discipline: every changed file serves the brief's reuse map and gate at `physics_domains.yml`, `imas_standard_names/catalog/dataset.py:1334`, the docs sweep and the test re-point, with the generated catalog snapshot named under outside_scope rather than edited.\nSCORE durability: 16\nJUSTIFICATION durability: `tests/test_physics_domain_field.py:137` compares the enum against an independent literal set and `:148` checks every alias target, both shown red by the committed mutation logs, but no test asserts the `ids` key is absent from `imas_standard_names/catalog/dataset.py:1334`'s entries.\nSCORE fit: 18\nJUSTIFICATION fit: the change follows the existing `PhysicsDomainSpec.load` to `grammar_codegen/generate.py:128` to generated-module idiom and re-points `tests/*` rather than deleting them, marred only by a lost trailing newline in `imas_standard_names/grammar/vocabularies/physics_domains.yml` and drifted table padding at `docs/development/style-guide.md:141`.\nSCORE reuse: 20\nJUSTIFICATION reuse: the two new checks extend the existing contract module `tests/test_physics_domain_field.py`, and a search of `tests/` and `imas_standard_names/` for `TAG_TO_PHYSICS_DOMAIN` and `tag_alias` found no pre-existing validator to fork.\nFINDING docs/evidence/fragments/physics-domain-vocabulary/negative-control.log:1 non-blocking: the header names base revision 5bfe8296, but the check it records, `test_physics_domain_enum_pins_the_vocabulary_set`, is introduced only at head 7eaf707, so the mutated tree was the head and the provenance line names the wrong revision; `alias-negative-control.log:1` carries the same mislabel.\nFINDING imas_standard_names/grammar/vocabularies/physics_domains.yml:138 non-blocking: the `general` description still defines the domain as quantities appearing across multiple IDS, the storage-derived framing the ruling retires, so one of the 30 descriptions contradicts the change's own principle; the same text is mirrored at `imas_standard_names/grammar/tag_types.py:75`.\nFINDING tests/catalog/test_dataset.py:1414 non-blocking: no assertion covers the done-when item that the published dataset's domain entries carry no `ids` key, so re-adding `\"ids\": []` at `imas_standard_names/catalog/dataset.py:1334` would pass the suite.\nFINDING docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261123T063009665657-plan-review-of-physics-domain-vocabulary.json:17 non-blocking: this stored plan-review record still states the old count of 32 values, and the done-when's exclusion set names only `docs/plans/`, `docs/evidence/`, `docs/archive/` and one investigation record; it is a generated record of past state, so it should be exempted rather than hand-edited.",
+  "review_run_id": "r-20261130T015039107080-review-of-physics-domain-vocabulary-s1-77cd972f1073",
+  "reviewed_base_sha": "5bfe8296dc730f38db5bb1b20373d403b3e47477",
+  "reviewed_head_sha": "77cd972f107373fd7e0722ef9f14df62c7ca5572",
+  "reviewed_run_id": "r-20261129T201451687241-physics-domain-vocabulary-s1",
+  "scores": {
+    "durability": 16,
+    "evidence": 16,
+    "fit": 18,
+    "goal_fidelity": 19,
+    "reuse": 20,
+    "scope_discipline": 17
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-11-30T02:01:35.810697+00:00",
+  "total": 106
+}
