@@ -8,7 +8,7 @@ def test_links_trailing_whitespace_preserved_if_duplicate():
     sn = create_standard_name_entry(
         {
             "kind": "scalar",
-            "physics_domain": "core_plasma_physics",
+            "physics_domain": "plasma_state",
             "name": "core_density",
             "description": "Core density",
             "documentation": "Density in the plasma core.",

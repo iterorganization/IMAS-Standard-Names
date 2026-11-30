@@ -240,7 +240,7 @@ class TestNoneUnitWithQuantitativeKind:
         entry = StandardNameScalarEntry.model_construct(
             name="electron_temperature",
             kind="scalar",
-            physics_domain="core_plasma_physics",
+            physics_domain="plasma_state",
             unit=None,
             description="Test entry",
             documentation="Test docs.",

@@ -138,20 +138,20 @@ status: draft | active | deprecated
 | `kind`        | `scalar` for all entries (vector metadata is inferred)         | `scalar`                              |
 | `unit`        | SI symbols, use `.` for multiplication, `^` for powers         | `T`, `eV`, `m.s^-1`                   |
 | `status`      | `draft` `active` `deprecated` `superseded`                     | `draft`                               |
-| `physics_domain` | Required `PhysicsDomain` enum value                         | `core_plasma_physics`                 |
+| `physics_domain` | Required `PhysicsDomain` enum value                         | `plasma_state`                 |
 | `tags`        | Optional secondary cross-cutting classification               | `[measured, geometry]`                |
 | `description` | 120 chars, begins with capital, no trailing period if fragment | `Radial component of magnetic field.` |
 
 ### Physics Domain and Tags
 
-**`physics_domain`** is a required field that classifies the entry using the `PhysicsDomain` enum (32 values, e.g., `core_plasma_physics`, `magnetics`, `equilibrium`).
+**`physics_domain`** is a required field that classifies the entry using the `PhysicsDomain` enum (30 values, e.g., `plasma_state`, `magnetics`, `equilibrium`).
 
 **`tags`** is optional and used only for secondary cross-cutting classification (e.g., `measured`, `geometry`, `cylindrical_coordinates`, `derived`). Tags have no required ordering.
 
 **Example:**
 
 ```yaml
-physics_domain: core_plasma_physics
+physics_domain: plasma_state
 tags: [measured, geometry]
 ```
 

@@ -22,7 +22,6 @@ class PhysicsDomainSpec:
     domains: tuple[str, ...]
     descriptions: dict[str, str]
     categories: dict[str, str]
-    ids_mapping: dict[str, list[str]]
     tag_aliases: dict[str, str]
 
     @classmethod
@@ -41,7 +40,6 @@ class PhysicsDomainSpec:
         domains: list[str] = []
         descriptions: dict[str, str] = {}
         categories: dict[str, str] = {}
-        ids_mapping: dict[str, list[str]] = {}
 
         if isinstance(domains_raw, dict):
             for domain_id, domain_data in domains_raw.items():
@@ -49,10 +47,6 @@ class PhysicsDomainSpec:
                 if isinstance(domain_data, dict):
                     descriptions[domain_id] = domain_data.get("description", "")
                     categories[domain_id] = domain_data.get("category", "")
-                    ids_raw = domain_data.get("ids", [])
-                    ids_mapping[domain_id] = (
-                        list(ids_raw) if isinstance(ids_raw, list) else []
-                    )
 
         # Extract tag aliases (dict structure)
         aliases_raw = data.get("tag_aliases", {})
@@ -66,7 +60,6 @@ class PhysicsDomainSpec:
             domains=tuple(domains),
             descriptions=descriptions,
             categories=categories,
-            ids_mapping=ids_mapping,
             tag_aliases=tag_aliases,
         )
 

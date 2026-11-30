@@ -82,7 +82,7 @@ def test_formatted_unit_styles(style, expected_variants):
     sn = create_standard_name_entry(
         {
             "kind": "scalar",
-            "physics_domain": "core_plasma_physics",
+            "physics_domain": "plasma_state",
             "name": "acceleration",
             "description": "Acceleration",
             "documentation": "Acceleration in meters per second squared.",
@@ -100,7 +100,7 @@ def test_formatted_unit_unknown_style():
     sn = create_standard_name_entry(
         {
             "kind": "scalar",
-            "physics_domain": "core_plasma_physics",
+            "physics_domain": "plasma_state",
             "name": "electron_density",
             "description": "Electron density",
             "documentation": "Number density of electrons in the plasma.",
@@ -116,7 +116,7 @@ def test_links_and_constraints_normalization():
     sn = create_standard_name_entry(
         {
             "kind": "scalar",
-            "physics_domain": "core_plasma_physics",
+            "physics_domain": "plasma_state",
             "name": "ion_temperature",
             "description": "Ion T",
             "documentation": "Temperature of ions in the plasma.",
@@ -167,7 +167,7 @@ def test_unit_auto_canonical_ordering():
     sn1 = create_standard_name_entry(
         {
             "kind": "scalar",
-            "physics_domain": "core_plasma_physics",
+            "physics_domain": "plasma_state",
             "name": "acceleration_test",
             "description": "Test acceleration",
             "documentation": "Test entry for unit ordering validation.",
@@ -181,7 +181,7 @@ def test_unit_auto_canonical_ordering():
     sn2 = create_standard_name_entry(
         {
             "kind": "scalar",
-            "physics_domain": "core_plasma_physics",
+            "physics_domain": "plasma_state",
             "name": "energy_gradient",
             "description": "Energy gradient",
             "documentation": "Spatial gradient of energy.",

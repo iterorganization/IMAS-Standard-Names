@@ -51,7 +51,7 @@ field_reference:
   unit: "SI or eV, lexicographic order (m.s^-2), '' for dimensionless"
   status: "draft (default) | active | deprecated | superseded"
   documentation: "Standalone with LaTeX. Call section='documentation'"
-  physics_domain: "Required PhysicsDomain enum value (e.g., core_plasma_physics)"
+  physics_domain: "Required PhysicsDomain enum value (e.g., plasma_state)"
   tags: "Optional secondary cross-cutting classification. Call section='tags'"
   links: "Internal 'name:' refs ONLY, NO DD URLs. Call section='links'"
 
@@ -70,7 +70,7 @@ complete_example: |
   description: Kinetic temperature of electrons in the plasma
   unit: eV
   status: active
-  physics_domain: core_plasma_physics
+  physics_domain: plasma_state
   tags:
   - spatial-profile       # optional secondary tags
   - measured
@@ -118,7 +118,7 @@ kind: scalar                         # Required: entry type discriminator
 description: Kinetic temperature of electrons in the plasma  # Required: one sentence
 unit: eV                            # Optional: SI or eV, lexicographic order
 status: active                      # Optional: draft|active|deprecated|superseded (default: draft)
-physics_domain: core_plasma_physics # Required: PhysicsDomain enum value
+physics_domain: plasma_state # Required: PhysicsDomain enum value
 tags:                              # Optional: secondary cross-cutting classification
 - spatial-profile
 - measured

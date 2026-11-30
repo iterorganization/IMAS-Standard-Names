@@ -13,7 +13,7 @@ class PhysicsDomain(StrEnum):
 
     EQUILIBRIUM = "equilibrium"
     TRANSPORT = "transport"
-    CORE_PLASMA_PHYSICS = "core_plasma_physics"
+    PLASMA_STATE = "plasma_state"
     TURBULENCE = "turbulence"
     MAGNETOHYDRODYNAMICS = "magnetohydrodynamics"
     AUXILIARY_HEATING = "auxiliary_heating"
@@ -30,7 +30,6 @@ class PhysicsDomain(StrEnum):
     RADIATION_MEASUREMENT_DIAGNOSTICS = "radiation_measurement_diagnostics"
     MAGNETIC_FIELD_DIAGNOSTICS = "magnetic_field_diagnostics"
     MECHANICAL_MEASUREMENT_DIAGNOSTICS = "mechanical_measurement_diagnostics"
-    PLASMA_MEASUREMENT_DIAGNOSTICS = "plasma_measurement_diagnostics"
     SPECTROSCOPY = "spectroscopy"
     NEUTRONICS = "neutronics"
     PLASMA_CONTROL = "plasma_control"
@@ -40,23 +39,22 @@ class PhysicsDomain(StrEnum):
     STRUCTURAL_COMPONENTS = "structural_components"
     PLANT_SYSTEMS = "plant_systems"
     DATA_MANAGEMENT = "data_management"
-    COMPUTATIONAL_WORKFLOW = "computational_workflow"
     GENERAL = "general"
     GYROKINETICS = "gyrokinetics"
 
 
 PHYSICS_DOMAIN_DESCRIPTIONS: dict[str, str] = {
     "equilibrium": "MHD equilibrium, flux surfaces, magnetic geometry, coordinate systems",
-    "transport": "Transport coefficients, fluxes, neoclassical and anomalous transport modeling",
-    "core_plasma_physics": "Core plasma profiles, kinetic quantities, global parameters, integrated quantities",
+    "transport": "How particles, energy and momentum move. Fluxes, transport coefficients, convection velocities, flux limiters, damping rates, confinement times, neoclassical currents, and the source and exchange terms of the particle, energy and momentum balance. A source whose name states its origin belongs to that origin's domain.",
+    "plasma_state": "The state of the plasma wherever it applies. Densities, temperatures, pressures, velocities, current densities, fields, energies, composition, and global and local parameters. A quantity that also fits a more specific domain's description belongs to that domain.",
     "turbulence": "Turbulence physics, fluctuations, turbulent transport, correlation analysis",
     "magnetohydrodynamics": "MHD stability, disruptions, instabilities, sawteeth, tearing modes",
     "auxiliary_heating": "Auxiliary heating systems including neutral beam, electron cyclotron, ion cyclotron, and lower hybrid",
     "current_drive": "Non-inductive current drive physics, efficiency, and profile control",
     "waves": "Wave propagation, RF physics, wave-particle interactions, dispersion",
-    "edge_plasma_physics": "Scrape-off layer, divertor physics, plasma-wall interactions, recycling",
-    "plasma_wall_interactions": "First wall, plasma-facing components, erosion, deposition, material migration",
-    "divertor_physics": "Divertor target loads, detachment, particle and heat exhaust",
+    "edge_plasma_physics": "Scrape-off layer and edge plasma quantities, outside any divertor or wall locus",
+    "plasma_wall_interactions": "Wall loci. First wall, plasma-facing components, erosion, deposition, material migration",
+    "divertor_physics": "Divertor loci. Divertor target loads, detachment, particle and heat exhaust",
     "fueling": "Gas injection, pellet injection, shattered pellet injection, fueling systems",
     "fast_particles": "Fast ion and electron distributions, energetic particles, slowing-down",
     "runaway_electrons": "Runaway electron physics, avalanche generation, loss mechanisms",
@@ -65,7 +63,6 @@ PHYSICS_DOMAIN_DESCRIPTIONS: dict[str, str] = {
     "radiation_measurement_diagnostics": "Bolometry, X-ray diagnostics, bremsstrahlung, imaging systems",
     "magnetic_field_diagnostics": "Magnetic diagnostics, flux loops, Rogowski coils, diamagnetic measurements",
     "mechanical_measurement_diagnostics": "Mechanical and structural measurement diagnostics, strain, vibration",
-    "plasma_measurement_diagnostics": "General plasma parameter measurement diagnostics",
     "spectroscopy": "Emission spectroscopy, charge exchange, motional Stark effect, impurity diagnostics",
     "neutronics": "Neutron diagnostics, fusion product measurements, activation",
     "plasma_control": "Plasma position and shape control, feedback systems, electromagnetic coupling",
@@ -74,8 +71,7 @@ PHYSICS_DOMAIN_DESCRIPTIONS: dict[str, str] = {
     "magnetic_field_systems": "Magnetic coil systems, superconducting magnets, field generation infrastructure",
     "structural_components": "Vacuum vessel, cryostat, structural support systems",
     "plant_systems": "Power supplies, cooling systems, vacuum systems, plant infrastructure",
-    "data_management": "Summary data products, integrated analysis results, data archival",
-    "computational_workflow": "Auxiliary data, atomic and molecular data, geometry definitions, computational tools",
+    "data_management": "Summary data products, integrated analysis results, data archival, auxiliary data, atomic and molecular data, geometry definitions, and computational tools",
     "general": "Universal plasma physics quantities appearing across multiple IDS",
     "gyrokinetics": "Gyrokinetic theory, simulation, and turbulence modeling",
 }
@@ -83,7 +79,7 @@ PHYSICS_DOMAIN_DESCRIPTIONS: dict[str, str] = {
 PHYSICS_DOMAINS: tuple[str, ...] = (
     "equilibrium",
     "transport",
-    "core_plasma_physics",
+    "plasma_state",
     "turbulence",
     "magnetohydrodynamics",
     "auxiliary_heating",
@@ -100,7 +96,6 @@ PHYSICS_DOMAINS: tuple[str, ...] = (
     "radiation_measurement_diagnostics",
     "magnetic_field_diagnostics",
     "mechanical_measurement_diagnostics",
-    "plasma_measurement_diagnostics",
     "spectroscopy",
     "neutronics",
     "plasma_control",
@@ -110,7 +105,6 @@ PHYSICS_DOMAINS: tuple[str, ...] = (
     "structural_components",
     "plant_systems",
     "data_management",
-    "computational_workflow",
     "general",
     "gyrokinetics",
 )
@@ -126,7 +120,7 @@ TAG_TO_PHYSICS_DOMAIN: dict[str, str] = {
     "neutronics": "neutronics",
     "mhd": "magnetohydrodynamics",
     "edge-physics": "edge_plasma_physics",
-    "core-physics": "core_plasma_physics",
+    "core-physics": "plasma_state",
     "fast-particles": "fast_particles",
     "runaway-electrons": "runaway_electrons",
     "radiation-diagnostics": "radiation_measurement_diagnostics",
@@ -144,7 +138,7 @@ TAG_TO_PHYSICS_DOMAIN: dict[str, str] = {
     "reflectometry": "electromagnetic_wave_diagnostics",
     "imaging": "radiation_measurement_diagnostics",
     "data-products": "data_management",
-    "utilities": "computational_workflow",
+    "utilities": "data_management",
 }
 
 __all__ = [

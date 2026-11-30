@@ -1,0 +1,26 @@
+# revision: 5bfe8296dc730f38db5bb1b20373d403b3e47477 (base) with physics_domains.yml mutated in a scratch copy
+# tree: /tmp/reckon-crew-scratch/r-20261129T201451687241-physics-domain-vocabulary-s1/neg1-ggDX
+# module: /tmp/reckon-crew-scratch/r-20261129T201451687241-physics-domain-vocabulary-s1/neg1-ggDX/imas_standard_names/__init__.py
+# cwd: /tmp/reckon-crew-scratch/r-20261129T201451687241-physics-domain-vocabulary-s1/neg1-ggDX
+# command: /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q tests/test_physics_domain_field.py::test_physics_domain_enum_pins_the_vocabulary_set
+# mutation: restored core_plasma_physics in place of plasma_state in the vocabulary, regenerated the enum
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_physics_domain_enum_pins_the_vocabulary_set _______________
+
+    def test_physics_domain_enum_pins_the_vocabulary_set() -> None:
+        """The generated enumeration carries exactly the 30 physics domains."""
+>       assert {member.value for member in PhysicsDomain} == _PHYSICS_DOMAIN_VALUES
+E       AssertionError: assert {'auxiliary_h...physics', ...} == frozenset({'a...ostics', ...})
+E         
+E         Extra items in the left set:
+E         'core_plasma_physics'
+E         Extra items in the right set:
+E         'plasma_state'
+E         Use -v to get more diff
+
+tests/test_physics_domain_field.py:137: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_physics_domain_field.py::test_physics_domain_enum_pins_the_vocabulary_set
+1 failed in 0.47s
+EXIT=1

@@ -24,7 +24,7 @@ Domain groups.
 ```yaml
 name: electron_temperature
 kind: scalar
-physics_domain: core_plasma_physics
+physics_domain: plasma_state
 description: Electron temperature.
 documentation: Kinetic temperature of the electron population.
 unit: eV

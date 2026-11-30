@@ -158,7 +158,7 @@ SYNTHETIC_CORE: list[dict] = [
         "description": "Electron temperature.",
         "documentation": _DOC,
         "unit": "eV",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "links": ["name:ion_temperature"],
         "sources": [
             {
@@ -175,7 +175,7 @@ SYNTHETIC_CORE: list[dict] = [
         "description": "Ion temperature.",
         "documentation": _DOC,
         "unit": "eV",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
     },
 ]
 
@@ -189,7 +189,7 @@ SYNTHETIC_MANIFEST: dict = {
     "generated_at": "2026-01-01T00:00:00Z",
     "candidate_count": 11,
     "published_count": 11,
-    "domains_included": ["equilibrium", "core_plasma_physics"],
+    "domains_included": ["equilibrium", "plasma_state"],
 }
 
 
@@ -203,7 +203,7 @@ def catalog_dir(tmp_path: Path) -> Path:
     (names_dir / "equilibrium.yml").write_text(
         yaml.safe_dump(SYNTHETIC_EQUILIBRIUM), encoding="utf-8"
     )
-    (names_dir / "core_plasma_physics.yml").write_text(
+    (names_dir / "plasma_state.yml").write_text(
         yaml.safe_dump(SYNTHETIC_CORE), encoding="utf-8"
     )
     (tmp_path / "catalog.yml").write_text(
@@ -571,7 +571,7 @@ class TestRecordShape:
         catalog_dir: Path,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        catalog_file = catalog_dir / "core_plasma_physics.yml"
+        catalog_file = catalog_dir / "plasma_state.yml"
         entries = yaml.safe_load(catalog_file.read_text(encoding="utf-8"))
         entries[0]["sources"] = [
             {
@@ -1494,7 +1494,7 @@ def _write_catalog(tmp_path: Path, manifest: dict) -> Path:
     (names_dir / "equilibrium.yml").write_text(
         yaml.safe_dump(SYNTHETIC_EQUILIBRIUM), encoding="utf-8"
     )
-    (names_dir / "core_plasma_physics.yml").write_text(
+    (names_dir / "plasma_state.yml").write_text(
         yaml.safe_dump(SYNTHETIC_CORE), encoding="utf-8"
     )
     (tmp_path / "catalog.yml").write_text(yaml.safe_dump(manifest), encoding="utf-8")

@@ -65,7 +65,7 @@ def test_metadata_entry_with_documentation():
     """Test metadata entry with full documentation."""
     entry = StandardNameMetadataEntry(
         name="confined_region",
-        physics_domain="core_plasma_physics",
+        physics_domain="plasma_state",
         description="Definition of confined plasma region.",
         documentation=(
             "The confined region refers to the volume enclosed by the last "

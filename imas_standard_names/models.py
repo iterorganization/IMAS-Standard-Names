@@ -13,7 +13,7 @@ The StandardNameEntry union type represents full catalog entries with:
 Example scalar entry:
   name: ion_temperature
   kind: scalar
-  physics_domain: core_plasma_physics
+  physics_domain: plasma_state
   status: active
   unit: eV
   description: Core ion temperature.
@@ -21,7 +21,7 @@ Example scalar entry:
 Example vector entry:
   name: plasma_velocity
   kind: vector
-  physics_domain: core_plasma_physics
+  physics_domain: plasma_state
   status: active
   unit: m/s
   description: Plasma velocity vector.
