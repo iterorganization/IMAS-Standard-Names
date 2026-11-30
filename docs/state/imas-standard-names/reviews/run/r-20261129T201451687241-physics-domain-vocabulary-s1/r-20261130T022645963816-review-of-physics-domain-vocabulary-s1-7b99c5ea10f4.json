@@ -1,0 +1,58 @@
+{
+  "absent": [],
+  "absent_items": [],
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "call_site_count": 4,
+  "call_sites": [
+    "imas_standard_names/grammar/tag_types.py:46",
+    "imas_standard_names/grammar/tags.py:30",
+    "imas_standard_names/catalog/dataset.py:1212",
+    "imas_standard_names/catalog/dataset.py:1539"
+  ],
+  "completed_at": "2026-11-30T02:33:45.501Z",
+  "dispatched_at": "2026-11-30T02:27:24Z",
+  "findings": [
+    {
+      "file": "docs/evidence/fragments/physics-domain-vocabulary/no-ids-key-negative-control.log",
+      "line": "1",
+      "severity": "non-blocking",
+      "text": "non-blocking: the header names revision 77cd972, but the test it runs, test_physics_domain_entries_carry_no_ids_key, is introduced only at 571a0e8, so the mutated scratch tree cannot have been 77cd972; the provenance line misnames the revision it ran at, the same defect the prior review raised for the other two control logs and which this delta corrected there."
+    }
+  ],
+  "item_aggregate": 6,
+  "item_verdicts": {
+    "call_sites": "verified 4 production call site(s)",
+    "diff": "read commit by commit against `77cd972`: 6b99863 rewrites the general description in both surfaces, 571a0e8 adds the no-ids test plus its log, ec1d73d corrects two control-log headers, 7b99c5e re-quotes the suite receipt in the html.",
+    "done_when": "the reviewed run's measure is its suite pair; `/home/ITER/mcintos/.config/reckon/crew/runs/r-20261129T201451687241-physics-domain-vocabulary-s1/suite/head2.log` records `2438 passed, 32 skipped, 80 xfailed` with `EXIT=0` at `ec1d73d`, and `suite/base.log` records `2 failed, 2432 passed` with `EXIT=1` at `5bfe8296`.",
+    "goal": "the delta's purpose is to close the prior review's findings on the physics-domain vocabulary; commits 6b99863, 571a0e8, ec1d73d and 7b99c5e do exactly that across the seven named paths.",
+    "manifest": "read; its checkpoint names commits `6b99863, 571a0e8, ec1d73d` and its `after_suite` names `suite/head2.log` at `ec1d73d` with `2438 passed ... EXIT=0`, matching the log tail.",
+    "write_paths": "the goal names seven paths; `git diff --stat 77cd972..7b99c5e` shows exactly those seven files changed, none outside them."
+  },
+  "justifications": {
+    "durability": "`tests/catalog/test_dataset.py:1489` builds `GRAMMAR_VOCAB` from the real `imas_standard_names/catalog/dataset.py:1212` and `:1493` asserts no entry carries an `ids` key, an independent check the committed mutation log shows red when `\"ids\": []` is restored.",
+    "evidence": "`docs/evidence/fragments/physics-domain-vocabulary/no-ids-key-negative-control.log` ends `EXIT=1` on the new test, showing the mutation reproduces, but its `:1` header names revision `77cd972` where that test does not exist (introduced at `571a0e8`), so the provenance line is mislabeled.",
+    "fit": "`tests/catalog/test_dataset.py:1488` extends the existing `TestGrammarVocab` contract class and the `general` rewrite at `physics_domains.yml:138` mirrors the generated `tag_types.py:75`, matching the surrounding generated-vocabulary idiom.",
+    "goal_fidelity": "the delta closes the prior review's three findings: `imas_standard_names/grammar/vocabularies/physics_domains.yml:138` and `imas_standard_names/grammar/tag_types.py:75` rewrite the `general` description to physics terms, `tests/catalog/test_dataset.py:1488` adds the missing no-`ids`-key check, and the two negative-control log headers are corrected.",
+    "reuse": "the new check adds a method to the existing `tests/catalog/test_dataset.py:TestGrammarVocab` owner rather than introducing a new module, and the description edit extends the codegen-fed dict at `imas_standard_names/grammar/tag_types.py:75`.",
+    "scope_discipline": "the four-commit delta `77cd972..7b99c5e` touches exactly the seven paths the goal names \u2014 the three control logs, the html fragment, `test_dataset.py`, `tag_types.py` and `physics_domains.yml` \u2014 and nothing outside them."
+  },
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the delta's purpose is to close the prior review's findings on the physics-domain vocabulary; commits 6b99863, 571a0e8, ec1d73d and 7b99c5e do exactly that across the seven named paths.\nVERDICT done_when: the reviewed run's measure is its suite pair; `/home/ITER/mcintos/.config/reckon/crew/runs/r-20261129T201451687241-physics-domain-vocabulary-s1/suite/head2.log` records `2438 passed, 32 skipped, 80 xfailed` with `EXIT=0` at `ec1d73d`, and `suite/base.log` records `2 failed, 2432 passed` with `EXIT=1` at `5bfe8296`.\nVERDICT write_paths: the goal names seven paths; `git diff --stat 77cd972..7b99c5e` shows exactly those seven files changed, none outside them.\nVERDICT manifest: read; its checkpoint names commits `6b99863, 571a0e8, ec1d73d` and its `after_suite` names `suite/head2.log` at `ec1d73d` with `2438 passed ... EXIT=0`, matching the log tail.\nVERDICT diff: read commit by commit against `77cd972`: 6b99863 rewrites the general description in both surfaces, 571a0e8 adds the no-ids test plus its log, ec1d73d corrects two control-log headers, 7b99c5e re-quotes the suite receipt in the html.\nCALL_SITES: imas_standard_names/grammar/tag_types.py:46, imas_standard_names/grammar/tags.py:30, imas_standard_names/catalog/dataset.py:1212, imas_standard_names/catalog/dataset.py:1539\nSCORE goal_fidelity: 19\nJUSTIFICATION goal_fidelity: the delta closes the prior review's three findings: `imas_standard_names/grammar/vocabularies/physics_domains.yml:138` and `imas_standard_names/grammar/tag_types.py:75` rewrite the `general` description to physics terms, `tests/catalog/test_dataset.py:1488` adds the missing no-`ids`-key check, and the two negative-control log headers are corrected.\nSCORE evidence: 15\nJUSTIFICATION evidence: `docs/evidence/fragments/physics-domain-vocabulary/no-ids-key-negative-control.log` ends `EXIT=1` on the new test, showing the mutation reproduces, but its `:1` header names revision `77cd972` where that test does not exist (introduced at `571a0e8`), so the provenance line is mislabeled.\nSCORE scope_discipline: 19\nJUSTIFICATION scope_discipline: the four-commit delta `77cd972..7b99c5e` touches exactly the seven paths the goal names and nothing outside them.\nSCORE durability: 18\nJUSTIFICATION durability: `tests/catalog/test_dataset.py:1493` asserts no `GRAMMAR_VOCAB` domain entry carries an `ids` key, an independent check the committed mutation log shows red when `\"ids\": []` is restored.\nSCORE fit: 19\nJUSTIFICATION fit: `tests/catalog/test_dataset.py:1488` extends the existing `TestGrammarVocab` class and the `general` rewrite at `physics_domains.yml:138` mirrors the generated `tag_types.py:75`.\nSCORE reuse: 20\nJUSTIFICATION reuse: the check extends the existing `tests/catalog/test_dataset.py:TestGrammarVocab` owner and the description edit extends the codegen-fed dict at `imas_standard_names/grammar/tag_types.py:75`; no capability is forked.\nFINDING docs/evidence/fragments/physics-domain-vocabulary/no-ids-key-negative-control.log:1 non-blocking: the header names revision 77cd972, but the test it runs is introduced only at 571a0e8, so the mutated scratch tree cannot have been 77cd972 and the provenance line misnames the revision it ran at.",
+  "review_run_id": "r-20261130T022645963816-review-of-physics-domain-vocabulary-s1-7b99c5ea10f4",
+  "reviewed_base_sha": "77cd972f107373fd7e0722ef9f14df62c7ca5572",
+  "reviewed_head_sha": "7b99c5ea10f42609fae622d471a502320f515b60",
+  "reviewed_run_id": "r-20261129T201451687241-physics-domain-vocabulary-s1",
+  "scores": {
+    "durability": 18,
+    "evidence": 15,
+    "fit": 19,
+    "goal_fidelity": 19,
+    "reuse": 20,
+    "scope_discipline": 19
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-11-30T02:34:09.172183+00:00",
+  "total": 110
+}
