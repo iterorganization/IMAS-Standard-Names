@@ -9,7 +9,7 @@ def test_component_scalar_now_minimal():
     sn = create_standard_name_entry(
         {
             "kind": "scalar",
-            "physics_domain": "core_plasma_physics",
+            "physics_domain": "plasma_state",
             "name": "radial_component_of_plasma_velocity",
             "description": "Radial component",
             "documentation": "Radial component of plasma velocity.",
@@ -29,7 +29,7 @@ def test_invalid_component_token_rejected():
         create_standard_name_entry(
             {
                 "kind": "scalar",
-                "physics_domain": "core_plasma_physics",
+                "physics_domain": "plasma_state",
                 "name": "r_component_of_plasma_velocity",
                 "description": "Invalid radial component using 'r' instead of 'radial'",
                 "documentation": "Test entry for grammar validation.",
@@ -62,7 +62,7 @@ def test_valid_component_tokens_accepted():
     sn1 = create_standard_name_entry(
         {
             "kind": "scalar",
-            "physics_domain": "core_plasma_physics",
+            "physics_domain": "plasma_state",
             "name": "radial_component_of_plasma_velocity",
             "description": "Valid radial component",
             "documentation": "Radial component of plasma velocity.",
@@ -131,7 +131,7 @@ def test_valid_vector_with_magnitude():
     sn = create_standard_name_entry(
         {
             "kind": "vector",
-            "physics_domain": "core_plasma_physics",
+            "physics_domain": "plasma_state",
             "name": "plasma_velocity",
             "description": "Velocity",
             "documentation": "Plasma velocity vector.",

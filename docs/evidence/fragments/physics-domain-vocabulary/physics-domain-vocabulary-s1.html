@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="docs-project" content="imas-standard-names">
+<meta name="plan-slug" content="physics-domain-vocabulary">
+<meta name="node-id" content="physics-domain-vocabulary-s1">
+<title>Physics-domain vocabulary: the vocabulary names only physics</title>
+</head>
+<body>
+<main>
+
+<h2 id="physics-domain-vocabulary-s1-summary">The vocabulary names only physics</h2>
+
+<p id="physics-domain-vocabulary-s1-change">
+The physics-domain vocabulary now carries 30 values, read from
+<code>imas_standard_names/grammar/vocabularies/physics_domains.yml</code> and from the
+generated <code>PhysicsDomain</code> enumeration in the same run. <code>core_plasma_physics</code>
+is renamed <code>plasma_state</code>; <code>plasma_measurement_diagnostics</code> is retired;
+<code>computational_workflow</code> is merged into <code>data_management</code>. No domain
+entry carries an IDS list, the loader no longer reads one, and the published catalog dataset
+carries no <code>ids</code> key.
+</p>
+
+<p id="physics-domain-vocabulary-s1-scopes">
+The ruled scopes are stated in the descriptions. <code>plasma_state</code> is the umbrella for
+the plasma's state and defers to any more specific domain. <code>transport</code> covers how
+particles, energy and momentum move. <code>data_management</code> combines summary products with
+auxiliary and computational data. <code>edge_plasma_physics</code> keeps the scrape-off layer and
+edge plasma, while divertor loci belong to <code>divertor_physics</code> and wall loci to
+<code>plasma_wall_interactions</code>.
+</p>
+
+<h3 id="physics-domain-vocabulary-s1-measure">Measure</h3>
+
+<p id="physics-domain-vocabulary-s1-suite">
+The whole test suite was run at base (<code>5bfe829</code>) and at head (<code>ec1d73d</code>) as
+one <code>all_debug</code> job each. Head: <code>2438 passed, 32 skipped, 80 xfailed, 8 warnings
+in 881.47s (0:14:41)</code> with <code>EXIT=0</code>. Base: <code>2 failed, 2432 passed, 32
+skipped, 80 xfailed, 8 warnings in 886.90s (0:14:46)</code> with <code>EXIT=1</code>. The two
+base failures are
+<code>tests/issues/test_gh_repo.py::test_remote_url</code> and
+<code>tests/test_repository.py::test_remote_url</code>, both raising
+<code>NotADirectoryError</code> because the base arm ran in a <code>git archive</code> extraction
+with no <code>.git</code> directory. They are scaffolding, not code under test. Added failures at
+head against base: 0.
+</p>
+
+<p id="physics-domain-vocabulary-s1-controls">
+Two scratch-copy mutations confirm the new contract checks. Restoring
+<code>core_plasma_physics</code> in place of <code>plasma_state</code> makes
+<code>test_physics_domain_enum_pins_the_vocabulary_set</code> fail. Planting the alias
+<code>utilities: core_plasma_physics</code> makes
+<code>test_every_tag_alias_targets_a_live_physics_domain</code> fail. The red logs are committed
+at <code>docs/evidence/fragments/physics-domain-vocabulary/negative-control.log</code> and
+<code>docs/evidence/fragments/physics-domain-vocabulary/alias-negative-control.log</code>.
+A third mutation re-adds <code>"ids": []</code> to the dataset's domain entries in a scratch copy
+and makes <code>test_physics_domain_entries_carry_no_ids_key</code> fail; its log is
+<code>docs/evidence/fragments/physics-domain-vocabulary/no-ids-key-negative-control.log</code>.
+</p>
+
+</main>
+</body>
+</html>

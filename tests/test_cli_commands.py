@@ -11,7 +11,7 @@ def _make_minimal_vector(tmp_path: Path):  # now simplified to scalars
     (tmp_path / "electron_temperature.yml").write_text(
         """name: electron_temperature
 kind: scalar
-physics_domain: core_plasma_physics
+physics_domain: plasma_state
 status: active
 unit: eV
 description: Electron temperature.
@@ -23,7 +23,7 @@ documentation: |
     (tmp_path / "ion_temperature.yml").write_text(
         """name: ion_temperature
 kind: scalar
-physics_domain: core_plasma_physics
+physics_domain: plasma_state
 status: active
 unit: eV
 description: Ion temperature.

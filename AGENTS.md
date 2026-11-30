@@ -122,13 +122,13 @@ catalog rendering is one consumer of its decomposition.
 name: follows_grammar_precisely
 kind: scalar
 unit: SI_unit # Never include units in name
-physics_domain: core_plasma_physics # Required: PhysicsDomain enum value
+physics_domain: plasma_state # Required: PhysicsDomain enum value
 tags: [measured] # Optional: secondary cross-cutting classification
 status: draft
 description: Starts with capital, under 120 chars
 ```
 
-**`physics_domain` is required**: Must be a valid `PhysicsDomain` enum value (32 values). `tags` is optional, used only for secondary cross-cutting classification (e.g., "measured", "cylindrical_coordinates").
+**`physics_domain` is required**: Must be a valid `PhysicsDomain` enum value (30 values). `tags` is optional, used only for secondary cross-cutting classification (e.g., "measured", "cylindrical_coordinates").
 
 ## Public API Contract
 

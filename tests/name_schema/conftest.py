@@ -11,7 +11,7 @@ def scalar_data():
     return {
         "kind": "scalar",
         "name": "electron_temperature",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "description": "Core electron temperature",
         "documentation": "Temperature of electrons in the plasma core.",
         "unit": "eV",
@@ -24,7 +24,7 @@ def vector_data():
     return {
         "kind": "vector",
         "name": "plasma_velocity",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "description": "Bulk plasma velocity",
         "documentation": "Velocity vector of the bulk plasma flow.",
         "unit": "m.s^-1",
@@ -37,7 +37,7 @@ def operator_scalar_data():
     return {
         "kind": "scalar",
         "name": "divergence_of_plasma_velocity",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "description": "Divergence of velocity",
         "documentation": "Divergence operator applied to plasma velocity field.",
         "unit": "s^-1",
@@ -56,7 +56,7 @@ def gradient_vector_data():
     return {
         "kind": "vector",
         "name": "gradient_of_electron_temperature",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "description": "Spatial gradient of Te",
         "documentation": "Gradient operator applied to electron temperature field.",
         "unit": "eV.m^-1",
@@ -75,7 +75,7 @@ def expression_scalar_data():
     return {
         "kind": "scalar",
         "name": "pressure_balance_indicator",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "description": "Derived scalar from multiple quantities",
         "documentation": "Indicator derived from electron and ion temperatures via expression.",
         "unit": "1",

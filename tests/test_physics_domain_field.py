@@ -7,16 +7,54 @@ import yaml
 from pydantic import ValidationError
 
 from imas_standard_names.catalog import build_site_dataset
-from imas_standard_names.grammar.tag_types import PhysicsDomain
+from imas_standard_names.grammar.tag_types import (
+    TAG_TO_PHYSICS_DOMAIN,
+    PhysicsDomain,
+)
 from imas_standard_names.models import create_standard_name_entry
 from imas_standard_names.yaml_store import YamlStore, write_catalog_yaml
+
+_PHYSICS_DOMAIN_VALUES = frozenset(
+    {
+        "equilibrium",
+        "transport",
+        "plasma_state",
+        "turbulence",
+        "magnetohydrodynamics",
+        "auxiliary_heating",
+        "current_drive",
+        "waves",
+        "edge_plasma_physics",
+        "plasma_wall_interactions",
+        "divertor_physics",
+        "fueling",
+        "fast_particles",
+        "runaway_electrons",
+        "particle_measurement_diagnostics",
+        "electromagnetic_wave_diagnostics",
+        "radiation_measurement_diagnostics",
+        "magnetic_field_diagnostics",
+        "mechanical_measurement_diagnostics",
+        "spectroscopy",
+        "neutronics",
+        "plasma_control",
+        "machine_operations",
+        "plasma_initiation",
+        "magnetic_field_systems",
+        "structural_components",
+        "plant_systems",
+        "data_management",
+        "general",
+        "gyrokinetics",
+    }
+)
 
 
 def _entry_data(**overrides: str) -> dict[str, str]:
     data = {
         "name": "electron_temperature",
         "kind": "scalar",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "description": "Electron temperature.",
         "documentation": "Kinetic temperature of the electron population.",
         "unit": "eV",
@@ -30,16 +68,16 @@ def test_physics_domain_round_trips_through_model_and_yaml_store(
     tmp_path: Path,
 ) -> None:
     entry = create_standard_name_entry(_entry_data())
-    assert entry.physics_domain is PhysicsDomain.CORE_PLASMA_PHYSICS
+    assert entry.physics_domain is PhysicsDomain.PLASMA_STATE
 
     write_catalog_yaml(
-        tmp_path / "core_plasma_physics.yml",
+        tmp_path / "plasma_state.yml",
         [entry.model_dump(mode="json", exclude_none=True)],
     )
 
     loaded = YamlStore(tmp_path).load()
     assert len(loaded) == 1
-    assert loaded[0].physics_domain is PhysicsDomain.CORE_PLASMA_PHYSICS
+    assert loaded[0].physics_domain is PhysicsDomain.PLASMA_STATE
 
 
 def test_unknown_physics_domain_names_enum_in_validation_error() -> None:
@@ -60,13 +98,13 @@ def test_missing_physics_domain_is_rejected() -> None:
 
 
 def test_catalog_domain_grouping_uses_declared_model_field(tmp_path: Path) -> None:
-    write_catalog_yaml(tmp_path / "core_plasma_physics.yml", [_entry_data()])
+    write_catalog_yaml(tmp_path / "plasma_state.yml", [_entry_data()])
 
     dataset = build_site_dataset(tmp_path)
 
-    assert dataset["NAMES"][0]["category"] == "core_plasma_physics"
+    assert dataset["NAMES"][0]["category"] == "plasma_state"
     assert dataset["CATEGORIES"] == [
-        {"id": "core_plasma_physics", "label": "Core Plasma Physics", "count": 1}
+        {"id": "plasma_state", "label": "Plasma State", "count": 1}
     ]
 
 
@@ -92,3 +130,33 @@ def test_repository_catalog_fixtures_declare_physics_domain() -> None:
 
     assert missing == []
     assert mismatched == []
+
+
+def test_physics_domain_enum_pins_the_vocabulary_set() -> None:
+    """The generated enumeration carries exactly the 30 physics domains."""
+    assert {member.value for member in PhysicsDomain} == _PHYSICS_DOMAIN_VALUES
+
+
+def test_every_tag_alias_targets_a_live_physics_domain() -> None:
+    """Every tag alias resolves to a member of the PhysicsDomain enum."""
+    domain_values = {member.value for member in PhysicsDomain}
+    unresolved = {
+        alias: target
+        for alias, target in TAG_TO_PHYSICS_DOMAIN.items()
+        if target not in domain_values
+    }
+    assert unresolved == {}
+
+
+def test_validation_accepts_plasma_state_and_refuses_removed_values() -> None:
+    """Validation accepts plasma_state and refuses each retired value by name."""
+    entry = create_standard_name_entry(_entry_data(physics_domain="plasma_state"))
+    assert entry.physics_domain is PhysicsDomain.PLASMA_STATE
+
+    for removed in (
+        "core_plasma_physics",
+        "plasma_measurement_diagnostics",
+        "computational_workflow",
+    ):
+        with pytest.raises(ValidationError, match=removed):
+            create_standard_name_entry(_entry_data(physics_domain=removed))

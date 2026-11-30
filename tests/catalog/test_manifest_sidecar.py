@@ -177,7 +177,7 @@ class TestDatasetReadsSidecar:
         names_dir.mkdir()
         stale = dict(REDUCED_ENTRY) | {
             "kind": "scalar",
-            "physics_domain": "core_plasma_physics",
+            "physics_domain": "plasma_state",
         }
         (names_dir / "equilibrium.yml").write_text(
             yaml.safe_dump([stale]), encoding="utf-8"

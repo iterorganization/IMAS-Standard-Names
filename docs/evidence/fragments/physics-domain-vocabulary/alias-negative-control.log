@@ -1,0 +1,29 @@
+# revision: 7eaf707f978fc62e057324e9ca470d14eacb5c1d with a tag alias planted in a scratch copy of that head, which carries these checks
+# tree: /tmp/reckon-crew-scratch/r-20261129T201451687241-physics-domain-vocabulary-s1/neg2-OXvm
+# cwd: /tmp/reckon-crew-scratch/r-20261129T201451687241-physics-domain-vocabulary-s1/neg2-OXvm
+# command: /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q tests/test_physics_domain_field.py::test_every_tag_alias_targets_a_live_physics_domain
+# mutation: tag alias utilities -> core_plasma_physics (a removed value), regenerated the enum
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_every_tag_alias_targets_a_live_physics_domain ______________
+
+    def test_every_tag_alias_targets_a_live_physics_domain() -> None:
+        """Every tag alias resolves to a member of the PhysicsDomain enum."""
+        domain_values = {member.value for member in PhysicsDomain}
+        unresolved = {
+            alias: target
+            for alias, target in TAG_TO_PHYSICS_DOMAIN.items()
+            if target not in domain_values
+        }
+>       assert unresolved == {}
+E       AssertionError: assert {'utilities':...asma_physics'} == {}
+E         
+E         Left contains 1 more item:
+E         {'utilities': 'core_plasma_physics'}
+E         Use -v to get more diff
+
+tests/test_physics_domain_field.py:148: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_physics_domain_field.py::test_every_tag_alias_targets_a_live_physics_domain
+1 failed in 0.07s
+EXIT=1

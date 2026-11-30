@@ -30,7 +30,7 @@ _DOMAIN_FIXTURE = [
     {
         "name": "temperature",
         "kind": "scalar",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "description": "Temperature of a plasma species.",
         "documentation": "Generic temperature quantity.",
         "unit": "eV",
@@ -43,7 +43,7 @@ _DOMAIN_FIXTURE = [
     {
         "name": "upper_uncertainty_of_temperature",
         "kind": "scalar",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "description": "Upper uncertainty of temperature.",
         "documentation": "Upper bound on temperature uncertainty.",
         "unit": "eV",
@@ -52,7 +52,7 @@ _DOMAIN_FIXTURE = [
     {
         "name": "lower_uncertainty_of_temperature",
         "kind": "scalar",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "description": "Lower uncertainty of temperature.",
         "documentation": "Lower bound on temperature uncertainty.",
         "unit": "eV",
@@ -61,7 +61,7 @@ _DOMAIN_FIXTURE = [
     {
         "name": "maximum_of_temperature",
         "kind": "scalar",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "description": "Maximum of temperature.",
         "documentation": "Peak temperature over a domain.",
         "unit": "eV",
@@ -240,7 +240,7 @@ class TestEntryWithComputedFields:
             {
                 "name": "maximum_of_temperature",
                 "kind": "scalar",
-                "physics_domain": "core_plasma_physics",
+                "physics_domain": "plasma_state",
                 "description": "Maximum of temperature.",
                 "documentation": "Peak temperature over a domain.",
                 "unit": "eV",
@@ -262,7 +262,7 @@ class TestEntryWithComputedFields:
             {
                 "name": "temperature",
                 "kind": "scalar",
-                "physics_domain": "core_plasma_physics",
+                "physics_domain": "plasma_state",
                 "description": "Temperature of a plasma species.",
                 "documentation": "Generic temperature quantity.",
                 "unit": "eV",
@@ -280,7 +280,7 @@ class TestEntryWithComputedFields:
             {
                 "name": "temperature",
                 "kind": "scalar",
-                "physics_domain": "core_plasma_physics",
+                "physics_domain": "plasma_state",
                 "description": "Temperature of a plasma species.",
                 "documentation": "Generic temperature quantity.",
                 "unit": "eV",
@@ -295,7 +295,7 @@ class TestEntryWithComputedFields:
                 {
                     "name": "temperature",
                     "kind": "scalar",
-                    "physics_domain": "core_plasma_physics",
+                    "physics_domain": "plasma_state",
                     "description": "Temperature.",
                     "documentation": "Temperature.",
                     "unit": "eV",
@@ -329,7 +329,7 @@ class TestLoaderDomainFormat:
         (tmp_path / "plasma_current.yml").write_text(
             "name: plasma_current\n"
             "kind: scalar\n"
-            "physics_domain: core_plasma_physics\n"
+            "physics_domain: plasma_state\n"
             "description: Plasma current.\n"
             "documentation: Total plasma current in the tokamak.\n"
             "unit: A\n"
@@ -440,7 +440,7 @@ class TestCrossReferenceWarnings:
             {
                 "name": "maximum_of_temperature",
                 "kind": "scalar",
-                "physics_domain": "core_plasma_physics",
+                "physics_domain": "plasma_state",
                 "description": "Maximum of temperature.",
                 "documentation": "Peak temperature over a domain.",
                 "unit": "eV",
@@ -474,7 +474,7 @@ class TestCrossReferenceWarnings:
             {
                 "name": "temperature",
                 "kind": "scalar",
-                "physics_domain": "core_plasma_physics",
+                "physics_domain": "plasma_state",
                 "description": "Temperature.",
                 "documentation": "Temperature doc.",
                 "unit": "eV",
@@ -537,7 +537,7 @@ class TestTopologicalOrderingArguments:
             {
                 "name": "pressure",
                 "kind": "scalar",
-                "physics_domain": "core_plasma_physics",
+                "physics_domain": "plasma_state",
                 "description": "Pressure.",
                 "documentation": "Pressure doc.",
                 "unit": "Pa",
@@ -545,7 +545,7 @@ class TestTopologicalOrderingArguments:
             {
                 "name": "density",
                 "kind": "scalar",
-                "physics_domain": "core_plasma_physics",
+                "physics_domain": "plasma_state",
                 "description": "Density.",
                 "documentation": "Density doc.",
                 "unit": "m^-3",
@@ -553,7 +553,7 @@ class TestTopologicalOrderingArguments:
             {
                 "name": "ratio_of_pressure_to_density",
                 "kind": "scalar",
-                "physics_domain": "core_plasma_physics",
+                "physics_domain": "plasma_state",
                 "description": "Ratio of pressure to density.",
                 "documentation": "Pressure over density.",
                 "unit": "Pa.m^3",
@@ -593,7 +593,7 @@ class TestTopologicalOrderingArguments:
             {
                 "name": "maximum_of_temperature",
                 "kind": "scalar",
-                "physics_domain": "core_plasma_physics",
+                "physics_domain": "plasma_state",
                 "description": "Maximum of temperature.",
                 "documentation": "Peak temperature.",
                 "unit": "eV",

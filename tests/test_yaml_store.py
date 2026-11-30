@@ -29,7 +29,7 @@ def _entry_with_source(source: dict[str, str]) -> dict:
     return {
         "name": "plasma_current",
         "kind": "scalar",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "description": "Plasma current.",
         "documentation": "Total plasma current in the tokamak.",
         "unit": "A",
@@ -43,7 +43,7 @@ def test_yaml_store_load(tmp_path: Path):
     (tmp_path / "plasma_current.yml").write_text(
         "name: plasma_current\n"
         "kind: scalar\n"
-        "physics_domain: core_plasma_physics\n"
+        "physics_domain: plasma_state\n"
         "description: Plasma current.\n"
         "documentation: Total plasma current in the tokamak.\n"
         "unit: A\n"
@@ -287,7 +287,7 @@ def test_load_resolves_kind_from_valid_manifest_sidecar(tmp_path: Path) -> None:
         + "names:\n"
         + "  plasma_current:\n"
         + "    kind: scalar\n"
-        + "    physics_domain: core_plasma_physics\n"
+        + "    physics_domain: plasma_state\n"
     )
     (entries_root / "plasma_current.yml").write_text(
         "name: plasma_current\n"
@@ -309,7 +309,7 @@ def test_load_refuses_present_but_unparseable_manifest_sidecar(tmp_path: Path) -
     (entries_root / "plasma_current.yml").write_text(
         "name: plasma_current\n"
         "kind: scalar\n"
-        "physics_domain: core_plasma_physics\n"
+        "physics_domain: plasma_state\n"
         "description: Plasma current.\n"
         "documentation: Total plasma current in the tokamak.\n"
         "unit: A\n"
@@ -323,7 +323,7 @@ def test_load_without_manifest_sidecar_uses_inline_kind(tmp_path: Path) -> None:
     (tmp_path / "plasma_current.yml").write_text(
         "name: plasma_current\n"
         "kind: scalar\n"
-        "physics_domain: core_plasma_physics\n"
+        "physics_domain: plasma_state\n"
         "description: Plasma current.\n"
         "documentation: Total plasma current in the tokamak.\n"
         "unit: A\n"

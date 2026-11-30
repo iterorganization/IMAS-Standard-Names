@@ -1334,7 +1334,6 @@ def _build_grammar_vocab() -> dict[str, list[dict[str, Any]]]:
                 "token": token,
                 "note": (meta or {}).get("description", ""),
                 "category": (meta or {}).get("category", ""),
-                "ids": list((meta or {}).get("ids", []) or []),
             }
             for token, meta in sorted(physics_domains.items())
         ],

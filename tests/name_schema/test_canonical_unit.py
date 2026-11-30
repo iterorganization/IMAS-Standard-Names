@@ -153,7 +153,7 @@ class TestReconciliation:
         entry = create_standard_name_entry(
             {
                 "kind": "scalar",
-                "physics_domain": "core_plasma_physics",
+                "physics_domain": "plasma_state",
                 "name": "acceleration_probe",
                 "description": "probe",
                 "documentation": "Canonical-order probe entry.",

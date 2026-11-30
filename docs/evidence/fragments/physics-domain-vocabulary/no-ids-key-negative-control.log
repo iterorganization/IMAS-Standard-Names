@@ -1,0 +1,24 @@
+# revision: 77cd972f107373fd7e0722ef9f14df62c7ca5572 tree: /tmp/reckon-crew-scratch/r-20261129T201451687241-physics-domain-vocabulary-s1/noids-CvBg command: /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q tests/catalog/test_dataset.py::TestGrammarVocab::test_physics_domain_entries_carry_no_ids_key
+# mutation: re-added "ids": [] to the physics_domains entries in catalog/dataset.py in this scratch copy
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ TestGrammarVocab.test_physics_domain_entries_carry_no_ids_key _________
+
+self = <catalog.test_dataset.TestGrammarVocab object at 0x7fe094ec8550>
+
+    def test_physics_domain_entries_carry_no_ids_key(self) -> None:
+        """A domain is judged from the quantity, not from where it is stored,
+        so no domain entry may carry an IDS list."""
+        vocab = _build_grammar_vocab()
+        with_ids = [d["token"] for d in vocab["physics_domains"] if "ids" in d]
+>       assert with_ids == []
+E       AssertionError: assert ['auxiliary_h...nostics', ...] == []
+E         
+E         Left contains 30 more items, first extra item: 'auxiliary_heating'
+E         Use -v to get more diff
+
+tests/catalog/test_dataset.py:1493: AssertionError
+=========================== short test summary info ============================
+FAILED tests/catalog/test_dataset.py::TestGrammarVocab::test_physics_domain_entries_carry_no_ids_key
+1 failed, 113 deselected in 0.97s
+EXIT=1

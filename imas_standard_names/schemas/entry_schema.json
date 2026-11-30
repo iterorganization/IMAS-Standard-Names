@@ -195,7 +195,7 @@
       "enum": [
         "equilibrium",
         "transport",
-        "core_plasma_physics",
+        "plasma_state",
         "turbulence",
         "magnetohydrodynamics",
         "auxiliary_heating",
@@ -212,7 +212,6 @@
         "radiation_measurement_diagnostics",
         "magnetic_field_diagnostics",
         "mechanical_measurement_diagnostics",
-        "plasma_measurement_diagnostics",
         "spectroscopy",
         "neutronics",
         "plasma_control",
@@ -222,7 +221,6 @@
         "structural_components",
         "plant_systems",
         "data_management",
-        "computational_workflow",
         "general",
         "gyrokinetics"
       ],

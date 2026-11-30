@@ -55,7 +55,7 @@ def test_validate_accepts_valid_scalar_entry():
     data = {
         "name": "electron_temperature",
         "kind": "scalar",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "unit": "eV",
         "description": "Electron temperature.",
         "documentation": "",
@@ -69,7 +69,7 @@ def test_validate_accepts_valid_vector_entry():
     data = {
         "name": "plasma_velocity",
         "kind": "vector",
-        "physics_domain": "core_plasma_physics",
+        "physics_domain": "plasma_state",
         "unit": "m.s^-1",
         "description": "Plasma velocity vector.",
         "documentation": "",
