@@ -62,10 +62,14 @@
     one of the three terms from a copy of the vocabulary makes the new contract
     test fail, three for three, with <code>EXIT=1</code>
     (<code>grammar-terms-negative-control.log</code>). The whole test suite at
-    head <code>e00fb64</code> (2448 passed, 0 failed, <code>EXIT=0</code>) adds
-    no failure against base <code>e8cd6c1</code> (2432 passed, 2 failed,
-    <code>EXIT=1</code>), and both base failures are a scratch-tree artifact:
-    they are the remote-URL tests, which pass in the same base tree once a
-    <code>.git</code> is present (<code>EXIT=0</code>).
+    head <code>e00fb64</code> adds no failure against base
+    <code>e8cd6c1</code>: the head log's summary line is
+    <code>2448 passed, 32 skipped, 80 xfailed, 8 warnings in 956.64s (0:15:56)</code>
+    with <code>EXIT=0</code>, and the base log's is
+    <code>2 failed, 2432 passed, 32 skipped, 80 xfailed, 8 warnings in 865.86s (0:14:25)</code>
+    with <code>EXIT=1</code>. Both base failures are a scratch-tree artifact:
+    they are the remote-URL tests, which pass in the base tree once a
+    <code>.git</code> is present, with a summary line of
+    <code>2 passed, 2 warnings in 0.06s</code> and <code>EXIT=0</code>.
   </p>
 </section>
