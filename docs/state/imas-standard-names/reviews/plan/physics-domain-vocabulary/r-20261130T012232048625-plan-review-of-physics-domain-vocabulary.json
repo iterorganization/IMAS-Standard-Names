@@ -61,6 +61,16 @@
       "note": "s2's grammar-terms install check now names its artifact: docs/evidence/fragments/physics-domain-vocabulary/clean-install.log, beside the domain-value check (6eac1bf)",
       "reason": "",
       "when": "2026-11-30T01:29:44.208858+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "6eac1bf9719e2a82af3174a5eba17e505100bc4d",
+      "commit_basis": "edit",
+      "finding": "wiring-1",
+      "note": "followup f-pdv-001 now reads build s1 and s3, then s2, and its prompt builds the whole plan (6eac1bf)",
+      "reason": "",
+      "when": "2026-11-30T01:29:50.603257+00:00"
     }
   ],
   "responses": {
@@ -81,6 +91,15 @@
       "note": "s3 now defines flux_expansion_factor with a fixed reference and direction: poloidal field on the outboard-midplane separatrix divided by that at the named location on the same flux surface, so it exceeds one where the bundle widens toward a target; it matches the live strike-point ratio name (6eac1bf)",
       "reason": "",
       "when": "2026-11-30T01:29:39.715182+00:00"
+    },
+    "wiring-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "6eac1bf9719e2a82af3174a5eba17e505100bc4d",
+      "commit_basis": "edit",
+      "note": "followup f-pdv-001 now reads build s1 and s3, then s2, and its prompt builds the whole plan (6eac1bf)",
+      "reason": "",
+      "when": "2026-11-30T01:29:50.603257+00:00"
     }
   },
   "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261130T012232048625-plan-review-of-physics-domain-vocabulary.json",
