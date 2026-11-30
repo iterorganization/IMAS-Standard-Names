@@ -1,0 +1,61 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-11-30T14:57:03.621Z",
+  "dispatched_at": "2026-11-30T14:43:17Z",
+  "findings": [
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:86",
+      "id": "evidence_paths-1",
+      "reason": "every other gate in the plan pins a durable log path; without one the suite arm is the only evidence that orders head against base and it is unpinned.",
+      "text": "s4's \"whole test suite adds no failure at head against base, with one log per arm, run on `all_debug` or `rigel`\" names the partition but no committed path, so both suite arms can land in session scratch and the gate evidence does not survive the run",
+      "type": "evidence_paths",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:90",
+      "id": "evidence_paths-2",
+      "reason": "the suite arm is the section's only measure that the subject additions break nothing outside the pinned names, and an unpinned log leaves it unverifiable.",
+      "text": "s5's whole-suite bullet has the same shape as s4's: partition named, committed log path absent",
+      "type": "evidence_paths",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:90",
+      "id": "reasoning-1",
+      "reason": "a worker implementing s5 must choose between the plan and the repository's declared vocabulary rule, and the plan neither acknowledges nor rules the exception, so the conflict costs a review round at build time.",
+      "text": "s5 adds `<species>_ion` and `<species>_neutral` as single compound subject tokens, which combines a species with a registered subject (`ion`, `neutral` at subjects.yml:33-34) into one token; the repository's own subject vocabulary states that subjects are species or entities only and that modifier qualifiers live in orthogonal segments, and AGENTS.md rule 2 names `ion` as an independent axis never to be combined into a subject token",
+      "type": "reasoning",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "82db013facd34c40bbf017584ba1a32e112f3321",
+  "plan_fingerprint": "4850a291cc1cd63d37295c8ed75dc3d2d299217830ba10284d528b8ddd85de1b",
+  "plan_slug": "physics-domain-vocabulary",
+  "plan_version": 23,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261130T143101761035-plan-review-of-physics-domain-vocabulary",
+  "reviewed_blob_sha": "79a45a4ebd67faa2dc9fd0027b6b67c737eaa80e",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 every cited docs path resolves (`docs/schema.md`, `docs/schema_tool_redesign.md`, `docs/development/style-guide.md`, `docs/catalog-expert-review-remediation.html`, `docs/evidence/fragments/physics-domain-vocabulary/negative-control.log`, `.../grammar-terms.log`, `.../alias-negative-control.log`); the logs for s2/s4/s5 name deliverables of sections not yet built, which is not a stale citation.",
+    "done_when": "pass \u2014 every implementable section names a negative control (s2: v0.12.0rc1 control install refuses all seven names; s4: removal of either new term or restoration of s3's single definition reddens the contract test; s5: removal of either qualified form reddens the contract test), and each control can fail.",
+    "evidence_paths": "a finding \u2014 the s4 and s5 whole-suite bullets name a partition but no committed log path.",
+    "naming": "pass \u2014 no plan label, stage name, ticket number or version tag reaches a proposed symbol; the evidence directory is named by the plan slug as a record path, not source.",
+    "reasoning": "a finding \u2014 s5's `<species>_ion` compound subject combines a species with the registered subjects `ion`/`neutral` into one token, against the repository's stated subject-segment rule and AGENTS.md rule 2, with no acknowledged exception. The three reasoning sub-checks otherwise hold: s1's 1,042-name split (587 transport, 310 plasma-state, 145 elsewhere) sums correctly, s4's three definitions are internally consistent (toroidal R_t/R_u = B_u/B_t; poloidal (B_pol,u R_u)/(B_pol,t R_t); total = their product = B_pol,u/B_pol,t), and s2's v0.12.0rc1 control predates the vocabulary change (tag f3af360, 2026-11-14) so it genuinely refuses all seven names.",
+    "single_goal": "pass \u2014 each section states one deliverable; s2's split between the coordinating session's tag and the dispatched node's verification is stated explicitly in prose, so the node's done-when (bullets 3-4) is coherent on its own.",
+    "wiring": "pass \u2014 s2 depends-on {s1,s3,s4,s5} and s4 depends-on {s3} all resolve to existing sections, and the two cross-project references (`imas-codex:sn-case-file-generation#s5`, `imas-codex:domains-follow-the-physics`) both resolve to existing plan files."
+  },
+  "section_digests": {
+    "_document": "bd7d678fb7ec7171a418c5b705b4aebba02bdfc72c1780087f03a6d0ad16b604",
+    "s1": "1e3426b5041b2c2e836b763910349e8edb89e75a56d196a6b949fe1bb483f73e",
+    "s2": "95b7b24428c7703c9b426431a72bc0331ba5c57b9400d2a66911fa921683ab62",
+    "s3": "f7c1a64190bb29b88afbe84c2a7e4dcd307de07c89d9639c108de752eb277154",
+    "s4": "9d391a6063550aae665ce1c92c8cb0c645d8fd9e8eccfb8eddf50f8825d250f6",
+    "s5": "5e79d953ebc3a33ac78adab11689bd5f17fbcb575dba28f10f16a63a82a9bbe6"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-11-30T14:57:27.214553+00:00",
+  "total": null
+}
