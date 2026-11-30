@@ -99,6 +99,37 @@ and reaction mixtures (deuterium-tritium).
 
 {{ grammar_vocabulary_table('subjects') }}
 
+### Charge classes
+
+A charge class states, for a single species subject, whether the name counts the
+ions or the neutral particles of that species. It renders immediately after the
+subject and before any state refinement:
+
+```
+<population>_<subject>_<charge_class>_<state>_<channel>_<base>
+```
+
+- `ion`: the ions of that species, summed over every positive charge state, with
+  neutral excluded. `beryllium_ion_density` is the density of beryllium ions of
+  every charge state, excluding neutral beryllium.
+- `neutral`: the neutral particles of that species, atoms and molecules, with
+  ions excluded. `deuterium_neutral_density` is the density of neutral deuterium,
+  excluding deuterium ions.
+
+The charge class is a separate part of the parse, not a compound subject token:
+the subject stays the species, so the two charge-class variants of one species
+group together. The bare species subject remains parseable (`beryllium_density`
+states no charge class).
+
+It applies to the fusion-fuel and hydrogenic subjects (`hydrogen`, `hydrogenic`,
+`deuterium`, `tritium`, `helium`, `helium_3`, `helium_4`) and the
+impurity-element subjects (`carbon`, `nitrogen`, `neon`, `argon`, `boron`,
+`beryllium`, `tungsten`, `iron`, `lithium`, `oxygen`, `krypton`, `xenon`).
+Reaction pairs, subjects already of one charge class (`alpha_particle`, `ion`,
+`neutral`, `electron`), and non-species entities gain neither.
+
+{{ grammar_vocabulary_table('charge_classes') }}
+
 ### Section Planes
 
 Section-plane tokens identify the plane containing a physical or geometric
