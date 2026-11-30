@@ -148,6 +148,12 @@ def test_vocab_cross_segment_uniqueness():
         # token-level ratchet is enforced in test_vocabulary_gates.py
         # (_DOCUMENTED_ALSO_SUBJECT) — only these three pairs are permitted.
         frozenset({"qualifiers.yml", "subjects.yml"}),
+        # charge_classes.yml ↔ subjects.yml: ion and neutral are documented
+        # dual-role tokens — a species subject on their own (ion_density) and a
+        # charge-class modifier when a species subject precedes
+        # (beryllium_ion_density). The prepositioned species disambiguates, so
+        # the grammar never confuses the two contexts.
+        frozenset({"charge_classes.yml", "subjects.yml"}),
     }
 
     # Filter out allowed overlaps

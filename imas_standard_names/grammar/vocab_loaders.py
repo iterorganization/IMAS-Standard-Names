@@ -607,6 +607,7 @@ TEMPLATE_SEGMENT_KINDS: frozenset[str] = frozenset(
         "orbit",
         "population",
         "subject",
+        "charge_class",
         "state",
         "device",
         "zone",
