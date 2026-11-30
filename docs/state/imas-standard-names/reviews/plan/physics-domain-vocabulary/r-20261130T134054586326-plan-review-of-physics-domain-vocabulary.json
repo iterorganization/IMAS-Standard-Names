@@ -43,9 +43,28 @@
       "note": "Declared section 4's wait on section 3",
       "reason": "",
       "when": "2026-11-30T14:30:10.383673+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "82db013facd34c40bbf017584ba1a32e112f3321",
+      "commit_basis": "edit",
+      "finding": "done_when-1",
+      "note": "Section 5 now names hydrogenic as gaining both forms, beside the reaction pairs and alpha_particle that gain neither; the seven spellings fix the remaining cases",
+      "reason": "",
+      "when": "2026-11-30T14:30:12.565033+00:00"
     }
   ],
   "responses": {
+    "done_when-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "82db013facd34c40bbf017584ba1a32e112f3321",
+      "commit_basis": "edit",
+      "note": "Section 5 now names hydrogenic as gaining both forms, beside the reaction pairs and alpha_particle that gain neither; the seven spellings fix the remaining cases",
+      "reason": "",
+      "when": "2026-11-30T14:30:12.565033+00:00"
+    },
     "wiring-1": {
       "action": "acted",
       "by": "",
