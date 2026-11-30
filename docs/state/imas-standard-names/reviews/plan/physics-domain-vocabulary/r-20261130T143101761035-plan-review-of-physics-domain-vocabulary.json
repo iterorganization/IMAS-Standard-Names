@@ -43,6 +43,16 @@
       "note": "Section 4's suite arms are committed at flux-expansion-suite-base.log and flux-expansion-suite-head.log",
       "reason": "",
       "when": "2026-11-30T15:00:38.177037+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "f0a8b70af1eead4cf635b2f731f02f20a8ef43aa",
+      "commit_basis": "edit",
+      "finding": "evidence_paths-2",
+      "note": "Section 5's suite arms are committed at species-charge-class-suite-base.log and species-charge-class-suite-head.log",
+      "reason": "",
+      "when": "2026-11-30T15:00:41.231109+00:00"
     }
   ],
   "responses": {
@@ -54,6 +64,15 @@
       "note": "Section 4's suite arms are committed at flux-expansion-suite-base.log and flux-expansion-suite-head.log",
       "reason": "",
       "when": "2026-11-30T15:00:38.177037+00:00"
+    },
+    "evidence_paths-2": {
+      "action": "acted",
+      "by": "",
+      "commit": "f0a8b70af1eead4cf635b2f731f02f20a8ef43aa",
+      "commit_basis": "edit",
+      "note": "Section 5's suite arms are committed at species-charge-class-suite-base.log and species-charge-class-suite-head.log",
+      "reason": "",
+      "when": "2026-11-30T15:00:41.231109+00:00"
     }
   },
   "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261130T143101761035-plan-review-of-physics-domain-vocabulary.json",
