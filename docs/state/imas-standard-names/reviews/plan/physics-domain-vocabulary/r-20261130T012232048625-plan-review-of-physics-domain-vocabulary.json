@@ -1,0 +1,67 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-11-30T01:27:39.242Z",
+  "dispatched_at": "2026-11-30T01:22:50Z",
+  "findings": [
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:73",
+      "id": "reasoning-1",
+      "reason": "the definition entry is what every single-locus flux-expansion name inherits, and an unstated reference surface plus unstated direction inverts the quantity silently.",
+      "text": "flux_expansion_factor is defined as \"the ratio of the poloidal magnetic-field strength at one stated location to that at another\", but \u00a73's done-when (line 77) requires single-locus names (flux_expansion_factor_at_limiter, flux_expansion_factor_of_divertor_target) and the plan never states the unnamed second location (upstream/outboard midplane) nor which of the two is the numerator, so the same quantity can be encoded as a value or its reciprocal by two authors and both names pass",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:63",
+      "id": "evidence_paths-1",
+      "reason": "this is the same unnamed-receipt defect an earlier review raised and the author answered by naming paths; leaving it unnamed reopens it for the artifact \u00a73's release arm depends on.",
+      "text": "the bullet adds a grammar-terms clean-install check but says only \"Both outputs are in the same committed log\" without naming a path; the sole \u00a72 path in the following bullet is docs/evidence/fragments/physics-domain-vocabulary/clean-install.log, which already carries the domain-values check, so a later reader cannot open the artifact this bullet requires without trusting the implementing node's choice of location",
+      "type": "evidence_paths",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:88",
+      "id": "wiring-1",
+      "reason": "the followup is the plan's stated build order and it now contradicts the depends-on graph the same plan declares (s2 \u2190 s1, s3).",
+      "text": "followup f-pdv-001 still reads \"Build \u00a71, then \u00a72\" and its prompt dispatches only \u00a71, while \u00a72's done-when now requires the tag to be cut \"from the head that carries \u00a71 and \u00a73\"; a build run that follows the followup literally reaches \u00a72 with no \u00a73 and fails \u00a72's own clean-install control",
+      "type": "wiring",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:69",
+      "id": "reasoning-2",
+      "reason": "the three terms and every check on them are correct and unaffected; only the provenance sentence overstates the source, and a corrected reading changes no deliverable.",
+      "text": "\u00a73 says \"the grammar gains all three terms that imas-codex's grammar reading proposed\", but the cited s5 proposes locus terms for the effective plasma boundary, the pressure pedestal top, the main x-point, the geometric axis of a flux surface and the signed minimum of the safety factor, flux expansion as a quantity, and a shape-parameter-relative-to-a-locus rule \u2014 more than three; the three added are the subset this repository lacked (pedestal_top, geometric_axis and x_point are already registered)",
+      "type": "reasoning",
+      "would_change": false
+    }
+  ],
+  "plan_commit": "467b2c2e39d74314b483b3cdccff92abf51ad2e3",
+  "plan_fingerprint": "925a8d92e5eca93ba7ec08bfc0d072bb6759b9e32f40c88e8d193e6bc7a1856d",
+  "plan_slug": "physics-domain-vocabulary",
+  "plan_version": 9,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261130T012232048625-plan-review-of-physics-domain-vocabulary",
+  "reviewed_blob_sha": "97cc4cf43bf4e75d0f18a5af860415790c74a7e3",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 imas-codex:sn-case-file-generation#s5 resolves at /home/ITER/mcintos/Code/imas-codex/docs/plans/sn-case-file-generation.html#s5, tag v0.12.0rc1 exists in the tree, and every vocabulary token the six spellings need (plasma_boundary, minimum_absolute_safety_factor, limiter, divertor_target, normalized_poloidal_flux_coordinate) is registered.",
+    "done_when": "pass \u2014 \u00a72's clean-install check carries the v0.12.0rc1 control and \u00a73 carries both a base-refusal arm and a mutation control (removing a term in a copy).",
+    "evidence_paths": "a finding \u2014 \u00a72's grammar-terms clean-install outputs are placed in \"the same committed log\" (line 63) which names no path; the only \u00a72 path names the \u00a71 domain-values log.",
+    "naming": "pass \u2014 the three terms and their definitions carry no plan labels, ticket numbers or version tags.",
+    "reasoning": "a finding \u2014 flux_expansion_factor's definition requires two locations while its done-when names single-locus spellings, leaving the reference location and the ratio direction unstated; and the \"all three terms\" provenance claim overstates what imas-codex's s5 proposed.",
+    "single_goal": "pass \u2014 \u00a72 delivers the release candidate and \u00a73 delivers the three grammar terms, each closing on one verdict.",
+    "wiring": "a finding \u2014 the plan's own followup f-pdv-001 still instructs \"Build \u00a71, then \u00a72\" (docs/plans/physics-domain-vocabulary.html:88) while \u00a72 now depends on \u00a73, so the stated build order omits a section the release gate requires."
+  },
+  "section_digests": {
+    "_document": "69b09b65c58b2836437937e16e44229b15555cca97302fcccb14c3c4482794c2",
+    "s1": "1e3426b5041b2c2e836b763910349e8edb89e75a56d196a6b949fe1bb483f73e",
+    "s2": "5f969260db88a34f399290bc6cfad34859dddb367bb2e4db71af9b932a64b1c2",
+    "s3": "7fda86bab4adb8eb6edad2164543edc95d936718aef7e85f239d1e2e3a6f3cee"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-11-30T01:27:42.065815+00:00",
+  "total": null
+}
