@@ -1485,6 +1485,13 @@ class TestGrammarVocab:
         tokens = {d["token"] for d in vocab["physics_domains"]}
         assert "equilibrium" in tokens
 
+    def test_physics_domain_entries_carry_no_ids_key(self) -> None:
+        """A domain is judged from the quantity, not from where it is stored,
+        so no domain entry may carry an IDS list."""
+        vocab = _build_grammar_vocab()
+        with_ids = [d["token"] for d in vocab["physics_domains"] if "ids" in d]
+        assert with_ids == []
+
 
 def _write_catalog(tmp_path: Path, manifest: dict) -> Path:
     """Write the synthetic entries plus a custom manifest and return the
