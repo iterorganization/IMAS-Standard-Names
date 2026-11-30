@@ -33,7 +33,30 @@
   "plan_slug": "physics-domain-vocabulary",
   "plan_version": 21,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "82db013facd34c40bbf017584ba1a32e112f3321",
+      "commit_basis": "edit",
+      "finding": "wiring-1",
+      "note": "Declared section 4's wait on section 3",
+      "reason": "",
+      "when": "2026-11-30T14:30:10.383673+00:00"
+    }
+  ],
+  "responses": {
+    "wiring-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "82db013facd34c40bbf017584ba1a32e112f3321",
+      "commit_basis": "edit",
+      "note": "Declared section 4's wait on section 3",
+      "reason": "",
+      "when": "2026-11-30T14:30:10.383673+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261130T134054586326-plan-review-of-physics-domain-vocabulary.json",
   "review_run_id": "r-20261130T134054586326-plan-review-of-physics-domain-vocabulary",
   "reviewed_blob_sha": "ddb9d299edadb2446f0f4c757f29d5d64ce95bb7",
   "rubric": "content",
