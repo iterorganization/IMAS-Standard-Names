@@ -22,6 +22,12 @@
       "recorded_at": "2026-12-01T09:00:34.061505+00:00",
       "rule": "landing-defers-non-blocking-findings",
       "run": "r-20261201T021815333493-physics-domain-vocabulary-s2"
+    },
+    "3": {
+      "kind": "deferred",
+      "recorded_at": "2026-12-01T09:00:34.061505+00:00",
+      "rule": "landing-defers-non-blocking-findings",
+      "run": "r-20261201T021815333493-physics-domain-vocabulary-s2"
     }
   },
   "findings": [
