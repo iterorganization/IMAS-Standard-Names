@@ -1,5 +1,7 @@
-# revision: v0.12.0rc2 (candidate) and v0.12.0rc1 (control) release wheel assets; tree: imas-standard-names; command: bash /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/gate_clean_install.sh
-# date: 2026-12-01T08:36:18Z
+# revision: v0.12.0rc2 (candidate) and v0.12.0rc1 (control) release wheel assets; tree: imas-standard-names
+# build: uv venv --python 3.12, then uv pip install <release wheel> into each, deps from PyPI
+# command: bash /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/physics-domain-vocabulary-s2/docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc2 /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc1 /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/physics-domain-vocabulary-s2/docs/evidence/fragments/physics-domain-vocabulary/clean-install-check.py
+# date: 2026-12-01T08:38:18Z
 === CANDIDATE: v0.12.0rc2
 python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc2/bin/python
 resolved version: 0.12.0rc2

@@ -1,5 +1,7 @@
-# mutation: the candidate arm points at the rc1 control interpreter, so a gate that can see the candidate must fail
-# revision: v0.12.0rc1 wheel; tree: imas-standard-names; command: bash /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/gate_mutated.sh
+# mutation of the clean-install gate, to show the gate can refuse
+# recipe: sed "s|^CAND=\$1|CAND=\$2|" /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/physics-domain-vocabulary-s2/docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh > /tmp/gate_mutated.sh
+# then: bash /tmp/gate_mutated.sh <rc1-venv> <rc1-venv> /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/physics-domain-vocabulary-s2/docs/evidence/fragments/physics-domain-vocabulary/clean-install-check.py   (candidate arm is the control)
+# date: 2026-12-01T08:38:46Z
 === CANDIDATE: v0.12.0rc2
 python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc1/bin/python
 resolved version: 0.12.0rc1

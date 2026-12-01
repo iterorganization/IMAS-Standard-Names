@@ -1,5 +1,5 @@
-# revision: v0.12.0rc2 tagged release; tree: imas-standard-names; command: bash /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/gate_release_notes.sh
-# date: 2026-12-01T08:36:57Z
+# revision: v0.12.0rc2 tagged release; tree: imas-standard-names; command: bash /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/physics-domain-vocabulary-s2/docs/evidence/fragments/physics-domain-vocabulary/release-notes-gate.sh
+# date: 2026-12-01T08:38:19Z
 # tag v0.12.0rc2 target commit: f57e13033ac0f3968d67f774e7d8fef0e139bba1
 # tag subject: Physics-only domain vocabulary, three grammar terms, the flux-expansion triple and species charge classes
 # rc1 is an ancestor of the tag target: yes
