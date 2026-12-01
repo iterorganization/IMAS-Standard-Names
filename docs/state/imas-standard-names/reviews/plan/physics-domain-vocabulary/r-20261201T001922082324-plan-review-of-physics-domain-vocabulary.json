@@ -33,7 +33,30 @@
   "plan_slug": "physics-domain-vocabulary",
   "plan_version": 30,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "809644cbfe41dd56e32f78dcdd776071e24f8dd5",
+      "commit_basis": "edit",
+      "finding": "reasoning-1",
+      "note": "Section 2 now records v0.12.0rc2 tagged at f57e130 and says its node verifies that tag and cuts no other",
+      "reason": "",
+      "when": "2026-12-01T08:28:38.720941+00:00"
+    }
+  ],
+  "responses": {
+    "reasoning-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "809644cbfe41dd56e32f78dcdd776071e24f8dd5",
+      "commit_basis": "edit",
+      "note": "Section 2 now records v0.12.0rc2 tagged at f57e130 and says its node verifies that tag and cuts no other",
+      "reason": "",
+      "when": "2026-12-01T08:28:38.720941+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/physics-domain-vocabulary/r-20261201T001922082324-plan-review-of-physics-domain-vocabulary.json",
   "review_run_id": "r-20261201T001922082324-plan-review-of-physics-domain-vocabulary",
   "reviewed_blob_sha": "f726cc48b98c8c6887a99324084e58ebc9a03c9d",
   "rubric": "content",
