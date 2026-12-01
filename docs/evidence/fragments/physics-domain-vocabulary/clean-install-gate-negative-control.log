@@ -1,11 +1,15 @@
-# mutation of the clean-install gate, to show the gate can refuse
-# recipe: sed "s|^CAND=\$1|CAND=\$2|" /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/physics-domain-vocabulary-s2/docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh > /tmp/gate_mutated.sh
-# then: bash /tmp/gate_mutated.sh <rc1-venv> <rc1-venv> /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/physics-domain-vocabulary-s2/docs/evidence/fragments/physics-domain-vocabulary/clean-install-check.py   (candidate arm is the control)
-# date: 2026-12-01T08:38:46Z
+# revision: f57e13033ac0f3968d67f774e7d8fef0e139bba1
+# mutation: MUTATE_CANDIDATE_IS_CONTROL=1 points the candidate arm at the rc1 control, so a gate that can see the candidate must fail
+# command: MUTATE_CANDIDATE_IS_CONTROL=1 bash docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh
+# date: 2026-12-01T08:41:32Z
+# building clean environments (uv venv --python 3.12; uv pip install <release wheel>)
+# candidate wheel installed: imas_standard_names-0.12.0rc2-py3-none-any.whl
+# control wheel installed:   imas_standard_names-0.12.0rc1-py3-none-any.whl
+# MUTATION: candidate arm points at the rc1 control
 === CANDIDATE: v0.12.0rc2
-python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc1/bin/python
+python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.2292/venv-rc1/bin/python
 resolved version: 0.12.0rc1
-imported from: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc1/lib/python3.12/site-packages/imas_standard_names/__init__.py
+imported from: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.2292/venv-rc1/lib/python3.12/site-packages/imas_standard_names/__init__.py
 path outside any checkout: True
 physics_domain count: 32
   domain: equilibrium
@@ -48,9 +52,9 @@ PARSE FAIL poloidal_flux_expansion_factor_of_divertor_target | ParseError | resi
 PARSE FAIL beryllium_ion_density | ParseError | Two 'subject' tokens ('beryllium' and 'ion') cannot stack in a single name; the subject segment admits at most one species token. Atomic multi-word subjects (de
 PARSE FAIL deuterium_neutral_density | ParseError | Two 'subject' tokens ('deuterium' and 'neutral') cannot stack in a single name; the subject segment admits at most one species token. Atomic multi-word subjects
 === CONTROL: v0.12.0rc1
-python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc1/bin/python
+python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.2292/venv-rc1/bin/python
 resolved version: 0.12.0rc1
-imported from: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc1/lib/python3.12/site-packages/imas_standard_names/__init__.py
+imported from: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.2292/venv-rc1/lib/python3.12/site-packages/imas_standard_names/__init__.py
 path outside any checkout: True
 physics_domain count: 32
   domain: equilibrium
@@ -104,4 +108,5 @@ PARSE FAIL deuterium_neutral_density | ParseError | Two 'subject' tokens ('deute
 # check control 32 domain values: ok
 # check control includes core_plasma_physics: ok
 # check control refuses all seven: ok
+# removing scratch /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.2292
 EXIT=1

@@ -1,11 +1,14 @@
-# revision: v0.12.0rc2 (candidate) and v0.12.0rc1 (control) release wheel assets; tree: imas-standard-names
-# build: uv venv --python 3.12, then uv pip install <release wheel> into each, deps from PyPI
-# command: bash /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/physics-domain-vocabulary-s2/docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc2 /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc1 /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/physics-domain-vocabulary-s2/docs/evidence/fragments/physics-domain-vocabulary/clean-install-check.py
-# date: 2026-12-01T08:38:18Z
+# revision: f57e13033ac0f3968d67f774e7d8fef0e139bba1
+# candidate: tag v0.12.0rc2 (release wheel asset); control: tag v0.12.0rc1 (release wheel asset)
+# command: bash docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh
+# date: 2026-12-01T08:40:55Z
+# building clean environments (uv venv --python 3.12; uv pip install <release wheel>)
+# candidate wheel installed: imas_standard_names-0.12.0rc2-py3-none-any.whl
+# control wheel installed:   imas_standard_names-0.12.0rc1-py3-none-any.whl
 === CANDIDATE: v0.12.0rc2
-python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc2/bin/python
+python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.2121/venv-rc2/bin/python
 resolved version: 0.12.0rc2
-imported from: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc2/lib/python3.12/site-packages/imas_standard_names/__init__.py
+imported from: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.2121/venv-rc2/lib/python3.12/site-packages/imas_standard_names/__init__.py
 path outside any checkout: True
 physics_domain count: 30
   domain: equilibrium
@@ -46,9 +49,9 @@ PARSE OK   poloidal_flux_expansion_factor_of_divertor_target
 PARSE OK   beryllium_ion_density
 PARSE OK   deuterium_neutral_density
 === CONTROL: v0.12.0rc1
-python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc1/bin/python
+python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.2121/venv-rc1/bin/python
 resolved version: 0.12.0rc1
-imported from: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc1/lib/python3.12/site-packages/imas_standard_names/__init__.py
+imported from: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.2121/venv-rc1/lib/python3.12/site-packages/imas_standard_names/__init__.py
 path outside any checkout: True
 physics_domain count: 32
   domain: equilibrium
@@ -102,4 +105,5 @@ PARSE FAIL deuterium_neutral_density | ParseError | Two 'subject' tokens ('deute
 # check control 32 domain values: ok
 # check control includes core_plasma_physics: ok
 # check control refuses all seven: ok
+# removing scratch /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.2121
 EXIT=0

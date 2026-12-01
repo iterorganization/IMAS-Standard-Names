@@ -1,18 +1,48 @@
 #!/bin/bash
-# Gate: a candidate clean install must show what only the healthy path produces.
-# Usage: bash clean-install-gate.sh <candidate-venv> <control-venv> <checker.py>
-CAND=$1
-CTRL=$2
-CHK=$3
-cd "$(dirname "$CHK")" || exit 90
+# Gate: build two clean environments from the release wheel assets and verify that the
+# candidate carries the vocabulary while the control does not.
+# Usage: bash clean-install-gate.sh        (no arguments; repo-relative)
+set -u
+CDIR=$(cd "$(dirname "$0")" && pwd)
+REPO_ROOT=$(git -C "$CDIR" rev-parse --show-toplevel)
+CHK=$CDIR/clean-install-check.py
+SCR=${TMPDIR:-/tmp}/clean-install-gate.$$
+export UV_CACHE_DIR=$SCR/uvcache
+export UV_PYTHON_INSTALL_DIR=$SCR/uvpython
+mkdir -p "$SCR"
+trap 'echo "# removing scratch $SCR"; rm -rf "$SCR"' EXIT
 
+RC2_URL=https://github.com/Simon-McIntosh/IMAS-Standard-Names/releases/download/v0.12.0rc2/imas_standard_names-0.12.0rc2-py3-none-any.whl
+RC1_URL=https://github.com/Simon-McIntosh/IMAS-Standard-Names/releases/download/v0.12.0rc1/imas_standard_names-0.12.0rc1-py3-none-any.whl
+
+echo "# building clean environments (uv venv --python 3.12; uv pip install <release wheel>)"
+for arm in rc2 rc1; do
+  url=$RC2_URL; [ "$arm" = rc1 ] && url=$RC1_URL
+  if ! uv venv --python 3.12 "$SCR/venv-$arm" >"$SCR/build-$arm.log" 2>&1; then
+    echo "# environment build failed for $arm"; cat "$SCR/build-$arm.log"; exit 90
+  fi
+  if ! uv pip install --python "$SCR/venv-$arm/bin/python" "$url" >>"$SCR/build-$arm.log" 2>&1; then
+    echo "# wheel install failed for $arm"; tail -5 "$SCR/build-$arm.log"; exit 90
+  fi
+done
+echo "# candidate wheel installed: imas_standard_names-0.12.0rc2-py3-none-any.whl"
+echo "# control wheel installed:   imas_standard_names-0.12.0rc1-py3-none-any.whl"
+
+cd /tmp || exit 90
+CAND_PY=$SCR/venv-rc2/bin/python
+# Set MUTATE_CANDIDATE_IS_CONTROL=1 to point the candidate arm at the rc1 control, so the
+# gate's refusal is observable. It must then fail the candidate checks and exit non-zero.
+if [ "${MUTATE_CANDIDATE_IS_CONTROL:-0}" = 1 ]; then
+  CAND_PY=$SCR/venv-rc1/bin/python
+  echo "# MUTATION: candidate arm points at the rc1 control"
+fi
 echo "=== CANDIDATE: v0.12.0rc2"
-OUT2=$("$CAND/bin/python" -I "$CHK" 2>&1); echo "$OUT2"
+OUT2=$("$CAND_PY" -I "$CHK" 2>&1); echo "$OUT2"
 echo "=== CONTROL: v0.12.0rc1"
-OUT1=$("$CTRL/bin/python" -I "$CHK" 2>&1); echo "$OUT1"
+OUT1=$("$SCR/venv-rc1/bin/python" -I "$CHK" 2>&1); echo "$OUT1"
 
 RC=0
-claim() { # label, condition, detail()
+claim() {
   local label="$1" cond="$2"
   if eval "$cond"; then echo "# check $label: ok"; else echo "# check $label: FAILED -> $3"; RC=1; fi
 }
