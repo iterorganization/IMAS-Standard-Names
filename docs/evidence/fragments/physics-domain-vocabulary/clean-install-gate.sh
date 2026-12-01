@@ -42,9 +42,11 @@ echo "=== CONTROL: v0.12.0rc1"
 OUT1=$("$SCR/venv-rc1/bin/python" -I "$CHK" 2>&1); echo "$OUT1"
 
 RC=0
+PASS=0
+FAIL=0
 claim() {
   local label="$1" cond="$2"
-  if eval "$cond"; then echo "# check $label: ok"; else echo "# check $label: FAILED -> $3"; RC=1; fi
+  if eval "$cond"; then echo "# check $label: ok"; PASS=$((PASS+1)); else echo "# check $label: FAILED -> $3"; RC=1; FAIL=$((FAIL+1)); fi
 }
 claim "candidate version 0.12.0rc2" "grep -qx 'resolved version: 0.12.0rc2' <<<\"\$OUT2\"" "version line absent"
 claim "candidate import outside checkout" "grep -qx 'path outside any checkout: True' <<<\"\$OUT2\"" "import path under a checkout"
@@ -58,4 +60,5 @@ claim "control import outside checkout" "grep -qx 'path outside any checkout: Tr
 claim "control 32 domain values" "grep -qx 'physics_domain count: 32' <<<\"\$OUT1\"" "count differs"
 claim "control includes core_plasma_physics" "grep -q '  domain: core_plasma_physics' <<<\"\$OUT1\"" "retired name absent"
 claim "control refuses all seven" "test \"\$(grep -c 'PARSE FAIL' <<<\"\$OUT1\")\" -eq 7" "fewer than seven refused"
+echo "# result: $PASS checks passed, $FAIL failed"
 exit $RC

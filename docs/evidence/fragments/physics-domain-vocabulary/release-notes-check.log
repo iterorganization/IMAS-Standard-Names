@@ -1,7 +1,7 @@
 # revision: f57e13033ac0f3968d67f774e7d8fef0e139bba1
 # subject: tag v0.12.0rc2 (release body, compared against tag v0.12.0rc1 ancestry)
 # command: bash docs/evidence/fragments/physics-domain-vocabulary/release-notes-gate.sh
-# date: 2026-12-01T08:41:41Z
+# date: 2026-12-01T08:42:52Z
 # tag v0.12.0rc2 target commit: f57e13033ac0f3968d67f774e7d8fef0e139bba1
 # tag subject: Physics-only domain vocabulary, three grammar terms, the flux-expansion triple and species charge classes
 # rc1 is an ancestor of the tag target: yes
@@ -37,4 +37,5 @@ Species charge class: a fuel-isotope or impurity-element species may take ion (a
 # marker flux combined: present
 # marker replaces the single definition: present
 # marker species charge class: present
+# result: 11 markers passed, 0 absent
 EXIT=0

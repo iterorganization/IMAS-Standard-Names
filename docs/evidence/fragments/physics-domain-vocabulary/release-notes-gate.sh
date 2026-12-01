@@ -5,6 +5,8 @@ CDIR=$(cd "$(dirname "$0")" && pwd)
 cd "$(git -C "$CDIR" rev-parse --show-toplevel)" || exit 90
 REPO=Simon-McIntosh/IMAS-Standard-Names
 RC=0
+PASS=0
+FAIL=0
 
 TARGET=$(git rev-list -n1 v0.12.0rc2)
 echo "# tag v0.12.0rc2 target commit: $TARGET"
@@ -19,7 +21,7 @@ printf '%s\n' "$BODY"
 echo "=== required markers ==="
 marker() {
   local n; n=$(printf '%s' "$BODY" | grep -cE "$2")
-  if [ "$n" -ge 1 ]; then echo "# marker $1: present"; else echo "# marker $1: ABSENT"; RC=1; fi
+  if [ "$n" -ge 1 ]; then echo "# marker $1: present"; PASS=$((PASS+1)); else echo "# marker $1: ABSENT"; RC=1; FAIL=$((FAIL+1)); fi
 }
 marker "rename to plasma_state" 'renamed plasma_state'
 marker "retirement" 'is retired'
@@ -32,4 +34,5 @@ marker "flux poloidal" 'poloidal_flux_expansion_factor'
 marker "flux combined" 'flux_expansion_factor = their product'
 marker "replaces the single definition" 'replaces the single flux_expansion_factor definition'
 marker "species charge class" 'Species charge class'
+echo "# result: $PASS markers passed, $FAIL absent"
 exit $RC
