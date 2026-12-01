@@ -1,0 +1,61 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-01T08:38:54.210Z",
+  "dispatched_at": "2026-12-01T08:29:12Z",
+  "findings": [
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:86",
+      "id": "reasoning-1",
+      "reason": "\u00a74's done-when requires each of the three quantities to carry \"its definition above\" into the grammar documentation, so an implementer copies whichever of the two ratios is wrong into the vocabulary entry and its contract test, and a reader cannot tell from the plan which direction is meant.",
+      "text": "\u00a74 contradicts itself on the direction of toroidal flux expansion: the prose says \"The parallel heat flux falls from the midplane in proportion to the total field, B_t/B_u, which is about R_u/R_t\", while the bullet defines `toroidal_flux_expansion_factor` as `R_t/R_u`, notes it \"approximately equals B_u/B_t\", and calls it \"the factor by which the parallel heat flux falls\" \u2014 and `R_t/R_u` is the reciprocal of `R_u/R_t`, so the two statements cannot describe the same fall",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:51",
+      "id": "done_when-1",
+      "reason": "the exclusion set must name `docs/state/`, otherwise the section's done-when either cannot pass or forces a node to rewrite generated state records it does not own.",
+      "text": "\u00a71's sweep bullet says \"Records of past state are excluded, and the exclusion is exactly this set: plans under docs/plans/, records under docs/evidence/ and docs/archive/, and docs/catalog-expert-review-remediation.html\", but `docs/state/` is tracked (161 files) and nine tracked records there name `core_plasma_physics`, so the stated criterion \"No file in the package or in its user documentation under docs/ names a removed value\" is false at head while \u00a71 is declared `done`, and a node applying the criterion literally must edit generated reckon run and review records",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/physics-domain-vocabulary.html:90",
+      "id": "reasoning-2",
+      "reason": "the check itself is verifiable and its output is committed in `species-charge-class.log`, so only the provenance pointer is wrong, and correcting it does not change what the node builds or how it is judged.",
+      "text": "\u00a75 requires that no added term collides \"with any of the 3,149 live imas-codex names listed in `imas-codex:sn-case-file-generation#s5`'s collision check\", but that section describes a collision check and commits its evidence under `docs/evidence/fragments/sn-case-file-generation/`; it contains neither the figure 3,149 nor a list of names, and the figure appears nowhere in either cited imas-codex plan",
+      "type": "reasoning",
+      "would_change": false
+    }
+  ],
+  "plan_commit": "809644cbfe41dd56e32f78dcdd776071e24f8dd5",
+  "plan_fingerprint": "15ef4f20f75aab0dad299c731befa6d4d02e0051f91a68ea0706f3714514ec23",
+  "plan_slug": "physics-domain-vocabulary",
+  "plan_version": 32,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261201T082846110276-plan-review-of-physics-domain-vocabulary",
+  "reviewed_blob_sha": "3babee6b29c5e4083fbe534b08fb7253a62b15ee",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 the cited module `imas_standard_names/grammar/model.py`, `subjects.yml`, `docs/schema.md`, `docs/schema_tool_redesign.md`, `docs/development/style-guide.md`, `docs/catalog-expert-review-remediation.html`, the fragment `pdv-species-charge-class-part.html`, the tag `v0.12.0rc2` and the commit `f57e130` all resolve (`v0.12.0rc2^{commit}` = `f57e13033a`), and both `imas-codex` plan anchors resolve to existing documents with the named sections.",
+    "done_when": "a finding \u2014 \u00a71's documentation sweep declares its exclusion set as \"exactly this set\" but omits `docs/state/`, which holds 161 tracked records, nine of which name a removed domain value.",
+    "evidence_paths": "pass \u2014 every gate writes under `docs/evidence/fragments/physics-domain-vocabulary/`, a tracked in-repository path that survives the run; no session scratchpad or node-local path is named.",
+    "naming": "pass \u2014 the plan prescribes no symbol, file or function, and the vocabulary values it names are domain tokens rather than plan labels; the evidence directory is named for the plan, which is the artifact convention rather than a code name.",
+    "reasoning": "findings \u2014 \u00a74 states the parallel heat flux falls by `B_t/B_u \u2248 R_u/R_t` and also defines `toroidal_flux_expansion_factor` as `R_t/R_u \u2248 B_u/B_t` and calls it \"the factor by which the parallel heat flux falls\", which are reciprocals of one another; and \u00a75 attributes a 3,149-name list to a section that states a collision check but contains neither the figure nor a list.",
+    "single_goal": "pass \u2014 each section names one deliverable (the vocabulary change, the release verification, the three locus/base terms, the flux-expansion triple, the charge-class subjects), and each is closable on one verdict.",
+    "wiring": "pass \u2014 the section-dependency map resolves (`s2` depends on `s1`, `s3`, `s4`, `s5`; `s4` depends on `s3`), every dependency sits at `done` for the one `implementable` section, and the cross-repo block `imas-codex:domains-follow-the-physics` resolves to an existing plan."
+  },
+  "section_digests": {
+    "_document": "bd7d678fb7ec7171a418c5b705b4aebba02bdfc72c1780087f03a6d0ad16b604",
+    "s1": "1e3426b5041b2c2e836b763910349e8edb89e75a56d196a6b949fe1bb483f73e",
+    "s2": "46c4ad7a1370d3d0603a0d69739437c4a8dfc3a1e66d819d2077058d8f4c4538",
+    "s3": "f7c1a64190bb29b88afbe84c2a7e4dcd307de07c89d9639c108de752eb277154",
+    "s4": "3de41410c3dcd15669d1a782339742d6dc9e875c5ef3040b27df84de76fcd7a3",
+    "s5": "df884b1db8e0ead01794757bcf29e81d6303efbb22f642c25b8b15b7e3361682"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-01T08:38:58.166958+00:00",
+  "total": null
+}
