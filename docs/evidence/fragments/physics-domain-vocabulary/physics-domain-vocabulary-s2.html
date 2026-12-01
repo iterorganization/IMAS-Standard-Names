@@ -61,11 +61,11 @@ release-notes check at
 <code>docs/evidence/fragments/physics-domain-vocabulary/release-notes-check.log</code>. All
 three logs ran at revision <code>f57e13033ac0f3968d67f774e7d8fef0e139bba1</code>, the
 tag target. Each is a gate that asserts its expected lines: the install log ends
-<code># result: 12 checks passed, 0 failed</code>, the release-notes log
-<code># result: 11 markers passed, 0 absent</code>. To show the install gate can refuse,
+<code># result: 12 passed, 0 failed</code>, the release-notes log
+<code># result: 11 passed, 0 failed</code>. To show the install gate can refuse,
 its candidate arm was pointed at the rc1 control and rerun; the mutated log
 <code>clean-install-gate-negative-control.log</code> ends
-<code># result: 6 checks passed, 6 failed</code> with <code>EXIT=1</code>, failing the six
+<code># result: 6 passed, 6 failed</code> with <code>EXIT=1</code>, failing the six
 candidate checks at the same revision.
 </p>
 

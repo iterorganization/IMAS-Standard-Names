@@ -60,5 +60,5 @@ claim "control import outside checkout" "grep -qx 'path outside any checkout: Tr
 claim "control 32 domain values" "grep -qx 'physics_domain count: 32' <<<\"\$OUT1\"" "count differs"
 claim "control includes core_plasma_physics" "grep -q '  domain: core_plasma_physics' <<<\"\$OUT1\"" "retired name absent"
 claim "control refuses all seven" "test \"\$(grep -c 'PARSE FAIL' <<<\"\$OUT1\")\" -eq 7" "fewer than seven refused"
-echo "# result: $PASS checks passed, $FAIL failed"
+echo "# result: $PASS passed, $FAIL failed"
 exit $RC

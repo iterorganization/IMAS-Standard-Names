@@ -34,5 +34,5 @@ marker "flux poloidal" 'poloidal_flux_expansion_factor'
 marker "flux combined" 'flux_expansion_factor = their product'
 marker "replaces the single definition" 'replaces the single flux_expansion_factor definition'
 marker "species charge class" 'Species charge class'
-echo "# result: $PASS markers passed, $FAIL absent"
+echo "# result: $PASS passed, $FAIL failed"
 exit $RC
