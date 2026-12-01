@@ -95,6 +95,23 @@
     "reason": "section-implementable",
     "verdict": "section-open"
   },
+  "integrated_gate_check": {
+    "base_verdict": "passed",
+    "exit_status": 0,
+    "failure_ids": [],
+    "finding": null,
+    "gate_command": "bash docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh",
+    "integrated_revision": "87b7215e66b6225af5f59d6aa41d356794693770",
+    "integrated_verdict": "passed",
+    "log_path": "/home/ITER/mcintos/.config/reckon/crew/archive/runs/r-20261201T021815333493-physics-domain-vocabulary-s2/review-landing/gate-87b7215e66b6225af5f59d6aa41d356794693770.log",
+    "measure_partition": "all_debug",
+    "ok": true,
+    "ran": true,
+    "reason": "",
+    "replayed_command": "sh -c 'bash docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh'",
+    "timed_out": false,
+    "worktree_roots_rewritten": []
+  },
   "lane": "clive",
   "lane_advisory": {
     "backend": "clive",
