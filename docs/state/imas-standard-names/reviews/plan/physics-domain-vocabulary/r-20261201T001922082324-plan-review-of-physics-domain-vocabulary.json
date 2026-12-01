@@ -53,9 +53,22 @@
       "note": "The followup now says sections 1, 3, 4 and 5 have landed and only section 2's clean-install check remains",
       "reason": "",
       "when": "2026-12-01T08:28:41.197535+00:00"
+    },
+    {
+      "action": "declined",
+      "by": "",
+      "finding": "done_when-1",
+      "reason": "Recorded as a non-blocking residual on section 5 (comment c-s5-followup-eligible-set) for the next release candidate, as the finding notes.",
+      "when": "2026-12-01T08:28:43.669030+00:00"
     }
   ],
   "responses": {
+    "done_when-1": {
+      "action": "declined",
+      "by": "",
+      "reason": "Recorded as a non-blocking residual on section 5 (comment c-s5-followup-eligible-set) for the next release candidate, as the finding notes.",
+      "when": "2026-12-01T08:28:43.669030+00:00"
+    },
     "reasoning-1": {
       "action": "acted",
       "by": "",
