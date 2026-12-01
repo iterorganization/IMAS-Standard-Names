@@ -1,10 +1,6 @@
-# clean-install verification of the physics-domain-vocabulary release candidate
-# date: 2026-12-01T08:33:09Z
-# source: release wheel assets of github.com/Simon-McIntosh/IMAS-Standard-Names
-# checker: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/check_candidate.py (run with python -I, cwd /tmp, outside any checkout)
-
-=== CANDIDATE: v0.12.0rc2 wheel ===
-# wheel: imas_standard_names-0.12.0rc2-py3-none-any.whl
+# revision: v0.12.0rc2 (candidate) and v0.12.0rc1 (control) release wheel assets; tree: imas-standard-names; command: bash /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/gate_clean_install.sh
+# date: 2026-12-01T08:36:18Z
+=== CANDIDATE: v0.12.0rc2
 python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc2/bin/python
 resolved version: 0.12.0rc2
 imported from: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc2/lib/python3.12/site-packages/imas_standard_names/__init__.py
@@ -47,9 +43,7 @@ PARSE OK   toroidal_flux_expansion_factor_of_divertor_target
 PARSE OK   poloidal_flux_expansion_factor_of_divertor_target
 PARSE OK   beryllium_ion_density
 PARSE OK   deuterium_neutral_density
-
-=== CONTROL: v0.12.0rc1 wheel ===
-# wheel: imas_standard_names-0.12.0rc1-py3-none-any.whl
+=== CONTROL: v0.12.0rc1
 python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc1/bin/python
 resolved version: 0.12.0rc1
 imported from: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/venv-rc1/lib/python3.12/site-packages/imas_standard_names/__init__.py
@@ -94,3 +88,16 @@ PARSE FAIL toroidal_flux_expansion_factor_of_divertor_target | ParseError | resi
 PARSE FAIL poloidal_flux_expansion_factor_of_divertor_target | ParseError | residue 'poloidal_flux_expansion_factor' does not match any physical_base or geometry_carrier; nearest candidates: (none)
 PARSE FAIL beryllium_ion_density | ParseError | Two 'subject' tokens ('beryllium' and 'ion') cannot stack in a single name; the subject segment admits at most one species token. Atomic multi-word subjects (de
 PARSE FAIL deuterium_neutral_density | ParseError | Two 'subject' tokens ('deuterium' and 'neutral') cannot stack in a single name; the subject segment admits at most one species token. Atomic multi-word subjects
+# check candidate version 0.12.0rc2: ok
+# check candidate import outside checkout: ok
+# check candidate 30 domain values: ok
+# check candidate includes plasma_state: ok
+# check candidate excludes core_plasma_physics: ok
+# check candidate parses all seven: ok
+# check candidate has no parse failure: ok
+# check control version 0.12.0rc1: ok
+# check control import outside checkout: ok
+# check control 32 domain values: ok
+# check control includes core_plasma_physics: ok
+# check control refuses all seven: ok
+EXIT=0

@@ -1,24 +1,8 @@
-# release-notes verification for v0.12.0rc2
-# date: 2026-12-01T08:34:25Z
-# tag object subject: Physics-only domain vocabulary, three grammar terms, the flux-expansion triple and species charge classes
-# tag target commit: f57e13033ac0f3968d67f774e7d8fef0e139bba1
-# is v0.12.0rc1 an ancestor of the tag target (i.e. this tag is newer)? yes
-# the tagged head carries each declaration:
-#   §1 plasma_state in the vocabulary file: 2
-#   §3 effective_plasma_boundary registered: 1
-#   §3 safety_factor_minimum_position registered: 1
-#   §4 flux_expansion_factor physical base: 8
-#   §5 ion/neutral charge-class part: 6
-# required content markers in the published release body:
-#   rename:          1
-#   retirement:      1
-#   merge:           1
-#   IDS removal:     1
-#   grammar terms:   2
-#   flux triple:     2
-#   replaces note:   1
-#   charge class:    1
-
+# revision: v0.12.0rc2 tagged release; tree: imas-standard-names; command: bash /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean/gate_release_notes.sh
+# date: 2026-12-01T08:36:57Z
+# tag v0.12.0rc2 target commit: f57e13033ac0f3968d67f774e7d8fef0e139bba1
+# tag subject: Physics-only domain vocabulary, three grammar terms, the flux-expansion triple and species charge classes
+# rc1 is an ancestor of the tag target: yes
 === published release body ===
 Physics-only domain vocabulary, three grammar terms, the flux-expansion triple and species charge classes
 
@@ -39,3 +23,16 @@ Flux expansion is three scalar quantities, with u the outboard-midplane separatr
 This replaces the single flux_expansion_factor definition carried on main before this candidate.
 
 Species charge class: a fuel-isotope or impurity-element species may take ion (all positive charge states, neutrals excluded) or neutral (atoms and molecules, ions excluded) as a separate part after the species, as in beryllium_ion_density and deuterium_neutral_density. No subject token is added; bare species names parse as before.
+=== required markers ===
+# marker rename to plasma_state: present
+# marker retirement: present
+# marker merge into data_management: present
+# marker IDS list removal: present
+# marker GRAMMAR effective_plasma_boundary: present
+# marker GRAMMAR safety_factor_minimum_position: present
+# marker flux toroidal: present
+# marker flux poloidal: present
+# marker flux combined: present
+# marker replaces the single definition: present
+# marker species charge class: present
+EXIT=0

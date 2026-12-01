@@ -61,6 +61,14 @@ release-notes markers and the tag's ancestry are recorded at
 <code>docs/evidence/fragments/physics-domain-vocabulary/release-notes-check.log</code>.
 </p>
 
+<p id="physics-domain-vocabulary-s2-controls">
+Both logs carry a bare <code>EXIT=0</code> and are themselves gates: each asserts its
+expected lines rather than merely printing them. To show the install gate can refuse,
+its candidate arm was pointed at the rc1 control interpreter and rerun; it fails the six
+candidate checks and exits non-zero, recorded at
+<code>docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate-negative-control.log</code>.
+</p>
+
 </main>
 </body>
 </html>
