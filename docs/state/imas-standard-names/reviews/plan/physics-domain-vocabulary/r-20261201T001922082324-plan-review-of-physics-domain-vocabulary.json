@@ -1,0 +1,61 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-01T00:34:06.251Z",
+  "dispatched_at": "2026-12-01T00:19:38Z",
+  "findings": [
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/physics-domain-vocabulary.html:61",
+      "id": "reasoning-1",
+      "reason": "a node dispatched on \u00a72 would tag a redundant third RC from the same head, or mis-record which candidate carries the vocabulary; the section must record rc2 (mark done or restate target and control).",
+      "text": "\u00a72 says \"tags a release candidate newer than v0.12.0rc1\" from the head carrying \u00a71/\u00a73/\u00a74/\u00a75 and marks itself implementable, but `git for-each-ref refs/tags/v0.12.0rc2` shows an annotated tag by Simon McIntosh dated Tue Dec 1 01:17:46 2026 +0100 (00:17:46Z, before this review) whose subject \"Physics-only domain vocabulary, three grammar terms, the flux-expansion triple and species charge classes\" is exactly \u00a72's required content and whose tree carries plasma_state, while v0.12.0rc1 still carries core_plasma_physics \u2014 so the candidate \u00a72 asks for already exists and its control baseline is two RCs old",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/physics-domain-vocabulary.html:96",
+      "id": "reasoning-2",
+      "reason": "a coordinator reading the followup would re-dispatch landed sections and leave \u00a72 as the only true remaining work unstated; the followup should be closed to a single \u00a72 remainder.",
+      "text": "followup f-pdv-001 reads \"\u00a71 and \u00a73 have landed. Build \u00a74 and \u00a75, which are independent, then \u00a72\", but \u00a74 and \u00a75 both carry data-status=\"done\" and their landing comments are recorded at 2026-11-30T16:05 and 18:05, so the followup directs work already landed",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/physics-domain-vocabulary.html:90",
+      "id": "done_when-1",
+      "reason": "the plan already records this as a non-blocking item to derive in the next release candidate, so acting gains nothing now; the finding is recorded only so a later reader sees the residual.",
+      "text": "\u00a75's done-when requires only that the subject vocabulary at head equals that at base, and the plan's own comment (line 103) records that the plan's charge-class eligible set is a hardcoded restatement of the two subject groups that omits lithium_6 and would give no charge class to a species added later; no done-when makes the set derive from those groups",
+      "type": "done_when",
+      "would_change": false
+    }
+  ],
+  "plan_commit": "729da8dd519cbb5f69ef8fc567496839013550a1",
+  "plan_fingerprint": "bf71612d165b5ebc5ba36a7a36284ab266364248797a4023cd6a18cda6b5fe6a",
+  "plan_slug": "physics-domain-vocabulary",
+  "plan_version": 30,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261201T001922082324-plan-review-of-physics-domain-vocabulary",
+  "reviewed_blob_sha": "f726cc48b98c8c6887a99324084e58ebc9a03c9d",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 docs/catalog-expert-review-remediation.html, docs/schema.md, docs/schema_tool_redesign.md and docs/development/style-guide.md all exist; subjects.yml and model.py exist; extensionless plan hrefs resolve as .html.",
+    "done_when": "a finding \u2014 \u00a75's done-when pins the subject set as unchanged but never requires the charge-class eligible set be derived from the fuel-isotope and impurity-element groups, so a species added to those groups later silently gains no charge class; the plan records this in its own comment (line 103) without a done-when to close it.",
+    "evidence_paths": "pass \u2014 every gate and negative-control log sits under docs/evidence/fragments/physics-domain-vocabulary/, a durable committed path; the one missing file (clean-install.log) is \u00a72's not-yet-built target, not a scratch path.",
+    "naming": "pass \u2014 the plan prescribes no code symbols and carries no plan-label or ticket identifiers into code; its prose is plan text, where stage references are allowed.",
+    "reasoning": "a finding \u2014 \u00a72's release baseline is stale: an annotated tag v0.12.0rc2 was created 2026-12-01T00:17:46Z (about two minutes before this review launched) whose tree carries plasma_state and whose tag subject names exactly \u00a72's required release-notes items, yet \u00a72 remains `implementable` and still reads \"a release candidate newer than v0.12.0rc1\"; the followup f-pdv-001 is likewise stale, directing a build of \u00a74 and \u00a75 that have landed.",
+    "single_goal": "pass \u2014 each section names one deliverable (s1 the vocabulary, s2 the release candidate, s3 the three terms, s4 the flux triple, s5 the charge classes).",
+    "wiring": "pass \u2014 `plan-section-depends-on` resolves (s2\u2190s1,s3,s4,s5; s4\u2190s3), `plan-blocks` names imas-codex:domains-follow-the-physics which exists, and the cited imas-codex:sn-case-file-generation and domains-follow-the-physics plans both resolve in the sibling checkout."
+  },
+  "section_digests": {
+    "_document": "bd7d678fb7ec7171a418c5b705b4aebba02bdfc72c1780087f03a6d0ad16b604",
+    "s1": "1e3426b5041b2c2e836b763910349e8edb89e75a56d196a6b949fe1bb483f73e",
+    "s2": "95b7b24428c7703c9b426431a72bc0331ba5c57b9400d2a66911fa921683ab62",
+    "s3": "f7c1a64190bb29b88afbe84c2a7e4dcd307de07c89d9639c108de752eb277154",
+    "s4": "3de41410c3dcd15669d1a782339742d6dc9e875c5ef3040b27df84de76fcd7a3",
+    "s5": "df884b1db8e0ead01794757bcf29e81d6303efbb22f642c25b8b15b7e3361682"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-01T00:33:44.762556+00:00",
+  "total": null
+}
