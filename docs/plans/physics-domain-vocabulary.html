@@ -19,12 +19,12 @@
 <meta name="plan-owner" content="Simon McIntosh">
 <meta name="plan-tags" content="grammar,release,vocabulary">
 <meta name="plan-blocks" content="imas-codex:domains-follow-the-physics">
-<meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;implementable&quot;,&quot;s3&quot;:&quot;done&quot;,&quot;s4&quot;:&quot;done&quot;,&quot;s5&quot;:&quot;done&quot;}">
+<meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;done&quot;,&quot;s2&quot;:&quot;done&quot;,&quot;s3&quot;:&quot;done&quot;,&quot;s4&quot;:&quot;done&quot;,&quot;s5&quot;:&quot;done&quot;}">
 <meta name="plan-section-depends-on" content="{&quot;s2&quot;:[&quot;physics-domain-vocabulary#s1&quot;,&quot;physics-domain-vocabulary#s3&quot;,&quot;physics-domain-vocabulary#s4&quot;,&quot;physics-domain-vocabulary#s5&quot;],&quot;s4&quot;:[&quot;physics-domain-vocabulary#s3&quot;]}">
 <title>The Physics-Domain Vocabulary Names Physics | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="34">
+<meta name="plan-version" content="35">
 <meta name="plan-modified" content="2026-12-01">
 </head>
 <body>
@@ -54,7 +54,7 @@
 </ul>
 
 <h2 id="s2">A release candidate carries the vocabulary</h2>
-<section data-reckon="section" data-id="s2" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="standard" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+<section data-reckon="section" data-id="s2" data-effort-hours="2.0" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="standard" data-capability-verification="strict" data-capability-risk="moderate" data-status="done" data-links=""></section>
 <p>imas-codex validates every stored domain against this vocabulary, and its catalog export groups names by domain. It needs a tagged release, not only the editable checkout. The release recipe runs only from <code>main</code> in the main checkout, so the coordinating session cuts the tag. A dispatched node verifies the tagged candidate.</p>
 <p><strong>Done when:</strong></p>
 <ul>
@@ -111,6 +111,15 @@
 <div class="r-comment" data-section="s1" data-id="c-run-r-20261129T201451687241-physics-domain-vocabulary-s1" data-who="reckon-build" data-when="2026-11-30T02:26:00Z">
     <div class="r-comment-body"><p>The vocabulary carries 30 values in both the YAML and the generated enum — plasma_state in, core_plasma_physics/plasma_measurement_diagnostics/computational_workflow out, every IDS list gone, descriptions stating the ruled scopes, the general domain described by physics rather than storage — with no added suite failures at head against base, and three committed mutation logs showing the set-pin, alias and no-ids checks each fail on a regressed copy.</p></div>
 </div>
+<div class="r-comment" data-section="s2" data-id="c-run-r-20261201T084628106043-review-of-physics-domain-vocabulary-s2-349ca921852b" data-who="reckon-build" data-when="2026-12-01T08:55:40.601Z">
+    <div class="r-comment-body"><p>Reviewed r-20261201T021815333493-physics-domain-vocabulary-s2 at 349ca921852b against base dda8f9301465: parsed — the release candidate is verified in clean environments (candidate 0.12.0rc2, 30 values, seven strict parses; control 0.12.0rc1, 32 values including core_plasma_physics, seven refusals), the release body carries all eleven required markers, and five non-blocking findings are recorded (hardcoded checkout prefix, log revision header naming the tag target, two unasserted retired-value absences, no release-notes negative control, and a single gate command in the reviewed manifest's tests line).</p></div>
+</div>
+<div class="r-comment" data-section="s2" data-id="c-run-r-20261201T021815333493-physics-domain-vocabulary-s2" data-who="reckon-build" data-when="2026-12-01T08:45:11.034Z">
+    <div class="r-comment-body"><p>Verified v0.12.0rc2 (tag at f57e13033ac0f3968d67f774e7d8fef0e139bba1, newer than v0.12.0rc1) and republished the annotated tag account as the release body because the workflow publishes only generated notes: a clean install resolves 0.12.0rc2 outside any checkout, reports 30 domain values including plasma_state and parses all seven candidate names strictly, while the clean v0.12.0rc1 control reports 32 values including core_plasma_physics and refuses all seven.</p></div>
+</div>
+<div class="r-comment" data-section="s2" data-id="c-close-s2" data-who="reckon-build" data-when="2026-12-01T09:00:15.209218+00:00">
+    <div class="r-comment-body"><p>Landed r-20261201T021815333493-physics-domain-vocabulary-s2 on the measured suite pair; <a href="/imas-standard-names/evidence/archive/physics-domain-vocabulary-landed.html#physics-domain-vocabulary-s2">evidence</a></p></div>
+</div>
 <div class="r-comment" data-section="s3" data-id="c-run-r-20261130T021926927226-review-of-physics-domain-vocabulary-s3-c465192bbb3d" data-who="reckon-build" data-when="2026-11-30T02:28:53.703Z">
     <div class="r-comment-body"><p>Reviewed c465192 against base e8cd6c1 and scored goal_fidelity 19, evidence 18, scope_discipline 16, durability 19, fit 19, reuse 20 (total 111), with 0 added failures and two non-blocking findings (the grammar-terms.log head arm pins no revision sha; the source manifest overstates standard_terms() coverage of the physical base).</p></div>
 </div>
@@ -128,12 +137,6 @@
 </div>
 <div class="r-comment" data-section="s5" data-id="c-run-r-20261130T150111411209-pdv-species-charge-class-part" data-who="reckon-build" data-when="2026-11-30T18:05:15.667Z">
     <div class="r-comment-body"><p>docs/evidence/fragments/physics-domain-vocabulary/pdv-species-charge-class-part.html</p></div>
-</div>
-<div class="r-comment" data-section="s2" data-id="c-run-r-20261201T084628106043-review-of-physics-domain-vocabulary-s2-349ca921852b" data-who="reckon-build" data-when="2026-12-01T08:55:40.601Z">
-    <div class="r-comment-body"><p>Reviewed r-20261201T021815333493-physics-domain-vocabulary-s2 at 349ca921852b against base dda8f9301465: parsed — the release candidate is verified in clean environments (candidate 0.12.0rc2, 30 values, seven strict parses; control 0.12.0rc1, 32 values including core_plasma_physics, seven refusals), the release body carries all eleven required markers, and five non-blocking findings are recorded (hardcoded checkout prefix, log revision header naming the tag target, two unasserted retired-value absences, no release-notes negative control, and a single gate command in the reviewed manifest's tests line).</p></div>
-</div>
-<div class="r-comment" data-section="s2" data-id="c-run-r-20261201T021815333493-physics-domain-vocabulary-s2" data-who="reckon-build" data-when="2026-12-01T08:45:11.034Z">
-    <div class="r-comment-body"><p>Verified v0.12.0rc2 (tag at f57e13033ac0f3968d67f774e7d8fef0e139bba1, newer than v0.12.0rc1) and republished the annotated tag account as the release body because the workflow publishes only generated notes: a clean install resolves 0.12.0rc2 outside any checkout, reports 30 domain values including plasma_state and parses all seven candidate names strictly, while the clean v0.12.0rc1 control reports 32 values including core_plasma_physics and refuses all seven.</p></div>
 </div>
 </section>
 </main>
