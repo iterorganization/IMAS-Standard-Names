@@ -1,0 +1,41 @@
+# revision: f57e13033ac0f3968d67f774e7d8fef0e139bba1
+# subject: tag v0.12.0rc2 (release body, compared against tag v0.12.0rc1 ancestry)
+# command: bash docs/evidence/fragments/physics-domain-vocabulary/release-notes-gate.sh
+# date: 2026-12-01T08:44:30Z
+# tag v0.12.0rc2 target commit: f57e13033ac0f3968d67f774e7d8fef0e139bba1
+# tag subject: Physics-only domain vocabulary, three grammar terms, the flux-expansion triple and species charge classes
+# rc1 is an ancestor of the tag target: yes
+=== published release body ===
+Physics-only domain vocabulary, three grammar terms, the flux-expansion triple and species charge classes
+
+Physics domains (30 values) now name physics only:
+- core_plasma_physics is renamed plasma_state, the umbrella for plasma quantities that fit no more specific domain.
+- plasma_measurement_diagnostics is retired; a diagnostic quantity goes in the domain of what it measures.
+- computational_workflow is merged into data_management.
+- Domains no longer carry IDS lists, and general is described by physics rather than storage.
+
+Grammar terms:
+- effective_plasma_boundary (locus): the plasma boundary a source selects for a quantity when it is not the last closed flux surface.
+- safety_factor_minimum_position (locus): the surface on which the signed safety factor reaches its minimum; distinct from minimum_absolute_safety_factor.
+
+Flux expansion is three scalar quantities, with u the outboard-midplane separatrix and t the named location:
+- toroidal_flux_expansion_factor = R_t / R_u, about B_u / B_t. At the fixed strike angle engineering tolerances set, the target heat flux falls only with this factor.
+- poloidal_flux_expansion_factor = (B_pol,u R_u) / (B_pol,t R_t), the widening of flux-surface spacing.
+- flux_expansion_factor = their product, B_pol,u / B_pol,t, the data dictionary's divertor flux_expansion.
+This replaces the single flux_expansion_factor definition carried on main before this candidate.
+
+Species charge class: a fuel-isotope or impurity-element species may take ion (all positive charge states, neutrals excluded) or neutral (atoms and molecules, ions excluded) as a separate part after the species, as in beryllium_ion_density and deuterium_neutral_density. No subject token is added; bare species names parse as before.
+=== required markers ===
+# marker rename to plasma_state: present
+# marker retirement: present
+# marker merge into data_management: present
+# marker IDS list removal: present
+# marker GRAMMAR effective_plasma_boundary: present
+# marker GRAMMAR safety_factor_minimum_position: present
+# marker flux toroidal: present
+# marker flux poloidal: present
+# marker flux combined: present
+# marker replaces the single definition: present
+# marker species charge class: present
+# result: 11 passed, 0 failed
+EXIT=0

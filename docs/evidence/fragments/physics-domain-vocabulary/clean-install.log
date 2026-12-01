@@ -1,0 +1,110 @@
+# revision: f57e13033ac0f3968d67f774e7d8fef0e139bba1
+# candidate: tag v0.12.0rc2 (release wheel asset); control: tag v0.12.0rc1 (release wheel asset)
+# command: bash docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh
+# date: 2026-12-01T08:44:14Z
+# building clean environments (uv venv --python 3.12; uv pip install <release wheel>)
+# candidate wheel installed: imas_standard_names-0.12.0rc2-py3-none-any.whl
+# control wheel installed:   imas_standard_names-0.12.0rc1-py3-none-any.whl
+=== CANDIDATE: v0.12.0rc2
+python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.3174/venv-rc2/bin/python
+resolved version: 0.12.0rc2
+imported from: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.3174/venv-rc2/lib/python3.12/site-packages/imas_standard_names/__init__.py
+path outside any checkout: True
+physics_domain count: 30
+  domain: equilibrium
+  domain: transport
+  domain: plasma_state
+  domain: turbulence
+  domain: magnetohydrodynamics
+  domain: auxiliary_heating
+  domain: current_drive
+  domain: waves
+  domain: edge_plasma_physics
+  domain: plasma_wall_interactions
+  domain: divertor_physics
+  domain: fueling
+  domain: fast_particles
+  domain: runaway_electrons
+  domain: particle_measurement_diagnostics
+  domain: electromagnetic_wave_diagnostics
+  domain: radiation_measurement_diagnostics
+  domain: magnetic_field_diagnostics
+  domain: mechanical_measurement_diagnostics
+  domain: spectroscopy
+  domain: neutronics
+  domain: plasma_control
+  domain: machine_operations
+  domain: plasma_initiation
+  domain: magnetic_field_systems
+  domain: structural_components
+  domain: plant_systems
+  domain: data_management
+  domain: general
+  domain: gyrokinetics
+PARSE OK   pressure_at_effective_plasma_boundary
+PARSE OK   safety_factor_at_safety_factor_minimum_position
+PARSE OK   flux_expansion_factor_at_limiter
+PARSE OK   toroidal_flux_expansion_factor_of_divertor_target
+PARSE OK   poloidal_flux_expansion_factor_of_divertor_target
+PARSE OK   beryllium_ion_density
+PARSE OK   deuterium_neutral_density
+=== CONTROL: v0.12.0rc1
+python: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.3174/venv-rc1/bin/python
+resolved version: 0.12.0rc1
+imported from: /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.3174/venv-rc1/lib/python3.12/site-packages/imas_standard_names/__init__.py
+path outside any checkout: True
+physics_domain count: 32
+  domain: equilibrium
+  domain: transport
+  domain: core_plasma_physics
+  domain: turbulence
+  domain: magnetohydrodynamics
+  domain: auxiliary_heating
+  domain: current_drive
+  domain: waves
+  domain: edge_plasma_physics
+  domain: plasma_wall_interactions
+  domain: divertor_physics
+  domain: fueling
+  domain: fast_particles
+  domain: runaway_electrons
+  domain: particle_measurement_diagnostics
+  domain: electromagnetic_wave_diagnostics
+  domain: radiation_measurement_diagnostics
+  domain: magnetic_field_diagnostics
+  domain: mechanical_measurement_diagnostics
+  domain: plasma_measurement_diagnostics
+  domain: spectroscopy
+  domain: neutronics
+  domain: plasma_control
+  domain: machine_operations
+  domain: plasma_initiation
+  domain: magnetic_field_systems
+  domain: structural_components
+  domain: plant_systems
+  domain: data_management
+  domain: computational_workflow
+  domain: general
+  domain: gyrokinetics
+PARSE FAIL pressure_at_effective_plasma_boundary | ParseError | locus token 'effective_plasma_boundary' (relation 'at') is not a registered 'position' segment token; cannot project onto the model without dropping the locus
+PARSE FAIL safety_factor_at_safety_factor_minimum_position | ParseError | locus token 'safety_factor_minimum_position' (relation 'at') is not a registered 'position' segment token; cannot project onto the model without dropping the lo
+PARSE FAIL flux_expansion_factor_at_limiter | ParseError | residue 'flux_expansion_factor' does not match any physical_base or geometry_carrier; nearest candidates: ['peaking_factor']
+PARSE FAIL toroidal_flux_expansion_factor_of_divertor_target | ParseError | residue 'toroidal_flux_expansion_factor' does not match any physical_base or geometry_carrier; nearest candidates: ['toroidal_flux_coordinate']
+PARSE FAIL poloidal_flux_expansion_factor_of_divertor_target | ParseError | residue 'poloidal_flux_expansion_factor' does not match any physical_base or geometry_carrier; nearest candidates: (none)
+PARSE FAIL beryllium_ion_density | ParseError | Two 'subject' tokens ('beryllium' and 'ion') cannot stack in a single name; the subject segment admits at most one species token. Atomic multi-word subjects (de
+PARSE FAIL deuterium_neutral_density | ParseError | Two 'subject' tokens ('deuterium' and 'neutral') cannot stack in a single name; the subject segment admits at most one species token. Atomic multi-word subjects
+# check candidate version 0.12.0rc2: ok
+# check candidate import outside checkout: ok
+# check candidate 30 domain values: ok
+# check candidate includes plasma_state: ok
+# check candidate excludes core_plasma_physics: ok
+# check candidate parses all seven: ok
+# check candidate has no parse failure: ok
+# check control version 0.12.0rc1: ok
+# check control import outside checkout: ok
+# check control 32 domain values: ok
+# check control includes core_plasma_physics: ok
+# check control refuses all seven: ok
+# result: 12 passed, 0 failed
+# removing scratch /tmp/reckon-crew-scratch/r-20261201T021815333493-physics-domain-vocabulary-s2/clean-install-gate.3174
+EXIT=0

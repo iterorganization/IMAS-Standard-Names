@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="docs-project" content="imas-standard-names">
+<meta name="plan-slug" content="physics-domain-vocabulary">
+<meta name="node-id" content="physics-domain-vocabulary-s2">
+<title>Physics-domain vocabulary: the release candidate carries it</title>
+</head>
+<body>
+<main>
+
+<h2 id="physics-domain-vocabulary-s2-summary">The release candidate carries the vocabulary</h2>
+
+<p id="physics-domain-vocabulary-s2-tag">
+The coordinating session tagged <code>v0.12.0rc2</code> at
+<code>f57e13033ac0f3968d67f774e7d8fef0e139bba1</code>, newer than
+<code>v0.12.0rc1</code> (which is an ancestor of the target), and published it as a
+GitHub release. This node verified the tag and did not cut another. Both release
+wheel assets are present.
+</p>
+
+<p id="physics-domain-vocabulary-s2-notes">
+The release workflow publishes only GitHub's generated notes, so the release body carried
+no account of the candidate. The annotated tag already carried the full account, and it
+was republished verbatim as the release body. The notes now name the rename
+(<code>core_plasma_physics</code> to <code>plasma_state</code>), the retirement of
+<code>plasma_measurement_diagnostics</code>, the merge of <code>computational_workflow</code>
+into <code>data_management</code> and the removal of the IDS lists, each with its
+definition; the grammar terms <code>effective_plasma_boundary</code> and
+<code>safety_factor_minimum_position</code> with their definitions; the three
+flux-expansion quantities <code>toroidal_flux_expansion_factor</code>,
+<code>poloidal_flux_expansion_factor</code> and <code>flux_expansion_factor</code>, each
+with its definition and the statement that this replaces the single
+<code>flux_expansion_factor</code> definition carried before this candidate; and the
+species charge-class part, with the <code>beryllium_ion_density</code> and
+<code>deuterium_neutral_density</code> examples.
+</p>
+
+<h3 id="physics-domain-vocabulary-s2-measure">Measure</h3>
+
+<p id="physics-domain-vocabulary-s2-install">
+Two clean environments were built with a managed CPython 3.12 and the release wheel
+installed into each; the checker ran with <code>python -I</code> from <code>/tmp</code>,
+outside any checkout, and reported the resolved version, the import path and the domain
+set. The candidate resolved <code>0.12.0rc2</code> and imported from its own
+<code>site-packages</code>, reporting <b>30</b> domain values with
+<code>plasma_state</code> among them and none of <code>core_plasma_physics</code>,
+<code>plasma_measurement_diagnostics</code> or <code>computational_workflow</code>. It
+parsed all seven names strictly. The control resolved <code>0.12.0rc1</code>, also from
+outside any checkout, reporting <b>32</b> values including <code>core_plasma_physics</code>,
+<code>plasma_measurement_diagnostics</code> and <code>computational_workflow</code>, and
+refused all seven names, each with a parse error naming the missing locus, base or
+charge-class part.
+</p>
+
+<p id="physics-domain-vocabulary-s2-evidence">
+Both outputs are committed at
+<code>docs/evidence/fragments/physics-domain-vocabulary/clean-install.log</code>, and the
+release-notes check at
+<code>docs/evidence/fragments/physics-domain-vocabulary/release-notes-check.log</code>. All
+three logs ran at revision <code>f57e13033ac0f3968d67f774e7d8fef0e139bba1</code>, the
+tag target. Each is a gate that asserts its expected lines: the install log ends
+<code># result: 12 passed, 0 failed</code>, the release-notes log
+<code># result: 11 passed, 0 failed</code>. To show the install gate can refuse,
+its candidate arm was pointed at the rc1 control and rerun; the mutated log
+<code>clean-install-gate-negative-control.log</code> ends
+<code># result: 6 passed, 6 failed</code> with <code>EXIT=1</code>, failing the six
+candidate checks at the same revision.
+</p>
+
+</main>
+</body>
+</html>
