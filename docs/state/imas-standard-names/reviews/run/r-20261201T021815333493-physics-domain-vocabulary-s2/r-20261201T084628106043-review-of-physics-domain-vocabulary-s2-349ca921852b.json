@@ -1,0 +1,72 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "call_sites": [],
+  "completed_at": "2026-12-01T08:55:40.601Z",
+  "dispatched_at": "2026-12-01T08:46:37Z",
+  "findings": [
+    {
+      "file": "docs/evidence/fragments/physics-domain-vocabulary/clean-install-check.py",
+      "line": 16,
+      "severity": "non-blocking",
+      "text": "The outside-checkout check is `not pkg.__file__.startswith('/home/ITER/mcintos/Code')`, so it reports True for an install under any other checkout root (for example /work/production/...); the done_when asks that the import path lie outside any checkout, and this assertion tests only one prefix."
+    },
+    {
+      "file": "docs/evidence/fragments/physics-domain-vocabulary/clean-install.log",
+      "line": 1,
+      "severity": "non-blocking",
+      "text": "The header's '# revision: f57e130' names the tag target that built the wheel, not the tree the gate ran from: clean-install-gate.sh does not exist at f57e130, so a reader cannot tell which revision of the gate produced the log."
+    },
+    {
+      "file": "docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh",
+      "line": 55,
+      "severity": "non-blocking",
+      "text": "The candidate arm asserts the absence of only core_plasma_physics; the two other retired values (plasma_measurement_diagnostics, computational_workflow) are never asserted absent, so a candidate that reintroduced one while dropping another would still pass at count 30 \u2014 the fragment's claim that none of the three is present rests on the printed list the gate does not check."
+    },
+    {
+      "file": "docs/evidence/fragments/physics-domain-vocabulary/release-notes-gate.sh",
+      "line": 26,
+      "severity": "non-blocking",
+      "text": "The release-notes gate has no negative control: the node's mutation exercises only the install gate, so nothing in the record shows the marker checks would redden if the release body lost an item."
+    },
+    {
+      "file": "/home/ITER/mcintos/.config/reckon/crew/runs/r-20261201T021815333493-physics-domain-vocabulary-s2/manifest.md",
+      "line": 14,
+      "severity": "non-blocking",
+      "text": "The manifest's `tests` line names only clean-install-gate.sh although the done_when also requires the release-notes check; promotion's gate receipt will therefore re-run one of the two required checks, while release-notes-check.log carries its own command and EXIT=0."
+    }
+  ],
+  "justifications": {
+    "durability": "clean-install-gate.sh:55-62 fails if the installed candidate loses a domain or a name, but the wheel it reads is an immutable published asset, so it cannot catch a regression in the repository's source.",
+    "evidence": "clean-install.log:107-110 records the control's seven refusals and 12 passed, 0 failed, and the negative control at clean-install-gate-negative-control.log:111-113 shows the same gate returning 6 passed, 6 failed and EXIT=1.",
+    "fit": "docs/evidence/fragments/physics-domain-vocabulary/physics-domain-vocabulary-s2.html:1-10 uses the same full-document shape as the sibling physics-domain-vocabulary-s1.html:1-9.",
+    "goal_fidelity": "docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh:19-27 installs both release wheels and clean-install-check.py:11-16 reports the resolved version and import path the \u00a72 done_when requires.",
+    "reuse": "A search of tests/, scripts/, docs/evidence/ and .github/ for an existing clean-install or release-notes verification found no owner; the gate scripts are the first, so nothing is duplicated.",
+    "scope_discipline": "docs/evidence/fragments/physics-domain-vocabulary/release-notes-gate.sh:1-38 and its log are outside the two declared paths, though \u00a72's release-notes requirement implies a check."
+  },
+  "project": "imas-standard-names",
+  "review_run_id": "r-20261201T084628106043-review-of-physics-domain-vocabulary-s2-349ca921852b",
+  "reviewed_base_sha": "dda8f930146554ae683c2b3aca0c52478abaa227",
+  "reviewed_head_sha": "349ca921852bfa495865725c9d7c46a2657fb040",
+  "reviewed_run_id": "r-20261201T021815333493-physics-domain-vocabulary-s2",
+  "rubric": "landed",
+  "scores": {
+    "durability": 14,
+    "evidence": 18,
+    "fit": 18,
+    "goal_fidelity": 18,
+    "reuse": 20,
+    "scope_discipline": 16
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-01T08:56:18.106697+00:00",
+  "total": 104,
+  "verdicts": {
+    "diff": "Read all seven commits dda8f93..349ca92; they add the s2 fragment, two gate scripts, one checker and three logs, 485 insertions and no deletion, all under docs/evidence/fragments/physics-domain-vocabulary/.",
+    "done_when": "The done_when names clean-install.log with the 30-value candidate, its resolved version and outside-checkout import path, the seven strict parses, the rc1 control's 32 values including core_plasma_physics and its seven refusals; clean-install.log:8-108 record every one of those, ending '# result: 12 passed, 0 failed' at line 108 with EXIT=0 at line 110.",
+    "goal": "The node's goal is to verify the tagged candidate v0.12.0rc2 in a clean install against v0.12.0rc1 and its release notes; docs/evidence/fragments/physics-domain-vocabulary/clean-install-gate.sh and release-notes-gate.sh do exactly that and did not cut a tag.",
+    "manifest": "The manifest (/home/ITER/mcintos/.config/reckon/crew/runs/r-20261201T021815333493-physics-domain-vocabulary-s2/manifest.md) reports status complete, the seven commits, the three logs, the gate command and the 12/12 and 11/11 result counts; its artifacts line agrees with the logs I read.",
+    "write_paths": "The declared paths are the s2 fragment and a figures directory; the fragment is delivered at the declared path, the figures directory is unused (figures: none, consistent with a done_when that states no plotted measure), and the six other files sit beside it in docs/evidence/fragments/physics-domain-vocabulary/ where \u00a72 explicitly names clean-install.log."
+  }
+}
