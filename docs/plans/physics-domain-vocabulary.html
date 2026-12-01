@@ -24,7 +24,7 @@
 <title>The Physics-Domain Vocabulary Names Physics | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="30">
+<meta name="plan-version" content="32">
 <meta name="plan-modified" content="2026-12-01">
 </head>
 <body>
@@ -58,7 +58,7 @@
 <p>imas-codex validates every stored domain against this vocabulary, and its catalog export groups names by domain. It needs a tagged release, not only the editable checkout. The release recipe runs only from <code>main</code> in the main checkout, so the coordinating session cuts the tag. A dispatched node verifies the tagged candidate.</p>
 <p><strong>Done when:</strong></p>
 <ul>
-<li>The coordinating session tags a release candidate newer than <code>v0.12.0rc1</code> through the repository's release recipe, from the head that carries §1, §3, §4 and §5.</li>
+<li>The coordinating session tags a release candidate newer than <code>v0.12.0rc1</code> through the repository's release recipe, from the head that carries §1, §3, §4 and §5. Done on 2026-12-01: <code>v0.12.0rc2</code> is tagged at <code>f57e130</code>, after CI passed on both repositories, and published as a GitHub release. The dispatched node verifies that tag and does not cut another.</li>
 <li>Its release notes name the rename, the retirement, the merge and the removal of the IDS lists, the grammar terms of §3, the three flux-expansion quantities of §4 and the species charge-class subjects of §5, each with its definition. The notes state that §4 replaces the single flux-expansion definition of §3.</li>
 <li>The clean install of the tagged candidate also parses <code>pressure_at_effective_plasma_boundary</code>, <code>safety_factor_at_safety_factor_minimum_position</code>, <code>flux_expansion_factor_at_limiter</code>, <code>toroidal_flux_expansion_factor_of_divertor_target</code>, <code>poloidal_flux_expansion_factor_of_divertor_target</code>, <code>beryllium_ion_density</code> and <code>deuterium_neutral_density</code> strictly, and the control install of <code>v0.12.0rc1</code> refuses all seven. Both outputs are committed in <code>docs/evidence/fragments/physics-domain-vocabulary/clean-install.log</code>, beside the domain-value check.</li>
 <li>An install of the tagged candidate into a clean environment reports the 30 values of §1. It also reports the version it resolved and the path it imported from, and that path lies outside any checkout. As a control, an install of <code>v0.12.0rc1</code> into a second clean environment reports the old set, including <code>core_plasma_physics</code>. Both outputs are committed at <code>docs/evidence/fragments/physics-domain-vocabulary/clean-install.log</code>.</li>
@@ -93,7 +93,7 @@
 <h2><span class="sec">§</span> Followups</h2>
 <article class="r-fu" data-id="f-pdv-001" data-status="open" data-capability-version="1.0" data-capability-class="general" data-written-by="reckon-create" data-written-at="2026-11-23" data-recommends-skill="" data-resolved-at="" data-resolved-by="">
     <h4 class="r-fu-title">Change the vocabulary and the grammar as ruled</h4>
-    <div class="r-fu-body"><p>§1 and §3 have landed. Build §4 and §5, which are independent, then §2, which tags the release candidate from the head that carries all four.</p></div>
+    <div class="r-fu-body"><p>§1, §3, §4 and §5 have landed, and <code>v0.12.0rc2</code> is tagged at <code>f57e130</code>. What remains is §2's node, which verifies that tag in a clean install against <code>v0.12.0rc1</code>.</p></div>
     <pre class="r-fu-prompt">/reckon-build physics-domain-vocabulary</pre>
     </article>
 </section>
