@@ -33,7 +33,30 @@
   "plan_slug": "species-charge-class-repairs",
   "plan_version": 5,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "a95ec96b13e2073e16f7be1beb8794b802efeca2",
+      "commit_basis": "edit",
+      "finding": "wiring-1",
+      "note": "\u00a72 now only records deuterium_tritium as ion-only on its vocabulary entry; the parse check for the fuel mix stays in \u00a71, after the positional rule, so \u00a72's gate no longer depends on \u00a71",
+      "reason": "",
+      "when": "2026-12-02T23:24:45.303424+00:00"
+    }
+  ],
+  "responses": {
+    "wiring-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "a95ec96b13e2073e16f7be1beb8794b802efeca2",
+      "commit_basis": "edit",
+      "note": "\u00a72 now only records deuterium_tritium as ion-only on its vocabulary entry; the parse check for the fuel mix stays in \u00a71, after the positional rule, so \u00a72's gate no longer depends on \u00a71",
+      "reason": "",
+      "when": "2026-12-02T23:24:45.303424+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/species-charge-class-repairs/r-20261202T141552084343-plan-review-of-species-charge-class-repairs.json",
   "review_run_id": "r-20261202T141552084343-plan-review-of-species-charge-class-repairs",
   "reviewed_blob_sha": "726c19157c32db3d0ab28e548a3e7f72d03603d0",
   "rubric": "content",
