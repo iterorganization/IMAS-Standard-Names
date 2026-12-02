@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="docs-project" content="imas-standard-names">
+<meta name="reckon-type" content="plan">
+<meta name="plan-slug" content="species-charge-class-repairs">
+<meta name="plan-title" content="The Species Charge Class Reads Every Endorsed Name">
+<meta name="plan-summary" content="Restore an endorsed ratio name, read the charge-class species from the vocabulary, let the D-T fuel mix say ion, and release the next candidate.">
+<meta name="plan-status" content="active">
+<meta name="plan-roi" content="high">
+<meta name="plan-effort-hours" content="6.0">
+<meta name="plan-capability-version" content="1.0">
+<meta name="plan-capability-class" content="general">
+<meta name="plan-capability-reasoning" content="deep">
+<meta name="plan-capability-verification" content="strict">
+<meta name="plan-capability-risk" content="elevated">
+<meta name="plan-owner" content="Simon McIntosh">
+<meta name="plan-tags" content="grammar,release,vocabulary">
+<meta name="plan-depends-on" content="physics-domain-vocabulary">
+<meta name="plan-blocks" content="imas-codex:names-follow-the-rules">
+<meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;implementable&quot;,&quot;s2&quot;:&quot;implementable&quot;,&quot;s3&quot;:&quot;implementable&quot;,&quot;s4&quot;:&quot;implementable&quot;}">
+<meta name="plan-section-depends-on" content="{&quot;s3&quot;:[&quot;species-charge-class-repairs#s2&quot;],&quot;s4&quot;:[&quot;species-charge-class-repairs#s1&quot;,&quot;species-charge-class-repairs#s2&quot;,&quot;species-charge-class-repairs#s3&quot;]}">
+<title>The Species Charge Class Reads Every Endorsed Name | imas-standard-names</title>
+<link rel="stylesheet" href="/_shared/foundation.css">
+<link rel="stylesheet" href="/_shared/dashboard.css">
+<meta name="plan-version" content="0">
+<meta name="plan-modified" content="2026-12-02">
+</head>
+<body>
+<main class="plan-doc">
+
+<p><code>v0.12.0rc2</code> gave a species name a charge class: <code>ion</code> or <code>neutral</code> after the species, as in <code>beryllium_ion_density</code> (<a href="/imas-standard-names/plans/physics-domain-vocabulary#s5">physics-domain-vocabulary §5</a>). Three defects and one ruling came out of using it in imas-codex, and the lead has asked for them to ship together in the next release candidate before imas-codex moves from the editable checkout to an installed release (2026-12-02). The sections below are the repairs, then the release.</p>
+
+<h2 id="s1">An endorsed ratio name reads as it did before the charge class</h2>
+<section data-reckon="section" data-id="s1" data-effort-hours="1.5" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="elevated" data-status="implementable" data-links=""></section>
+<p><code>ratio_of_ion_to_electron_density</code> is an endorsed name: the ratio of the total ion density to the electron density. It parses strictly and round-trips at <code>v0.12.0rc1</code> and does not at <code>v0.12.0rc2</code>. imas-codex's test <code>test_endorsed_prompt_name_round_trips[ratio_of_ion_to_electron_density]</code> records the failure. In that name <code>ion</code> is the ion population, not a charge class following a species, because no species precedes it. Names that do use the charge class keep it.</p>
+<p><strong>Done when:</strong></p>
+<ul>
+<li><code>ratio_of_ion_to_electron_density</code>, <code>ion_density</code> and <code>ion_temperature</code> parse strictly at head and round-trip, with the same parts they have at <code>v0.12.0rc1</code>. At <code>v0.12.0rc2</code> the ratio fails. Both arms are in one log, committed at <code>docs/evidence/fragments/species-charge-class-repairs/endorsed-ratio.log</code>.</li>
+<li><code>beryllium_ion_density</code>, <code>deuterium_neutral_density</code> and <code>ratio_of_tritium_ion_density_to_deuterium_ion_density</code> parse at head to the same parts as at <code>v0.12.0rc2</code>, in the same log.</li>
+<li>Every name in the endorsed example lists that the grammar ships, and every example name the vocabulary files carry, parses and round-trips at head. The count read and the count passing are in the log and are equal.</li>
+<li>A contract test pins the ratio name. Restoring the <code>v0.12.0rc2</code> behaviour in a copy makes it fail, and the log of that run is committed beside the first.</li>
+<li>The whole test suite adds no failure at head against base.</li>
+</ul>
+
+<h2 id="s2">The species that take a charge class are read from the vocabulary</h2>
+<section data-reckon="section" data-id="s2" data-effort-hours="1.5" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="standard" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+<p>At <code>v0.12.0rc2</code> the species that may take a charge class are listed a second time in code, apart from the fuel-isotope and impurity-element groups of the subject vocabulary. The second list leaves out <code>lithium_6</code>, and a species added to those groups later would gain no charge class. One list should decide it: the vocabulary's.</p>
+<p><strong>Done when:</strong></p>
+<ul>
+<li>The set of species that take a charge class at head equals, in one run, the set of subjects in the fuel-isotope and impurity-element groups of the subject vocabulary. Both sets and their difference (empty) are printed in <code>docs/evidence/fragments/species-charge-class-repairs/eligible-species.log</code>.</li>
+<li><code>lithium_6_ion_density</code> parses strictly and round-trips at head and is refused at <code>v0.12.0rc2</code>, in the same log.</li>
+<li>Adding a new species to the impurity-element group in a copy of the vocabulary, with no other edit, lets <code>&lt;that species&gt;_ion_density</code> parse. Removing <code>beryllium</code> from the group in a second copy makes <code>beryllium_ion_density</code> refused. Both runs are committed in <code>eligible-species-controls.log</code>.</li>
+<li>No species outside the two groups gains a charge class: <code>electron_ion_density</code> and <code>deuterium_tritium_neutral_density</code> are refused at head, in the first log.</li>
+<li>The whole test suite adds no failure at head against base.</li>
+</ul>
+
+<h2 id="s3">The deuterium-tritium fuel mix can say ion</h2>
+<section data-reckon="section" data-id="s3" data-effort-hours="1.5" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="deep" data-capability-verification="strict" data-capability-risk="elevated" data-status="implementable" data-links=""></section>
+<p>Lead ruling, 2026-12-02: when <code>deuterium_tritium</code> names the fuel mix treated as one species, a name can state the <code>ion</code> charge class after it, as in <code>deuterium_tritium_ion_density</code>. imas-codex defines its live deuterium-tritium densities and velocities over the fuel ions, so those names need the form. The ruling gives the fuel mix <code>ion</code> only. <code>neutral</code> on the fuel mix, and a charge class on any other subject that pairs two species, stay refused. <code>deuterium_tritium_density</code> keeps parsing as it does today, so a name whose definition counts every particle of the mix is still spelled.</p>
+<p><strong>Done when:</strong></p>
+<ul>
+<li><code>deuterium_tritium_ion_density</code>, <code>deuterium_tritium_ion_density_at_limiter</code> and <code>toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary</code> parse strictly and round-trip at head, each with <code>deuterium_tritium</code> as its subject and <code>ion</code> as its charge class, and all three are refused at <code>v0.12.0rc2</code>. Both arms are in <code>docs/evidence/fragments/species-charge-class-repairs/fuel-mix-ion.log</code>.</li>
+<li><code>deuterium_tritium_density</code> parses to the same parts at head as at <code>v0.12.0rc2</code>, and <code>deuterium_tritium_neutral_density</code> is refused at head, in the same log.</li>
+<li>The definition of the fuel-mix charge class is carried wherever the grammar documents its terms, and states that it counts the deuterium and tritium ions together, every positive charge state, neutrals excluded.</li>
+<li>A contract test pins the three spellings. Removing the fuel mix's charge class in a copy makes it fail, and the log is committed beside the first.</li>
+<li>The whole test suite adds no failure at head against base.</li>
+</ul>
+
+<h2 id="s4">A release candidate carries the repairs</h2>
+<section data-reckon="section" data-id="s4" data-effort-hours="1.5" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="standard" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+<p>imas-codex will install this candidate as a release instead of tracking the editable checkout. The release recipe runs only from <code>main</code> in the main checkout, so the coordinating session cuts the tag, and a dispatched node verifies it.</p>
+<p><strong>Done when:</strong></p>
+<ul>
+<li>The coordinating session tags a release candidate newer than <code>v0.12.0rc2</code> through the repository's release recipe, from the head that carries §1, §2 and §3. The dispatched node verifies that tag and does not cut another.</li>
+<li>Its release notes name the three repairs with the spellings each one enables or restores.</li>
+<li>An install of the tagged candidate into a clean environment reports the version it resolved and an import path outside any checkout. It parses <code>ratio_of_ion_to_electron_density</code>, <code>lithium_6_ion_density</code>, <code>deuterium_tritium_ion_density</code> and <code>beryllium_ion_density</code> strictly, and each round-trips. A clean install of <code>v0.12.0rc2</code> as the control fails the first three and parses the fourth. Both outputs are committed at <code>docs/evidence/fragments/species-charge-class-repairs/clean-install.log</code>.</li>
+</ul>
+
+<section data-reckon="followups" id="followups" class="r-followups">
+<h2><span class="sec">§</span> Followups</h2>
+<article class="r-fu" data-id="f-sccr-001" data-status="open" data-capability-version="1.0" data-capability-class="general" data-written-by="reckon-create" data-written-at="2026-12-02" data-recommends-skill="reckon-build" data-resolved-at="" data-resolved-by="">
+    <h4 class="r-fu-title">Repair the charge class and release the next candidate</h4>
+    <div class="r-fu-body"><p>Build §1–§3, cut the tag from main, then verify it in §4. imas-codex then pins the tagged release.</p></div>
+    <pre class="r-fu-prompt">/reckon-build species-charge-class-repairs</pre>
+    </article>
+</section>
+
+<section data-reckon="comments" id="comments" class="r-comments">
+</section>
+</main>
+</body>
+</html>
