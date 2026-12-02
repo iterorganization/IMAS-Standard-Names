@@ -1,0 +1,108 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-02T11:56:22.029Z",
+  "dispatched_at": "2026-12-02T11:48:46Z",
+  "findings": [
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html:65",
+      "id": "done_when-1",
+      "reason": "the negative control has to be restated as a parts assertion (today the names parse with `deuterium_tritium` as a reaction-channel qualifier and `ion` as an uncharacterised qualifier, not as subject plus charge class), or the gate cannot pass at any point.",
+      "text": "\u00a73 requires all three fuel-mix spellings to be refused at `v0.12.0rc2`, but strict parse accepts `deuterium_tritium_ion_density`, `deuterium_tritium_ion_density_at_limiter` and `toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary` at rc2 (and at rc1) \u2014 the section's base arm cannot be produced, and a node that expects a refusal will report the arm as broken rather than the change as done",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html:62",
+      "id": "reasoning-1",
+      "reason": "the section's endpoint is right but its premise is wrong, so the change reads as \"add a refused spelling\" when it is \"re-decompose an accepted spelling\", which decides which tests and which behaviour-preservation checks the node writes.",
+      "text": "the root cause \u00a73 states (the form is refused, so a ruling is needed to enable it) does not match the evidence: the form already parses, and what is wrong is the decomposition",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html:66",
+      "id": "done_when-2",
+      "reason": "a control that is already violated makes the node's gate unpassable and invites a repair that would break an existing legal name.",
+      "text": "\u00a73 requires `deuterium_tritium_neutral_density` to be refused at head, but it parses strictly at head, rc2 and rc1 (it reads as reaction-channel qualifier `deuterium_tritium` + subject `neutral`), so this control is red before any work starts",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html:56",
+      "id": "done_when-3",
+      "reason": "the same unpassable control appears in two sections, so two nodes would each be asked to prove something false.",
+      "text": "\u00a72 bullet 4 asserts the same refusal for `deuterium_tritium_neutral_density`, which parses strictly at head",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html:53",
+      "id": "done_when-4",
+      "reason": "taken literally the requirement forces `alpha_particle_ion_density` to be accepted, a semantic error the code documents against, so the endpoint must name the exclusion.",
+      "text": "\u00a72 requires the charge-class set to equal the fuel-isotope and impurity-element groups with an empty difference, but the groups contain `alpha_particle` (fusion fuel + isotopes) which the code deliberately excludes because the alpha particle is already singly charged; the measured difference is `{alpha_particle}`, not empty",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html:53",
+      "id": "reasoning-2",
+      "reason": "the plan must either require `lithium_6` to move into an eligible group (a vocabulary edit it never declares) or state the eligible set as the groups plus the lithium isotope with its reason.",
+      "text": "\u00a72 is internally contradictory: the same section requires the eligible set to be exactly the two vocabulary groups and requires `lithium_6_ion_density` to parse, yet `lithium_6` is filed under \"Injected / fuelling species\" outside both groups, so the group set excludes the one name the section exists to enable",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html:79",
+      "id": "done_when-5",
+      "reason": "the release gate's control must distinguish what the candidate actually changes, and one of its three legs is already true at the base tag.",
+      "text": "\u00a74's clean-install control expects `v0.12.0rc2` to fail `ratio_of_ion_to_electron_density`, `lithium_6_ion_density` and `deuterium_tritium_ion_density`; the third parses strictly at rc2, so the control arm is wrong",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html:43",
+      "id": "done_when-6",
+      "reason": "a count over an artifact nobody can locate cannot be measured, so a node will either invent the list or skip the bullet.",
+      "text": "\u00a71 requires \"every name in the endorsed example lists that the grammar ships\" to parse and round-trip, but no endorsed example list exists in this repository (the word appears only in plan documents); the only shipped name lists are the scattered `examples:` entries in `grammar/specification.yml`, which are per-field examples, not an endorsed name list",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html:41",
+      "id": "done_when-7",
+      "reason": "the section must state the intended parts (subject `ion` with base `density`, or the base token it means), or a node can satisfy the control by restoring a base token the vocabulary does not register.",
+      "text": "\u00a71 pins the endpoint to \"the same parts they have at `v0.12.0rc1`\", and the rc1 projection of `ratio_of_ion_to_electron_density` records `physical_base='ion'` with no subject, which is neither the \"ion population\" the section's own sentence claims nor an entry in the physical-base vocabulary",
+      "type": "done_when",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "26859797d3419d43dffc375fa185552d3a5dfa60",
+  "plan_fingerprint": "749d3f01c03517103f7621f3eb00bc8c6d947080fcea7dd38d1ff5752f9f9d75",
+  "plan_slug": "species-charge-class-repairs",
+  "plan_version": 0,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261202T114828287828-plan-review-of-species-charge-class-repairs",
+  "reviewed_blob_sha": "002f3ed20eaa05a819612697c696ce420909d7b8",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 `physics-domain-vocabulary#s5` resolves (the section `id=\"s5\"` exists) and both cited tags `v0.12.0rc1` and `v0.12.0rc2` exist; the only unresolvable name is a described artifact, counted under done_when.",
+    "done_when": "a finding \u2014 the \u00a73 base arm (\"all three are refused at v0.12.0rc2\"), the \u00a72 \"difference (empty)\" requirement, the \u00a74 rc2 clean-install control and the \u00a71 \"endorsed example lists\" each name a measure that cannot be produced as written.",
+    "evidence_paths": "pass \u2014 every gate log is written under `docs/evidence/fragments/species-charge-class-repairs/` in the repository, not a scratchpad or node-local temporary path.",
+    "naming": "pass \u2014 the plan prescribes no symbols, files or plan labels in code; the \u00a71/\u00a72/\u00a73 references stay inside plan prose.",
+    "reasoning": "a finding \u2014 \u00a73's stated premise (the fuel-mix spellings are refused today) is contradicted by the parser, and \u00a72's candidate set is not the set the vocabulary groups contain.",
+    "single_goal": "pass \u2014 each section names one deliverable (restore the ratio, read the eligible set from the vocabulary, allow the fuel-mix charge class, verify the released candidate).",
+    "wiring": "pass \u2014 `plan-depends-on` names `physics-domain-vocabulary`, which exists, and the section graph (`s3`\u2190`s2`, `s4`\u2190`s1,s2,s3`) points only at sections that exist; no missing dependency was found."
+  },
+  "section_digests": {
+    "_document": "fe0e75db3028c7b93280514905928756530f762d836a34052eecaa2fb27802e2",
+    "s1": "baa951af18a8d076b4e1cfe450782befaf85d6fffe0228bec23af0d929ec254b",
+    "s2": "04b321e35dcbabd592560d1c142462adbd3dbbb93c89a05385ed7bd9caab4897",
+    "s3": "bc32a213b6e2f80a925ea5246cd73e75463c7aac8cb06138751c15d44bcd9eb0",
+    "s4": "bdaef5c0ada818079e167f54fe8c6aba8c883bc8ce15114c47c287d98f77ed91"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-02T11:55:25.636127+00:00",
+  "total": null
+}
