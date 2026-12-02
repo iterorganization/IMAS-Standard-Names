@@ -69,9 +69,28 @@
       "note": "deuterium_tritium_neutral_density is now stated as accepted (misread) at rc2 and refused at head as the retired reading; the false refusal control is gone from \u00a72",
       "reason": "",
       "when": "2026-12-02T13:07:13.069722+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "26859797d3419d43dffc375fa185552d3a5dfa60",
+      "commit_basis": "edit",
+      "finding": "deep_module-1",
+      "note": "\u00a71 and \u00a73 merged into one section stating one positional rule for ion/neutral (operand subject vs charge class after an eligible species); \u00a73 descoped with that reason",
+      "reason": "",
+      "when": "2026-12-02T13:07:14.639050+00:00"
     }
   ],
   "responses": {
+    "deep_module-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "26859797d3419d43dffc375fa185552d3a5dfa60",
+      "commit_basis": "edit",
+      "note": "\u00a71 and \u00a73 merged into one section stating one positional rule for ion/neutral (operand subject vs charge class after an eligible species); \u00a73 descoped with that reason",
+      "reason": "",
+      "when": "2026-12-02T13:07:14.639050+00:00"
+    },
     "reuse_search-1": {
       "action": "acted",
       "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
