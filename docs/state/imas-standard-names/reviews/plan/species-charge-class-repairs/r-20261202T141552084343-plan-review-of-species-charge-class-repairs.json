@@ -53,9 +53,28 @@
       "note": "the 3,149 names are committed in this repository at docs/evidence/fragments/species-charge-class-repairs/imas-codex-live-names.txt with their sha256, and \u00a71 cites that file",
       "reason": "",
       "when": "2026-12-02T23:24:47.365172+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "a95ec96b13e2073e16f7be1beb8794b802efeca2",
+      "commit_basis": "edit",
+      "finding": "anchors_resolve-1",
+      "note": "followup now reads: build \u00a72, then \u00a71 (\u00a73 merged into \u00a71), cut the tag, verify in \u00a74",
+      "reason": "",
+      "when": "2026-12-02T23:24:49.221779+00:00"
     }
   ],
   "responses": {
+    "anchors_resolve-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "a95ec96b13e2073e16f7be1beb8794b802efeca2",
+      "commit_basis": "edit",
+      "note": "followup now reads: build \u00a72, then \u00a71 (\u00a73 merged into \u00a71), cut the tag, verify in \u00a74",
+      "reason": "",
+      "when": "2026-12-02T23:24:49.221779+00:00"
+    },
     "reasoning-1": {
       "action": "acted",
       "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
