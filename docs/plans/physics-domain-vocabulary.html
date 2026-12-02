@@ -24,8 +24,8 @@
 <title>The Physics-Domain Vocabulary Names Physics | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="35">
-<meta name="plan-modified" content="2026-12-01">
+<meta name="plan-version" content="36">
+<meta name="plan-modified" content="2026-12-02">
 </head>
 <body>
 <main class="plan-doc">
@@ -101,6 +101,9 @@
 <section data-reckon="comments" id="comments" class="r-comments">
 <div class="r-comment" data-section="_top" data-id="c-s5-followup-eligible-set" data-who="reckon-build" data-when="2026-11-30T23:25:00Z">
     <div class="r-comment-body"><p>Left open at landing, non-blocking: the species that may take a charge class are a hardcoded set in <code>imas_standard_names/grammar/model.py</code> that restates the two comment-delimited groups of <code>subjects.yml</code>. It leaves out <code>lithium_6</code>, and a species added to those groups later would quietly gain no charge class. That set should be derived from the vocabulary in the next release candidate. Also noted by the review: the case <code>beryllium_tungsten_density</code> in the refusal test is refused by the double-subject rule, not the eligibility gate, and the seven-spelling log ran one commit before the reviewed head.</p></div>
+</div>
+<div class="r-comment" data-section="_top" data-id="c-s5-regression-ratio-ion" data-who="reckon-build" data-when="2026-12-02T00:05:00Z">
+    <div class="r-comment-body"><p>Regression found after release, for the next release candidate. imas-codex's test <code>test_endorsed_prompt_name_round_trips[ratio_of_ion_to_electron_density]</code> fails against <code>v0.12.0rc2</code>: the endorsed name <code>ratio_of_ion_to_electron_density</code> no longer round-trips, apparently because the species charge class reads <code>ion</code> inside a ratio. It passed at <code>v0.12.0rc1</code>. The lead approved landing imas-codex's domain change with this failure waived (2026-12-02). The fix belongs in this grammar and ships in rc3, together with deriving the eligible-species set (c-s5-followup-eligible-set).</p></div>
 </div>
 <div class="r-comment" data-section="s1" data-id="c-run-r-20261130T015039107080-review-of-physics-domain-vocabulary-s1-77cd972f1073" data-who="reckon-build" data-when="2026-11-30T02:01:28.538Z">
     <div class="r-comment-body"><p>Reviewed r-20261129T201451687241-physics-domain-vocabulary-s1 at base 5bfe8296..head 77cd972f; parsed record scores goal_fidelity 19, evidence 16, scope_discipline 17, durability 16, fit 18, reuse 20 (total 106), added_failure_count 0 with no added ids, and four non-blocking findings (mislabelled negative-control revision header; `general` description still IDS-framed; no test for the absent dataset `ids` key; residual 32-value text in docs/state review records).</p></div>
