@@ -25,7 +25,30 @@
   "plan_slug": "species-charge-class-repairs",
   "plan_version": 3,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "8cb4afa44cc214d937251a161a50d989f2655234",
+      "commit_basis": "edit",
+      "finding": "done_when-1",
+      "note": "the reference set is now the 3,149 live imas-codex names from the committed catalog reading, copied into the evidence; every name whose result changes between rc2 and head is listed, and only the ratio and the D-T ion/neutral spellings may appear",
+      "reason": "",
+      "when": "2026-12-02T14:15:48.570918+00:00"
+    }
+  ],
+  "responses": {
+    "done_when-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "8cb4afa44cc214d937251a161a50d989f2655234",
+      "commit_basis": "edit",
+      "note": "the reference set is now the 3,149 live imas-codex names from the committed catalog reading, copied into the evidence; every name whose result changes between rc2 and head is listed, and only the ratio and the D-T ion/neutral spellings may appear",
+      "reason": "",
+      "when": "2026-12-02T14:15:48.570918+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/species-charge-class-repairs/r-20261202T130751085672-plan-review-of-species-charge-class-repairs.json",
   "review_run_id": "r-20261202T130751085672-plan-review-of-species-charge-class-repairs",
   "reviewed_blob_sha": "32e18a0013e3496eaa89c65282a6b51361f87859",
   "rubric": "content",
