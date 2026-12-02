@@ -7,8 +7,13 @@
   <meta name="reckon-type" content="evidence">
   <meta name="plan-slug" content="physics-domain-vocabulary-landed">
   <meta name="plan-title" content="The Physics-Domain Vocabulary Names Physics — landed record">
-  <meta name="plan-summary" content="Landing record for The Physics-Domain Vocabulary Names Physics: evidence appended by section.">
+  <meta name="plan-summary" content="Closure synthesis for The Physics-Domain Vocabulary Names Physics: 11 committed run(s), 14 section-anchored comment(s), and 11 landed commit(s).">
   <meta name="plan-evidence-for" content="physics-domain-vocabulary">
+  <meta name="plan-verdict" content="pass">
+  <meta name="plan-recorded-at" content="2026-12-01T08:55:40.601Z">
+  <meta name="plan-commits" content="c465192bbb3dbd975ba4fdf01f61fbdaf4ff0398,7b99c5ea10f42609fae622d471a502320f515b60,043604a5acbf87ae4c4716518ebc3f764098420b,e4dadfb009b60b4394afdfb533534a508784a428,03411d41b36bffc98fbb7b6d6b568d56c00c983e,8f07ea0b8d5141642ea16d00e2d26e1601c3763d,ee7c54796aa797b63160168e61f36f968388682e,3e89de4d33fa383a881f866d6613f8f267bdd45a,a6ba9beb6838b13f87f088b6cfac29b34585ef52,5b1d89bbf21b95e1ebc33bd184110d1b7f6fa8e6,349ca921852bfa495865725c9d7c46a2657fb040">
+  <meta name="plan-sprint" content="none">
+  <meta name="plan-href" content="/imas-standard-names/plans/physics-domain-vocabulary.html">
   <title>The Physics-Domain Vocabulary Names Physics — landed record | imas-standard-names</title>
   <link rel="stylesheet" href="/_shared/foundation.css">
   <link rel="stylesheet" href="/_shared/dashboard.css">
@@ -16,14 +21,299 @@
 <body>
  <main class="plan-doc">
   <h1>The Physics-Domain Vocabulary Names Physics — landed record</h1>
-  <p>Landing record for The Physics-Domain Vocabulary Names Physics: evidence appended by section.</p>
+  <p class="report-identity">This record documents <a href="/imas-standard-names/plans/physics-domain-vocabulary.html">The Physics-Domain Vocabulary Names Physics</a> <span class="source" data-source="physics-domain-vocabulary" data-source-kind="plan">plan</span>. The plan belongs to no sprint <span class="source" data-source="physics-domain-vocabulary" data-source-kind="plan">plan</span>.</p>
+  <p>Closure synthesis for The Physics-Domain Vocabulary Names Physics: 11 committed run(s), 14 section-anchored comment(s), and 11 landed commit(s). <span class="source" data-source="imas-standard-names" data-source-kind="ledger">11 run(s)</span></p>
 
-
-   <section id="physics-domain-vocabulary-s2" data-evidence-origin="append">
-    <h2>s2 landed</h2>
-    <p>Run <code>r-20261201T021815333493-physics-domain-vocabulary-s2</code> landed after the landing pass measured its suite at base and head.</p>
+  <section id="overview" data-evidence-origin="overview">
+    <h2>Sections</h2>
+    <p class="section-summary" data-section="s1"><strong>The vocabulary names only physics</strong> set out to <q class="done-when">Done when:</q> <span class="source" data-source="physics-domain-vocabulary#s1" data-source-kind="plan">plan</span>. Landed: <q>The vocabulary carries 30 values in both the YAML and the generated enum — plasma_state in, core_plasma_physics/plasma_measurement_diagnostics/computational_workflow out, every IDS list gone, descriptions stating the ruled scopes, the general domain described by physics rather than storage — with no added suite failures at head against base, and three committed mutation logs showing the set-pin, alias and no-ids checks each fail on a regressed copy.</q> <span class="source" data-source="c-run-r-20261129T201451687241-physics-domain-vocabulary-s1" data-source-kind="comment">landed</span>. Measured: no gate command recorded, unrecorded tests added, unrecorded suite failures <span class="source" data-source="r-20261130T022645963816-review-of-physics-domain-vocabulary-s1-7b99c5ea10f4" data-source-kind="run">run r-20261130T022645963816-review-of-physics-domain-vocabulary-s1-7b99c5ea10f4</span>, after 2 earlier attempts <span class="source" data-source="physics-domain-vocabulary#s1" data-source-kind="section">s1</span>.</p>
+    <p class="section-summary" data-section="s2"><strong>A release candidate carries the vocabulary</strong> set out to <q class="done-when">Done when:</q> <span class="source" data-source="physics-domain-vocabulary#s2" data-source-kind="plan">plan</span>. Landed: <q>Landed r-20261201T021815333493-physics-domain-vocabulary-s2 on the measured suite pair; evidence</q> <span class="source" data-source="c-close-s2" data-source-kind="comment">landed</span>. Measured: no gate command recorded, unrecorded tests added, unrecorded suite failures <span class="source" data-source="r-20261201T084628106043-review-of-physics-domain-vocabulary-s2-349ca921852b" data-source-kind="run">run r-20261201T084628106043-review-of-physics-domain-vocabulary-s2-349ca921852b</span>, after 1 earlier attempt <span class="source" data-source="physics-domain-vocabulary#s2" data-source-kind="section">s2</span>.</p>
+    <p class="section-summary" data-section="s3"><strong>The grammar gains the three ruled terms</strong> set out to <q class="done-when">Done when:</q> <span class="source" data-source="physics-domain-vocabulary#s3" data-source-kind="plan">plan</span>. Landed: <q>Registered effective_plasma_boundary and safety_factor_minimum_position as position loci and flux_expansion_factor as a scalar physical base, each with its ruled definition on the vocabulary entry; the six unblocked spellings now parse strictly and round-trip (6/6 at head, 0/6 at base in grammar-terms.log), the two existing spellings keep their base and locus tokens, minimum_safety_factor stays refused as a locus, and removing any one term from a copy makes the new contract test fail (3/3, EXIT=1); the whole suite adds no failure at head (2448 passed, EXIT=0) against base (2432 passed, 2 failed, both a scratch-tree artifact).</q> <span class="source" data-source="c-run-r-20261130T013357001770-physics-domain-vocabulary-s3" data-source-kind="comment">landed</span>. Measured: no gate command recorded, unrecorded tests added, unrecorded suite failures <span class="source" data-source="r-20261130T021926927226-review-of-physics-domain-vocabulary-s3-c465192bbb3d" data-source-kind="run">run r-20261130T021926927226-review-of-physics-domain-vocabulary-s3-c465192bbb3d</span>, after 1 earlier attempt <span class="source" data-source="physics-domain-vocabulary#s3" data-source-kind="section">s3</span>.</p>
+    <p class="section-summary" data-section="s4"><strong>Flux expansion is three quantities: total, toroidal and poloidal</strong> set out to <q class="done-when">Done when:</q> <span class="source" data-source="physics-domain-vocabulary#s4" data-source-kind="plan">plan</span>. Landed: <q>Registered toroidal_flux_expansion_factor and poloidal_flux_expansion_factor as scalar physical bases and rewrote flux_expansion_factor as their product; all six target spellings parse strictly and round-trip with projection=None (base arm: both new quantities absent, the two spellings only a vector-component projection of the total; contract test red under two mutations; whole suite head 2461 passed and 0 failed vs base 2450 passed and 2 failed, the two base failures both a no-git extraction artifact).</q> <span class="source" data-source="c-run-r-20261130T143048529974-pdv-flux-expansion-triple" data-source-kind="comment">landed</span>. Measured: no gate command recorded, unrecorded tests added, unrecorded suite failures <span class="source" data-source="r-20261130T160529407055-review-of-pdv-flux-expansion-triple-043604a5acbf" data-source-kind="run">run r-20261130T160529407055-review-of-pdv-flux-expansion-triple-043604a5acbf</span>, after 1 earlier attempt <span class="source" data-source="physics-domain-vocabulary#s4" data-source-kind="section">s4</span>.</p>
+    <p class="section-summary" data-section="s5"><strong>A species name can say ion or neutral</strong> set out to <q class="done-when">Done when:</q> <span class="source" data-source="physics-domain-vocabulary#s5" data-source-kind="plan">plan</span>. Landed: <q>docs/evidence/fragments/physics-domain-vocabulary/pdv-species-charge-class-part.html</q> <span class="source" data-source="c-run-r-20261130T150111411209-pdv-species-charge-class-part" data-source-kind="comment">landed</span>. Measured: no gate command recorded, unrecorded tests added, unrecorded suite failures <span class="source" data-source="r-20261130T180539080908-review-of-pdv-species-charge-class-part-e4dadfb009b6" data-source-kind="run">run r-20261130T180539080908-review-of-pdv-species-charge-class-part-e4dadfb009b6</span>, after 1 earlier attempt <span class="source" data-source="physics-domain-vocabulary#s5" data-source-kind="section">s5</span>.</p>
+    <p class="section-summary" data-section="top"><strong>top</strong> set out to <span class="source" data-source="physics-domain-vocabulary#top" data-source-kind="plan">plan</span> and is declared undeclared; nothing landed <span class="source" data-source="physics-domain-vocabulary#top" data-source-kind="plan">declaration</span>.</p>
+  </section>
+  <section id="landed-nodes" data-evidence-origin="overview">
+    <h2>Landed nodes</h2>
+    <table>
+      <thead><tr><th>Node</th><th>Section</th><th>Attempts</th><th>Gate</th><th>Commits</th><th>Worker time</th><th>Source</th><th>Fragment</th></tr></thead>
+      <tbody>
+      <tr><td>review-of-physics-domain-vocabulary-s1-77cd972f1073</td><td>s1</td><td>1 attempt</td><td>not-run</td><td>—</td><td>9m 18s</td><td><span class="source" data-source="r-20261130T015039107080-review-of-physics-domain-vocabulary-s1-77cd972f1073" data-source-kind="run">r-20261130T015039107080-review-of-physics-domain-vocabulary-s1-77cd972f1073</span></td><td>—</td></tr>
+      <tr><td>physics-domain-vocabulary-s1</td><td>s1</td><td>1 attempt</td><td>passed</td><td>7b99c5ea10f42609fae622d471a502320f515b60</td><td>50m 20s</td><td><span class="source" data-source="r-20261129T201451687241-physics-domain-vocabulary-s1" data-source-kind="run">r-20261129T201451687241-physics-domain-vocabulary-s1</span></td><td><a class="node-fragment" href="/imas-standard-names/evidence/fragments/physics-domain-vocabulary/physics-domain-vocabulary-s1.html">fragment</a></td></tr>
+      <tr><td>review-of-physics-domain-vocabulary-s1-7b99c5ea10f4</td><td>s1</td><td>1 attempt</td><td>not-run</td><td>—</td><td>5m 29s</td><td><span class="source" data-source="r-20261130T022645963816-review-of-physics-domain-vocabulary-s1-7b99c5ea10f4" data-source-kind="run">r-20261130T022645963816-review-of-physics-domain-vocabulary-s1-7b99c5ea10f4</span></td><td>—</td></tr>
+      <tr><td>physics-domain-vocabulary-s2</td><td>s2</td><td>1 attempt</td><td>passed</td><td>03411d41b36bffc98fbb7b6d6b568d56c00c983e, 8f07ea0b8d5141642ea16d00e2d26e1601c3763d, ee7c54796aa797b63160168e61f36f968388682e, 3e89de4d33fa383a881f866d6613f8f267bdd45a, a6ba9beb6838b13f87f088b6cfac29b34585ef52, 5b1d89bbf21b95e1ebc33bd184110d1b7f6fa8e6, 349ca921852bfa495865725c9d7c46a2657fb040</td><td>15m 4s</td><td><span class="source" data-source="r-20261201T021815333493-physics-domain-vocabulary-s2" data-source-kind="run">r-20261201T021815333493-physics-domain-vocabulary-s2</span></td><td><a class="node-fragment" href="/imas-standard-names/evidence/fragments/physics-domain-vocabulary/physics-domain-vocabulary-s2.html">fragment</a></td></tr>
+      <tr><td>review-of-physics-domain-vocabulary-s2-349ca921852b</td><td>s2</td><td>1 attempt</td><td>not-run</td><td>—</td><td>8m 41s</td><td><span class="source" data-source="r-20261201T084628106043-review-of-physics-domain-vocabulary-s2-349ca921852b" data-source-kind="run">r-20261201T084628106043-review-of-physics-domain-vocabulary-s2-349ca921852b</span></td><td>—</td></tr>
+      <tr><td>physics-domain-vocabulary-s3</td><td>s3</td><td>1 attempt</td><td>passed</td><td>c465192bbb3dbd975ba4fdf01f61fbdaf4ff0398</td><td>40m 20s</td><td><span class="source" data-source="r-20261130T013357001770-physics-domain-vocabulary-s3" data-source-kind="run">r-20261130T013357001770-physics-domain-vocabulary-s3</span></td><td><a class="node-fragment" href="/imas-standard-names/evidence/fragments/physics-domain-vocabulary/physics-domain-vocabulary-s3.html">fragment</a></td></tr>
+      <tr><td>review-of-physics-domain-vocabulary-s3-c465192bbb3d</td><td>s3</td><td>1 attempt</td><td>not-run</td><td>—</td><td>7m 28s</td><td><span class="source" data-source="r-20261130T021926927226-review-of-physics-domain-vocabulary-s3-c465192bbb3d" data-source-kind="run">r-20261130T021926927226-review-of-physics-domain-vocabulary-s3-c465192bbb3d</span></td><td>—</td></tr>
+      <tr><td>pdv-flux-expansion-triple</td><td>s4</td><td>1 attempt</td><td>passed</td><td>043604a5acbf87ae4c4716518ebc3f764098420b</td><td>79m 21s</td><td><span class="source" data-source="r-20261130T143048529974-pdv-flux-expansion-triple" data-source-kind="run">r-20261130T143048529974-pdv-flux-expansion-triple</span></td><td><a class="node-fragment" href="/imas-standard-names/evidence/fragments/physics-domain-vocabulary/pdv-flux-expansion-triple.html">fragment</a></td></tr>
+      <tr><td>review-of-pdv-flux-expansion-triple-043604a5acbf</td><td>s4</td><td>1 attempt</td><td>not-run</td><td>—</td><td>20m 59s</td><td><span class="source" data-source="r-20261130T160529407055-review-of-pdv-flux-expansion-triple-043604a5acbf" data-source-kind="run">r-20261130T160529407055-review-of-pdv-flux-expansion-triple-043604a5acbf</span></td><td>—</td></tr>
+      <tr><td>pdv-species-charge-class-part</td><td>s5</td><td>1 attempt</td><td>passed</td><td>e4dadfb009b60b4394afdfb533534a508784a428</td><td>175m 22s</td><td><span class="source" data-source="r-20261130T150111411209-pdv-species-charge-class-part" data-source-kind="run">r-20261130T150111411209-pdv-species-charge-class-part</span></td><td><a class="node-fragment" href="/imas-standard-names/evidence/fragments/physics-domain-vocabulary/pdv-species-charge-class-part.html">fragment</a></td></tr>
+      <tr><td>review-of-pdv-species-charge-class-part-e4dadfb009b6</td><td>s5</td><td>1 attempt</td><td>not-run</td><td>—</td><td>32m 8s</td><td><span class="source" data-source="r-20261130T180539080908-review-of-pdv-species-charge-class-part-e4dadfb009b6" data-source-kind="run">r-20261130T180539080908-review-of-pdv-species-charge-class-part-e4dadfb009b6</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="figures" data-evidence-origin="overview">
+    <h2>Figures</h2>
+    <p>No run named a figure. <span class="source" data-source="imas-standard-names" data-source-kind="ledger">ledger</span>.</p>
+  </section>
+  <section id="totals" data-evidence-origin="overview">
+    <h2>Totals</h2>
+    <p class="overview-totals">11 run(s) across 5 landed section(s) and 11 attempt(s), 444m 30s of worker time against 5.0 declared hour(s) <span class="source" data-source="imas-standard-names" data-source-kind="ledger">ledger</span>. Reviews: 33 finding(s) raised across 12 stored review(s), 0 folded, 0 exempted and 33 open <span class="source" data-source="r-20261123T063009665657-plan-review-of-physics-domain-vocabulary" data-source-kind="review">r-20261123T063009665657-plan-review-of-physics-domain-vocabulary</span><span class="source" data-source="r-20261123T070411202353-plan-review-of-physics-domain-vocabulary" data-source-kind="review">r-20261123T070411202353-plan-review-of-physics-domain-vocabulary</span><span class="source" data-source="r-20261129T162648479692-plan-review-of-physics-domain-vocabulary" data-source-kind="review">r-20261129T162648479692-plan-review-of-physics-domain-vocabulary</span><span class="source" data-source="r-20261129T170525255984-plan-review-of-physics-domain-vocabulary" data-source-kind="review">r-20261129T170525255984-plan-review-of-physics-domain-vocabulary</span><span class="source" data-source="r-20261129T200448032747-plan-review-of-physics-domain-vocabulary" data-source-kind="review">r-20261129T200448032747-plan-review-of-physics-domain-vocabulary</span><span class="source" data-source="r-20261130T012232048625-plan-review-of-physics-domain-vocabulary" data-source-kind="review">r-20261130T012232048625-plan-review-of-physics-domain-vocabulary</span><span class="source" data-source="r-20261130T013047808699-plan-review-of-physics-domain-vocabulary" data-source-kind="review">r-20261130T013047808699-plan-review-of-physics-domain-vocabulary</span><span class="source" data-source="r-20261130T134054586326-plan-review-of-physics-domain-vocabulary" data-source-kind="review">r-20261130T134054586326-plan-review-of-physics-domain-vocabulary</span><span class="source" data-source="r-20261130T143101761035-plan-review-of-physics-domain-vocabulary" data-source-kind="review">r-20261130T143101761035-plan-review-of-physics-domain-vocabulary</span><span class="source" data-source="r-20261130T150103519054-plan-review-of-physics-domain-vocabulary" data-source-kind="review">r-20261130T150103519054-plan-review-of-physics-domain-vocabulary</span><span class="source" data-source="r-20261201T001922082324-plan-review-of-physics-domain-vocabulary" data-source-kind="review">r-20261201T001922082324-plan-review-of-physics-domain-vocabulary</span><span class="source" data-source="r-20261201T082846110276-plan-review-of-physics-domain-vocabulary" data-source-kind="review">r-20261201T082846110276-plan-review-of-physics-domain-vocabulary</span>; by review: r-20261123T063009665657-plan-review-of-physics-domain-vocabulary raised 3 (0 folded, 0 exempted, 3 open); r-20261123T070411202353-plan-review-of-physics-domain-vocabulary raised 1 (0 folded, 0 exempted, 1 open); r-20261129T162648479692-plan-review-of-physics-domain-vocabulary raised 2 (0 folded, 0 exempted, 2 open); r-20261129T170525255984-plan-review-of-physics-domain-vocabulary raised 3 (0 folded, 0 exempted, 3 open); r-20261129T200448032747-plan-review-of-physics-domain-vocabulary raised 2 (0 folded, 0 exempted, 2 open); r-20261130T012232048625-plan-review-of-physics-domain-vocabulary raised 4 (0 folded, 0 exempted, 4 open); r-20261130T013047808699-plan-review-of-physics-domain-vocabulary raised 2 (0 folded, 0 exempted, 2 open); r-20261130T134054586326-plan-review-of-physics-domain-vocabulary raised 3 (0 folded, 0 exempted, 3 open); r-20261130T143101761035-plan-review-of-physics-domain-vocabulary raised 3 (0 folded, 0 exempted, 3 open); r-20261130T150103519054-plan-review-of-physics-domain-vocabulary raised 4 (0 folded, 0 exempted, 4 open); r-20261201T001922082324-plan-review-of-physics-domain-vocabulary raised 3 (0 folded, 0 exempted, 3 open); r-20261201T082846110276-plan-review-of-physics-domain-vocabulary raised 3 (0 folded, 0 exempted, 3 open).</p>
   </section>
 
-</main>
+  <section id="s1">
+    <h2>The vocabulary names only physics</h2>
+    <article class="landed-comment" data-comment-id="c-run-r-20261130T015039107080-review-of-physics-domain-vocabulary-s1-77cd972f1073">
+      <p><small>reckon-build · 2026-11-30T02:01:28.538Z</small></p>
+      <div class="r-comment-body"><p>Reviewed r-20261129T201451687241-physics-domain-vocabulary-s1 at base 5bfe8296..head 77cd972f; parsed record scores goal_fidelity 19, evidence 16, scope_discipline 17, durability 16, fit 18, reuse 20 (total 106), added_failure_count 0 with no added ids, and four non-blocking findings (mislabelled negative-control revision header; `general` description still IDS-framed; no test for the absent dataset `ids` key; residual 32-value text in docs/state review records).</p></div>
+    </article>
+    <article class="landed-comment" data-comment-id="c-run-r-20261130T022645963816-review-of-physics-domain-vocabulary-s1-7b99c5ea10f4">
+      <p><small>reckon-build · 2026-11-30T02:33:45.501Z</small></p>
+      <div class="r-comment-body"><p>Reviewed delta 77cd972..7b99c5e (commits 6b99863, 571a0e8, ec1d73d, 7b99c5e): the prior review's three findings are closed — the general domain description rewritten in both surfaces, a real no-ids-key test added at tests/catalog/test_dataset.py:1488 with a matching red mutation log, and the two corrected control-log headers; scores 19/15/19/18/19/20 for goal_fidelity/evidence/scope_discipline/durability/fit/reuse, with one non-blocking provenance mislabel on the no-ids control-log header.</p></div>
+    </article>
+    <article class="landed-comment" data-comment-id="c-run-r-20261129T201451687241-physics-domain-vocabulary-s1">
+      <p><small>reckon-build · 2026-11-30T02:26:00Z</small></p>
+      <div class="r-comment-body"><p>The vocabulary carries 30 values in both the YAML and the generated enum — plasma_state in, core_plasma_physics/plasma_measurement_diagnostics/computational_workflow out, every IDS list gone, descriptions stating the ruled scopes, the general domain described by physics rather than storage — with no added suite failures at head against base, and three committed mutation logs showing the set-pin, alias and no-ids checks each fail on a regressed copy.</p></div>
+    </article>
+    <table>
+      <thead>
+        <tr><th>Run</th><th>Node</th><th>Commits</th><th>Gate</th><th>Tests added</th><th>Worker time</th><th>Changed lines</th><th>Scope</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td><code>r-20261130T015039107080-review-of-physics-domain-vocabulary-s1-77cd972f1073</code></td>
+        <td>review-of-physics-domain-vocabulary-s1-77cd972f1073</td>
+        <td>—</td>
+        <td><strong>not-run</strong></td>
+        <td>—</td>
+        <td>9m 18s</td>
+        <td><code>—</code></td>
+        <td>unchanged</td>
+      </tr>
+      <tr>
+        <td><code>r-20261129T201451687241-physics-domain-vocabulary-s1</code></td>
+        <td>physics-domain-vocabulary-s1</td>
+        <td><code>7b99c5ea10f42609fae622d471a502320f515b60</code></td>
+        <td><strong>passed</strong></td>
+        <td>2</td>
+        <td>50m 20s</td>
+        <td><code>{&quot;added&quot;:3,&quot;files&quot;:1,&quot;removed&quot;:3}</code></td>
+        <td>unchanged</td>
+      </tr>
+      <tr>
+        <td><code>r-20261130T022645963816-review-of-physics-domain-vocabulary-s1-7b99c5ea10f4</code></td>
+        <td>review-of-physics-domain-vocabulary-s1-7b99c5ea10f4</td>
+        <td>—</td>
+        <td><strong>not-run</strong></td>
+        <td>—</td>
+        <td>5m 29s</td>
+        <td><code>—</code></td>
+        <td>unchanged</td>
+      </tr>
+      </tbody>
+    </table>
+    <article class="landed-report landed-report-unreadable" data-run-id="r-20261130T015039107080-review-of-physics-domain-vocabulary-s1-77cd972f1073">
+      <h3>review-of-physics-domain-vocabulary-s1-77cd972f1073 &mdash; no record composed</h3>
+      <p>This run landed no commits and its manifest at /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T015039107080-review-of-physics-domain-vocabulary-s1-77cd972f1073/manifest.md names no readable report path, so no section could be composed from a report. The absence is recorded here rather than left as an anchored section with no content.</p>
+    </article>
+    <article class="landed-report landed-report-unreadable" data-run-id="r-20261130T022645963816-review-of-physics-domain-vocabulary-s1-7b99c5ea10f4">
+      <h3>review-of-physics-domain-vocabulary-s1-7b99c5ea10f4 &mdash; no record composed</h3>
+      <p>This run landed no commits and its manifest at /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T022645963816-review-of-physics-domain-vocabulary-s1-7b99c5ea10f4/manifest.md names no readable report path, so no section could be composed from a report. The absence is recorded here rather than left as an anchored section with no content.</p>
+    </article>
+  </section>
+
+  <section id="s2">
+    <h2>A release candidate carries the vocabulary</h2>
+    <article class="landed-comment" data-comment-id="c-run-r-20261201T084628106043-review-of-physics-domain-vocabulary-s2-349ca921852b">
+      <p><small>reckon-build · 2026-12-01T08:55:40.601Z</small></p>
+      <div class="r-comment-body"><p>Reviewed r-20261201T021815333493-physics-domain-vocabulary-s2 at 349ca921852b against base dda8f9301465: parsed — the release candidate is verified in clean environments (candidate 0.12.0rc2, 30 values, seven strict parses; control 0.12.0rc1, 32 values including core_plasma_physics, seven refusals), the release body carries all eleven required markers, and five non-blocking findings are recorded (hardcoded checkout prefix, log revision header naming the tag target, two unasserted retired-value absences, no release-notes negative control, and a single gate command in the reviewed manifest's tests line).</p></div>
+    </article>
+    <article class="landed-comment" data-comment-id="c-run-r-20261201T021815333493-physics-domain-vocabulary-s2">
+      <p><small>reckon-build · 2026-12-01T08:45:11.034Z</small></p>
+      <div class="r-comment-body"><p>Verified v0.12.0rc2 (tag at f57e13033ac0f3968d67f774e7d8fef0e139bba1, newer than v0.12.0rc1) and republished the annotated tag account as the release body because the workflow publishes only generated notes: a clean install resolves 0.12.0rc2 outside any checkout, reports 30 domain values including plasma_state and parses all seven candidate names strictly, while the clean v0.12.0rc1 control reports 32 values including core_plasma_physics and refuses all seven.</p></div>
+    </article>
+    <article class="landed-comment" data-comment-id="c-close-s2">
+      <p><small>reckon-build · 2026-12-01T09:00:15.209218+00:00</small></p>
+      <div class="r-comment-body"><p>Landed r-20261201T021815333493-physics-domain-vocabulary-s2 on the measured suite pair; <a href="/imas-standard-names/evidence/archive/physics-domain-vocabulary-landed.html#physics-domain-vocabulary-s2">evidence</a></p></div>
+    </article>
+    <table>
+      <thead>
+        <tr><th>Run</th><th>Node</th><th>Commits</th><th>Gate</th><th>Tests added</th><th>Worker time</th><th>Changed lines</th><th>Scope</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td><code>r-20261201T021815333493-physics-domain-vocabulary-s2</code></td>
+        <td>physics-domain-vocabulary-s2</td>
+        <td><code>03411d41b36bffc98fbb7b6d6b568d56c00c983e</code><br><code>8f07ea0b8d5141642ea16d00e2d26e1601c3763d</code><br><code>ee7c54796aa797b63160168e61f36f968388682e</code><br><code>3e89de4d33fa383a881f866d6613f8f267bdd45a</code><br><code>a6ba9beb6838b13f87f088b6cfac29b34585ef52</code><br><code>5b1d89bbf21b95e1ebc33bd184110d1b7f6fa8e6</code><br><code>349ca921852bfa495865725c9d7c46a2657fb040</code></td>
+        <td><strong>passed</strong></td>
+        <td>—</td>
+        <td>15m 4s</td>
+        <td><code>{&quot;added&quot;:485,&quot;files&quot;:7,&quot;removed&quot;:0}</code></td>
+        <td>unchanged</td>
+      </tr>
+      <tr>
+        <td><code>r-20261201T084628106043-review-of-physics-domain-vocabulary-s2-349ca921852b</code></td>
+        <td>review-of-physics-domain-vocabulary-s2-349ca921852b</td>
+        <td>—</td>
+        <td><strong>not-run</strong></td>
+        <td>—</td>
+        <td>8m 41s</td>
+        <td><code>—</code></td>
+        <td>unchanged</td>
+      </tr>
+      </tbody>
+    </table>
+    <article class="landed-report landed-report-unreadable" data-run-id="r-20261201T084628106043-review-of-physics-domain-vocabulary-s2-349ca921852b">
+      <h3>review-of-physics-domain-vocabulary-s2-349ca921852b &mdash; no record composed</h3>
+      <p>This run landed no commits and its manifest at /home/ITER/mcintos/.config/reckon/crew/runs/r-20261201T084628106043-review-of-physics-domain-vocabulary-s2-349ca921852b/manifest.md names no readable report path, so no section could be composed from a report. The absence is recorded here rather than left as an anchored section with no content.</p>
+    </article>
+  </section>
+
+  <section id="s3">
+    <h2>The grammar gains the three ruled terms</h2>
+    <article class="landed-comment" data-comment-id="c-run-r-20261130T021926927226-review-of-physics-domain-vocabulary-s3-c465192bbb3d">
+      <p><small>reckon-build · 2026-11-30T02:28:53.703Z</small></p>
+      <div class="r-comment-body"><p>Reviewed c465192 against base e8cd6c1 and scored goal_fidelity 19, evidence 18, scope_discipline 16, durability 19, fit 19, reuse 20 (total 111), with 0 added failures and two non-blocking findings (the grammar-terms.log head arm pins no revision sha; the source manifest overstates standard_terms() coverage of the physical base).</p></div>
+    </article>
+    <article class="landed-comment" data-comment-id="c-run-r-20261130T013357001770-physics-domain-vocabulary-s3">
+      <p><small>reckon-build · 2026-11-30T02:19:19.339Z</small></p>
+      <div class="r-comment-body"><p>Registered effective_plasma_boundary and safety_factor_minimum_position as position loci and flux_expansion_factor as a scalar physical base, each with its ruled definition on the vocabulary entry; the six unblocked spellings now parse strictly and round-trip (6/6 at head, 0/6 at base in grammar-terms.log), the two existing spellings keep their base and locus tokens, minimum_safety_factor stays refused as a locus, and removing any one term from a copy makes the new contract test fail (3/3, EXIT=1); the whole suite adds no failure at head (2448 passed, EXIT=0) against base (2432 passed, 2 failed, both a scratch-tree artifact).</p></div>
+    </article>
+    <table>
+      <thead>
+        <tr><th>Run</th><th>Node</th><th>Commits</th><th>Gate</th><th>Tests added</th><th>Worker time</th><th>Changed lines</th><th>Scope</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td><code>r-20261130T013357001770-physics-domain-vocabulary-s3</code></td>
+        <td>physics-domain-vocabulary-s3</td>
+        <td><code>c465192bbb3dbd975ba4fdf01f61fbdaf4ff0398</code></td>
+        <td><strong>passed</strong></td>
+        <td>1</td>
+        <td>40m 20s</td>
+        <td><code>{&quot;added&quot;:9,&quot;files&quot;:1,&quot;removed&quot;:5}</code></td>
+        <td>unchanged</td>
+      </tr>
+      <tr>
+        <td><code>r-20261130T021926927226-review-of-physics-domain-vocabulary-s3-c465192bbb3d</code></td>
+        <td>review-of-physics-domain-vocabulary-s3-c465192bbb3d</td>
+        <td>—</td>
+        <td><strong>not-run</strong></td>
+        <td>—</td>
+        <td>7m 28s</td>
+        <td><code>—</code></td>
+        <td>unchanged</td>
+      </tr>
+      </tbody>
+    </table>
+    <article class="landed-report landed-report-unreadable" data-run-id="r-20261130T021926927226-review-of-physics-domain-vocabulary-s3-c465192bbb3d">
+      <h3>review-of-physics-domain-vocabulary-s3-c465192bbb3d &mdash; no record composed</h3>
+      <p>This run landed no commits and its manifest at /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T021926927226-review-of-physics-domain-vocabulary-s3-c465192bbb3d/manifest.md names no readable report path, so no section could be composed from a report. The absence is recorded here rather than left as an anchored section with no content.</p>
+    </article>
+  </section>
+
+  <section id="s4">
+    <h2>Flux expansion is three quantities: total, toroidal and poloidal</h2>
+    <article class="landed-comment" data-comment-id="c-run-r-20261130T160529407055-review-of-pdv-flux-expansion-triple-043604a5acbf">
+      <p><small>reckon-build · 2026-11-30T16:34:34.144Z</small></p>
+      <div class="r-comment-body"><p>Reviewed r-20261130T143048529974-pdv-flux-expansion-triple at base 9e7e6f1..head 043604a; parsed record scores goal_fidelity 18, evidence 16, scope_discipline 15, durability 19, fit 18, reuse 20 (total 106), added_failure_count 0 with no added ids, and two non-blocking findings (base arm actually admits four of six spellings as component projections where the fragment says two and the done_when says refuses; head suite arm revision 6003184 differs from reviewed head 043604a, docs-only delta).</p></div>
+    </article>
+    <article class="landed-comment" data-comment-id="c-run-r-20261130T143048529974-pdv-flux-expansion-triple">
+      <p><small>reckon-build · 2026-11-30T16:05:14.266Z</small></p>
+      <div class="r-comment-body"><p>Registered toroidal_flux_expansion_factor and poloidal_flux_expansion_factor as scalar physical bases and rewrote flux_expansion_factor as their product; all six target spellings parse strictly and round-trip with projection=None (base arm: both new quantities absent, the two spellings only a vector-component projection of the total; contract test red under two mutations; whole suite head 2461 passed and 0 failed vs base 2450 passed and 2 failed, the two base failures both a no-git extraction artifact).</p></div>
+    </article>
+    <table>
+      <thead>
+        <tr><th>Run</th><th>Node</th><th>Commits</th><th>Gate</th><th>Tests added</th><th>Worker time</th><th>Changed lines</th><th>Scope</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td><code>r-20261130T143048529974-pdv-flux-expansion-triple</code></td>
+        <td>pdv-flux-expansion-triple</td>
+        <td><code>043604a5acbf87ae4c4716518ebc3f764098420b</code></td>
+        <td><strong>passed</strong></td>
+        <td>9</td>
+        <td>79m 21s</td>
+        <td><code>{&quot;added&quot;:1,&quot;files&quot;:1,&quot;removed&quot;:1}</code></td>
+        <td>unchanged</td>
+      </tr>
+      <tr>
+        <td><code>r-20261130T160529407055-review-of-pdv-flux-expansion-triple-043604a5acbf</code></td>
+        <td>review-of-pdv-flux-expansion-triple-043604a5acbf</td>
+        <td>—</td>
+        <td><strong>not-run</strong></td>
+        <td>—</td>
+        <td>20m 59s</td>
+        <td><code>—</code></td>
+        <td>unchanged</td>
+      </tr>
+      </tbody>
+    </table>
+    <article class="landed-report landed-report-unreadable" data-run-id="r-20261130T160529407055-review-of-pdv-flux-expansion-triple-043604a5acbf">
+      <h3>review-of-pdv-flux-expansion-triple-043604a5acbf &mdash; no record composed</h3>
+      <p>This run landed no commits and its manifest at /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T160529407055-review-of-pdv-flux-expansion-triple-043604a5acbf/manifest.md names no readable report path, so no section could be composed from a report. The absence is recorded here rather than left as an anchored section with no content.</p>
+    </article>
+  </section>
+
+  <section id="s5">
+    <h2>A species name can say ion or neutral</h2>
+    <article class="landed-comment" data-comment-id="c-run-r-20261130T180539080908-review-of-pdv-species-charge-class-part-e4dadfb009b6">
+      <p><small>reckon-build · 2026-11-30T23:16:37.431Z</small></p>
+      <div class="r-comment-body"><p>Review of r-20261130T150111411209-pdv-species-charge-class-part at base a516b323..head e4dadfb009: scores goal_fidelity 19, evidence 16, scope_discipline 15, durability 18, fit 18, reuse 19 (total 105), added_failure_count 0 with no added ids, and three non-blocking findings (evidence arm pinned at 2cbf63d not reviewed head; hardcoded eligible-subject set excludes lithium_6 and will not track subjects.yml; one parametrized negative case is refused by the pre-existing double-subject rule).</p></div>
+    </article>
+    <article class="landed-comment" data-comment-id="c-run-r-20261130T150111411209-pdv-species-charge-class-part">
+      <p><small>reckon-build · 2026-11-30T18:05:15.667Z</small></p>
+      <div class="r-comment-body"><p>docs/evidence/fragments/physics-domain-vocabulary/pdv-species-charge-class-part.html</p></div>
+    </article>
+    <table>
+      <thead>
+        <tr><th>Run</th><th>Node</th><th>Commits</th><th>Gate</th><th>Tests added</th><th>Worker time</th><th>Changed lines</th><th>Scope</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td><code>r-20261130T150111411209-pdv-species-charge-class-part</code></td>
+        <td>pdv-species-charge-class-part</td>
+        <td><code>e4dadfb009b60b4394afdfb533534a508784a428</code></td>
+        <td><strong>passed</strong></td>
+        <td>29</td>
+        <td>175m 22s</td>
+        <td><code>{&quot;added&quot;:12,&quot;files&quot;:1,&quot;removed&quot;:0}</code></td>
+        <td>unchanged</td>
+      </tr>
+      <tr>
+        <td><code>r-20261130T180539080908-review-of-pdv-species-charge-class-part-e4dadfb009b6</code></td>
+        <td>review-of-pdv-species-charge-class-part-e4dadfb009b6</td>
+        <td>—</td>
+        <td><strong>not-run</strong></td>
+        <td>—</td>
+        <td>32m 8s</td>
+        <td><code>—</code></td>
+        <td>unchanged</td>
+      </tr>
+      </tbody>
+    </table>
+    <article class="landed-report landed-report-unreadable" data-run-id="r-20261130T180539080908-review-of-pdv-species-charge-class-part-e4dadfb009b6">
+      <h3>review-of-pdv-species-charge-class-part-e4dadfb009b6 &mdash; no record composed</h3>
+      <p>This run landed no commits and its manifest at /home/ITER/mcintos/.config/reckon/crew/runs/r-20261130T180539080908-review-of-pdv-species-charge-class-part-e4dadfb009b6/manifest.md names no readable report path, so no section could be composed from a report. The absence is recorded here rather than left as an anchored section with no content.</p>
+    </article>
+  </section>
+
+  <section id="top">
+    <h2>top</h2>
+    <article class="landed-comment" data-comment-id="c-s5-followup-eligible-set">
+      <p><small>reckon-build · 2026-11-30T23:25:00Z</small></p>
+      <div class="r-comment-body"><p>Left open at landing, non-blocking: the species that may take a charge class are a hardcoded set in <code>imas_standard_names/grammar/model.py</code> that restates the two comment-delimited groups of <code>subjects.yml</code>. It leaves out <code>lithium_6</code>, and a species added to those groups later would quietly gain no charge class. That set should be derived from the vocabulary in the next release candidate. Also noted by the review: the case <code>beryllium_tungsten_density</code> in the refusal test is refused by the double-subject rule, not the eligibility gate, and the seven-spelling log ran one commit before the reviewed head.</p></div>
+    </article>
+    <article class="landed-comment" data-comment-id="c-s5-regression-ratio-ion">
+      <p><small>reckon-build · 2026-12-02T00:05:00Z</small></p>
+      <div class="r-comment-body"><p>Regression found after release, for the next release candidate. imas-codex's test <code>test_endorsed_prompt_name_round_trips[ratio_of_ion_to_electron_density]</code> fails against <code>v0.12.0rc2</code>: the endorsed name <code>ratio_of_ion_to_electron_density</code> no longer round-trips, apparently because the species charge class reads <code>ion</code> inside a ratio. It passed at <code>v0.12.0rc1</code>. The lead approved landing imas-codex's domain change with this failure waived (2026-12-02). The fix belongs in this grammar and ships in rc3, together with deriving the eligible-species set (c-s5-followup-eligible-set).</p></div>
+    </article>
+  </section>
+
+<section data-evidence-origin="append" id="physics-domain-vocabulary-s2">
+<h2>s2 landed</h2>
+<p>Run <code>r-20261201T021815333493-physics-domain-vocabulary-s2</code> landed after the landing pass measured its suite at base and head.</p>
+</section>
+ </main>
 </body>
 </html>
