@@ -1,0 +1,60 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-02T14:22:32.000Z",
+  "dispatched_at": "2026-12-02T14:16:11Z",
+  "findings": [
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/species-charge-class-repairs.html:24",
+      "id": "wiring-1",
+      "reason": "as dispatched, \u00a72's node runs first and its eligibility gate is unsatisfiable without \u00a71's parser change, so the declared edge blocks the whole repair or forces a node to implement work outside its section.",
+      "text": "`plan-section-depends-on` declares `s1` depends-on `s2`, so \u00a72 is dispatched first, but \u00a72's second done-when states that \"the eligible set at head is ... plus ... `deuterium_tritium`, with `ion` only\" where eligibility is judged by \"`<subject>_<class>_density` parses strictly with that subject and that class as its charge class\". Verified in this worktree: adding `deuterium_tritium` to the charge-class subject set alone (a vocabulary-only \u00a72 change) leaves `deuterium_tritium_ion_density` parsed as qualifiers `[deuterium_tritium/reaction_channel, ion]` with no charge class, exactly as at `v0.12.0rc2` (review-probes.log, simulated-eligibility block). So \u00a72's gate cannot pass until \u00a71's positional rule lands, while \u00a71 is held behind \u00a72 \u2014 the two nodes are mutually gated and one of them must block.",
+      "type": "wiring",
+      "would_change": true
+    },
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/species-charge-class-repairs.html:43",
+      "id": "reasoning-1",
+      "reason": "the section's main regression guard is a differential over an enumerated population, and the cited input does not enumerate it, so the node's numbers would be unverifiable or improvised.",
+      "text": "\u00a71's third done-when makes \"the 3,149 live names in imas-codex's committed catalog reading (`docs/evidence/fragments/names-follow-the-rules/catalog-reading.json` in imas-codex), which is copied into the evidence\" the reference set, and requires every name in it to be parsed at both revisions with every differing reading listed. Opened the cited file: it carries `population.live_names: 3149` and `population.digest_sha256` plus 289 `breaks` records, a 100-row `hand_sample`, and counts \u2014 no list of the 3,149 names. The sibling evidence files in that directory are the same shape. A node given this path therefore cannot obtain the population it is told to parse, and has to either reconstruct it from imas-codex's live graph (not the cited artifact) or report counts it could not have derived.",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/species-charge-class-repairs.html:79",
+      "id": "anchors_resolve-1",
+      "reason": "the section itself declares its descope and the title says it is merged into \u00a71, so no node's work or gate changes; the stale range is a one-word tidy.",
+      "text": "the followup still instructs \"Build \u00a71\u2013\u00a73, cut the tag from main\", while \u00a73 is descoped and states it \"carries no work of its own\" (line 63); a reader following the followup is pointed at a section with nothing to build.",
+      "type": "anchors_resolve",
+      "would_change": false
+    }
+  ],
+  "plan_commit": "8cb4afa44cc214d937251a161a50d989f2655234",
+  "plan_fingerprint": "8602c6e2fde574fe80639402594efe2a498b157a0caf1982ac155520aadab8ca",
+  "plan_slug": "species-charge-class-repairs",
+  "plan_version": 5,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261202T141552084343-plan-review-of-species-charge-class-repairs",
+  "reviewed_blob_sha": "726c19157c32db3d0ab28e548a3e7f72d03603d0",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 `physics-domain-vocabulary#s5` resolves to the section that introduced the charge class (docs/plans/physics-domain-vocabulary.html:88), the cited imas-codex test id resolves (tests/standard_names/test_compose_prompt_examples_round_trip.py:110, parametrised from an endorsed example containing the ratio name), and `catalog-reading.json` exists at the cited path.",
+    "done_when": "pass \u2014 \u00a71 names a control that can fail (restoring the `v0.12.0rc2` reading in a copy makes the contract test fail), \u00a72 names two (marking a species eligible, and removing `beryllium`'s eligibility, in vocabulary copies), and \u00a74 names a clean install of `v0.12.0rc2` as the control.",
+    "evidence_paths": "pass \u2014 every gate log is named under `docs/evidence/fragments/species-charge-class-repairs/`, a committed in-repository path, and \u00a72's controls log sits in the same directory.",
+    "naming": "pass \u2014 no plan labels, stage names, ticket numbers or version tags reach source; version tags appear only inside release evidence, which is output data.",
+    "reasoning": "a finding \u2014 \u00a71's differential reference set is cited to a file that carries the population count and a digest but not the names, so the \"every name in that set\" measure cannot be reproduced from the cited artifact.",
+    "single_goal": "pass \u2014 \u00a71 carries one positional rule for the two defects it argues share one cause, \u00a72 one eligibility record, \u00a74 one release verification.",
+    "wiring": "a finding \u2014 the plan declares `s1` depends-on `s2`, but \u00a72's own done-when requires the positional rule \u00a71 delivers, so the declared order can neither release nor close \u00a72."
+  },
+  "section_digests": {
+    "_document": "17179d6b883c84f19b89f5f7157b65fe58d45b8d75a5b64376a7e1d05f460621",
+    "s1": "ebf6922b16b55b8edc515f8b135d89bddf8c859bf9a24f613db3d40f360538d7",
+    "s2": "a51890ff3c635573704c3db797020e20692cdeae209f7957eb788d61ebcef31d",
+    "s3": "d3dc4d84d2ada6bd2cfe36466ccc0e4672493e62fdcb0a60616e91ff638fcb88",
+    "s4": "7a5674c41c23476b0f95e077f2d2319e97dc268f457483f5aa5d2c3964bef001"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-02T14:22:35.584679+00:00",
+  "total": null
+}
