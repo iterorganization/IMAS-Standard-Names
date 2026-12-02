@@ -35,6 +35,16 @@
       "note": "the reference set is now the 3,149 live imas-codex names from the committed catalog reading, copied into the evidence; every name whose result changes between rc2 and head is listed, and only the ratio and the D-T ion/neutral spellings may appear",
       "reason": "",
       "when": "2026-12-02T14:15:48.570918+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "8cb4afa44cc214d937251a161a50d989f2655234",
+      "commit_basis": "edit",
+      "finding": "reasoning-1",
+      "note": "eligibility is now defined by a stated parse test (<subject>_<class>_density parses with that subject and class); the head set is rc2 plus lithium_6 (ion, neutral) and deuterium_tritium (ion only)",
+      "reason": "",
+      "when": "2026-12-02T14:15:50.311848+00:00"
     }
   ],
   "responses": {
@@ -46,6 +56,15 @@
       "note": "the reference set is now the 3,149 live imas-codex names from the committed catalog reading, copied into the evidence; every name whose result changes between rc2 and head is listed, and only the ratio and the D-T ion/neutral spellings may appear",
       "reason": "",
       "when": "2026-12-02T14:15:48.570918+00:00"
+    },
+    "reasoning-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "8cb4afa44cc214d937251a161a50d989f2655234",
+      "commit_basis": "edit",
+      "note": "eligibility is now defined by a stated parse test (<subject>_<class>_density parses with that subject and class); the head set is rc2 plus lithium_6 (ion, neutral) and deuterium_tritium (ion only)",
+      "reason": "",
+      "when": "2026-12-02T14:15:50.311848+00:00"
     }
   },
   "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/species-charge-class-repairs/r-20261202T130751085672-plan-review-of-species-charge-class-repairs.json",
