@@ -1,0 +1,74 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-02T11:54:54.922Z",
+  "dispatched_at": "2026-12-02T11:48:11Z",
+  "findings": [
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html#s3",
+      "id": "reuse_search-1",
+      "reason": "\u00a73 is an enablement of a refused spelling in the plan's account but is a repair of a silently wrong reading in fact, so its negative arm (refused at rc2) is unsatisfiable as written and a worker testing only \"parses\" would pass before touching anything.",
+      "text": "\u00a73 states that `deuterium_tritium_ion_density`, `deuterium_tritium_ion_density_at_limiter` and `toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary` \"are refused at v0.12.0rc2\", but at head (grammar byte-identical to rc2: `git diff v0.12.0rc2..HEAD -- imas_standard_names/grammar/` is empty) all three parse strictly, and the parts are the opposite of the ruling's intent \u2014 `parse_standard_name(\"deuterium_tritium_ion_density\")` gives `subject=ion`, `qualifier=(deuterium_tritium,)`, because `parser.py:666-676` routes the pair to the reaction-channel branch whenever a later token is a subject, and `ion` is one",
+      "type": "reuse_search",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html#s2",
+      "id": "reuse_search-2",
+      "reason": "the gate as written fails on correct code, and the real invariant to pin is that the pair's charge class is refused while the pair stays the subject, which is a different assertion.",
+      "text": "\u00a72's negative control asserts `deuterium_tritium_neutral_density` \"is refused at head\", but it parses at head, as `subject=neutral` with `deuterium_tritium` in the qualifier segment (`parser.py:666-676` then `model.py:691-701`), the same misread as the \u00a73 ion spellings; it gains no charge class, but the done-when's stated observation (a refusal) is false",
+      "type": "reuse_search",
+      "would_change": true
+    },
+    {
+      "anchor": "imas_standard_names/grammar/parser.py:1624-1654",
+      "id": "deep_module-1",
+      "reason": "the plan should state the shared rule (a token's role is decided by positioned neighbours, an unresolvable bare token in operand position being a subject) and group \u00a71 and \u00a73 as one repair, or the three nodes will fix the symptom in three places and each leave the others' case open.",
+      "text": "\u00a71's failure is not \"ion reads as a charge class\": it is that `_operand_is_qualifier_elision(\"ion\", \u2026)` asks `_has_unambiguous_qualifier_roles` (`parser.py:1598-1622`), which refuses any token whose registered roles number more than one, and `ion` now holds `{subject, charge_class}` (`parser.py:265-282`); the ratio therefore dies at \"binary operand 'ion' is not registered\" \u2014 the same positional question \u00a73 raises in `model.py:666-690`, where the reaction-pair branch is chosen before the charge-class branch on neighbour evidence, and which also misreads `deuterium_tritium_neutral_density`; three sections will produce three local guards over one rule",
+      "type": "deep_module",
+      "would_change": true
+    },
+    {
+      "anchor": "imas_standard_names/grammar/model.py:137-159",
+      "id": "duplicate_owner-1",
+      "reason": "\u00a72 measures equality against \"the fuel-isotope and impurity-element groups of the subject vocabulary\", a set that exists only in comment headers, so the endpoint is unmeasurable as written and the second code copy means adding a species still leaves one of two gates unaware of it.",
+      "text": "`_CHARGE_CLASS_SUBJECTS` is a hand-typed copy of the fuel and impurity groups; and the census of that one list is four sites, not one: (1) `model.py:137-159` `_CHARGE_CLASS_SUBJECTS` (19 species, omits `lithium_6`); (2) `model.py:1828-1856` `_ION_LIKE_SUBJECTS`, a second hand-typed copy of the same two prose sections of `subjects.yml`, which the plan never mentions and which `_STATE_SUBJECT_COMPAT` (model.py:1861-1864) reads \u2014 `lithium_6` is absent from it too, so the isotope the plan adds to one gate stays invisible to the other; (3) `grammar/vocabularies/charge_classes.yml:27-31` restates both groups in prose; (4) `docs/grammar-reference.md:126-130` restates them again; the owner to extend is `grammar/vocabularies/subjects.yml` together with `grammar/vocab_loaders.py:376 load_subjects`, which today flattens the file to a bare token set (`_load_flat_token_list`, vocab_loaders.py:471-487) and so cannot express a group",
+      "type": "duplicate_owner",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html#s3",
+      "id": "interface_budget-1",
+      "reason": "with all four interface counts at 0 for the week, this is the only surface the plan adds, and a reassignment of an existing spelling's meaning is the one fact an installed consumer (imas-codex, per \u00a74) must be told.",
+      "text": "the section adds surface: a charge class on a reaction-pair subject, a spelling family that did not exist, and at the same time changes what `deuterium_tritium_ion_density` means for anyone who already spells it (today: an ion subject scoped by the pair); it names what stays refused (`neutral` on the mix, a charge class on other pairs) but never states what it retires or why nothing can be retired",
+      "type": "interface_budget",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "26859797d3419d43dffc375fa185552d3a5dfa60",
+  "plan_fingerprint": "749d3f01c03517103f7621f3eb00bc8c6d947080fcea7dd38d1ff5752f9f9d75",
+  "plan_slug": "species-charge-class-repairs",
+  "plan_version": 0,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261202T114754273417-plan-review-of-species-charge-class-repairs",
+  "reviewed_blob_sha": "002f3ed20eaa05a819612697c696ce420909d7b8",
+  "rubric": "design",
+  "rubric_items": {
+    "deep_module": "a finding \u2014 \u00a71 and \u00a73 are two endpoints over one ambiguity, the role of a token given its position and its neighbours, so three nodes land three special cases in three places instead of one rule.",
+    "duplicate_owner": "a finding \u2014 hand-maintained copies of the fuel/impurity species groups exist in four places, and the plan's \"one list, the vocabulary's\" does not reach the second code copy or create the vocabulary grouping it measures against.",
+    "interface_budget": "a finding \u2014 public_definitions 0, cli_options 0, mcp_views 0, refusal_families 0; \u00a73 adds an accepted spelling family and reassigns the meaning of a spelling that already parses, without naming what it retires or why nothing can be.",
+    "reuse_search": "a finding \u2014 the plan's claim that the three fuel-mix ion spellings are \"refused at v0.12.0rc2\" is falsified by the code: at head (grammar unchanged since rc2) all three parse, with `deuterium_tritium` read as a reaction-channel qualifier and `ion` as the subject; the two mechanisms to extend exist (`_operand_is_qualifier_elision` in the parser, the reaction-pair branch in the model).",
+    "thin_wrapper": "pass \u2014 no section proposes a layer over existing machinery; the endpoint extends the existing parse path, and the brief below names the owner to extend."
+  },
+  "section_digests": {
+    "_document": "fe0e75db3028c7b93280514905928756530f762d836a34052eecaa2fb27802e2",
+    "s1": "baa951af18a8d076b4e1cfe450782befaf85d6fffe0228bec23af0d929ec254b",
+    "s2": "04b321e35dcbabd592560d1c142462adbd3dbbb93c89a05385ed7bd9caab4897",
+    "s3": "bc32a213b6e2f80a925ea5246cd73e75463c7aac8cb06138751c15d44bcd9eb0",
+    "s4": "bdaef5c0ada818079e167f54fe8c6aba8c883bc8ce15114c47c287d98f77ed91"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-02T11:55:25.649749+00:00",
+  "total": null
+}
