@@ -43,9 +43,28 @@
       "note": "\u00a72 now only records deuterium_tritium as ion-only on its vocabulary entry; the parse check for the fuel mix stays in \u00a71, after the positional rule, so \u00a72's gate no longer depends on \u00a71",
       "reason": "",
       "when": "2026-12-02T23:24:45.303424+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "a95ec96b13e2073e16f7be1beb8794b802efeca2",
+      "commit_basis": "edit",
+      "finding": "reasoning-1",
+      "note": "the 3,149 names are committed in this repository at docs/evidence/fragments/species-charge-class-repairs/imas-codex-live-names.txt with their sha256, and \u00a71 cites that file",
+      "reason": "",
+      "when": "2026-12-02T23:24:47.365172+00:00"
     }
   ],
   "responses": {
+    "reasoning-1": {
+      "action": "acted",
+      "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
+      "commit": "a95ec96b13e2073e16f7be1beb8794b802efeca2",
+      "commit_basis": "edit",
+      "note": "the 3,149 names are committed in this repository at docs/evidence/fragments/species-charge-class-repairs/imas-codex-live-names.txt with their sha256, and \u00a71 cites that file",
+      "reason": "",
+      "when": "2026-12-02T23:24:47.365172+00:00"
+    },
     "wiring-1": {
       "action": "acted",
       "by": "8e101d1f-e306-47cb-a56a-48cba5e5c742",
