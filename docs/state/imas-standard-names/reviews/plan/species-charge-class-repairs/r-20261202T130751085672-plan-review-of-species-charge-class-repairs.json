@@ -1,0 +1,52 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-02T13:29:30.636Z",
+  "dispatched_at": "2026-12-02T13:08:06Z",
+  "findings": [
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/species-charge-class-repairs.html:43",
+      "id": "done_when-1",
+      "reason": "the node must guess which entries count, and a later reader cannot reproduce the count the gate reports.",
+      "text": "s1's regression arm counts \"every example name in the grammar specification and the vocabulary files\", but no vocabulary file carries an `examples:` field (0 of 27 files) and the only vocabulary example names are YAML comment prose (`grammar/vocabularies/subjects.yml:6-9`); in `grammar/specification.yml` the `examples:` keys hold three unrelated kinds of sample \u2014 three names under `entry_schema.name.examples`, unit strings such as `m.s^-1`, and description prose \u2014 so \"the counts read and passing are equal\" has no deterministic membership and either reads nothing or fails on unit strings",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/species-charge-class-repairs.html:55",
+      "id": "reasoning-1",
+      "reason": "the node's equality check either fails on the fuel mix or omits it, and the section cannot be closed on one verdict.",
+      "text": "the bullet defines the head eligible set as the rc2 set plus `lithium_6` yet the same bullet requires `deuterium_tritium` to take `ion`; rc2 does not grant it a charge class (`deuterium_tritium_ion_density` parses with subject `ion` and a reaction-channel qualifier, and `deuterium_tritium` is absent from `_CHARGE_CLASS_SUBJECTS`, `grammar/model.py:137`), so the head set is rc2 plus two, not one, and the printed difference cannot be `{lithium_6}`; the membership predicate is also unstated, and by the obvious predicate \"the name parses\" the fuel mix is already in the rc2 set",
+      "type": "reasoning",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "6ad01630132723d55ee88bd2a0016ad4ac25f5c9",
+  "plan_fingerprint": "1bab7af0dd829329939a245a91ec6174ac674965c2787634d2611526289a46d7",
+  "plan_slug": "species-charge-class-repairs",
+  "plan_version": 3,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261202T130751085672-plan-review-of-species-charge-class-repairs",
+  "reviewed_blob_sha": "32e18a0013e3496eaa89c65282a6b51361f87859",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 `physics-domain-vocabulary#s5` resolves; the cited imas-codex test exists in `tests/standard_names/test_compose_prompt_examples_round_trip.py:110` and fails today (empty allowlist); the blocked imas-codex plan exists (extensionless hrefs resolved as `.html`).",
+    "done_when": "a finding \u2014 \u00a71's regression arm counts \"every example name in the grammar specification and the vocabulary files\", a corpus this repository does not expose as data (s1, line 43).",
+    "evidence_paths": "pass \u2014 every gate log is committed under `docs/evidence/fragments/species-charge-class-repairs/`, the durable per-plan evidence directory the tree already uses.",
+    "naming": "pass \u2014 the new log names carry no plan labels, stage names or ticket numbers, and the section prose states mechanisms rather than tracker entries.",
+    "reasoning": "a finding \u2014 \u00a72 defines the head eligible set as the rc2 set plus `lithium_6` while the same bullet requires the fuel mix to take `ion`, which rc2 does not grant (s2, line 55).",
+    "single_goal": "pass \u2014 \u00a71 delivers one positional role rule (two defects, one cause, with \u00a73 explicitly merged into it), \u00a72 one eligibility record, \u00a74 one verification.",
+    "wiring": "pass \u2014 s4's `depends-on` on s1 and s2 is complete and s1's dependency on s2 is required (the fuel mix's `ion` class is s2's record); \u00a74's \"the head that carries \u00a71, \u00a72 and \u00a73\" still names the descoped \u00a73, which is harmless because \u00a73's content now lives in \u00a71."
+  },
+  "section_digests": {
+    "_document": "17179d6b883c84f19b89f5f7157b65fe58d45b8d75a5b64376a7e1d05f460621",
+    "s1": "d72bd2295152a5a97eee49bd416cf20ae5be57cc234fb64b26d23ad5cbd527ff",
+    "s2": "5e501abce2d7f15111289fce0c0dd251f38ca8e7d224261cb430776abe095528",
+    "s3": "d3dc4d84d2ada6bd2cfe36466ccc0e4672493e62fdcb0a60616e91ff638fcb88",
+    "s4": "7a5674c41c23476b0f95e077f2d2319e97dc268f457483f5aa5d2c3964bef001"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-02T13:26:40.876428+00:00",
+  "total": null
+}
