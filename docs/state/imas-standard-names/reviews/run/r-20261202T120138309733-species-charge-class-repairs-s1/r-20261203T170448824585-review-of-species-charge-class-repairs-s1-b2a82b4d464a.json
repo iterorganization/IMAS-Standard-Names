@@ -1,0 +1,81 @@
+{
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "after_suite": {
+    "command": "PYTHONPATH=/home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120138309733-species-charge-class-repairs-s1/suite/head-tree /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q --tb=short --basetemp=/tmp/mcintos-suite-head-ilWrkS tests",
+    "completed": true,
+    "exit_status": 1,
+    "failure_count": 2,
+    "failure_ids": [
+      "tests/issues/test_gh_repo.py::test_remote_url",
+      "tests/test_repository.py::test_remote_url"
+    ],
+    "log_path": "/home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120138309733-species-charge-class-repairs-s1/suite/logs/suite-head.log",
+    "revision": "82177078272d8e50893e59e548a373373ee9fe20"
+  },
+  "baseline_suite": {
+    "command": "PYTHONPATH=/home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120138309733-species-charge-class-repairs-s1/suite/base-tree /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q --tb=short --basetemp=/tmp/mcintos-suite-base-0V5hLM tests",
+    "completed": true,
+    "exit_status": 1,
+    "failure_count": 2,
+    "failure_ids": [
+      "tests/issues/test_gh_repo.py::test_remote_url",
+      "tests/test_repository.py::test_remote_url"
+    ],
+    "log_path": "/home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120138309733-species-charge-class-repairs-s1/suite/logs/suite-base.log",
+    "revision": "675ae179865246f55a4f0e79e557cd0bab2f5706"
+  },
+  "call_sites": [
+    "imas_standard_names/catalog/dataset.py:494",
+    "imas_standard_names/catalog/dataset.py:791",
+    "imas_standard_names/grammar/context.py:533",
+    "imas_standard_names/validation/quality.py:58",
+    "imas_standard_names/validation/semantic.py:306"
+  ],
+  "completed_at": "2026-12-03T17:13:18.203Z",
+  "dispatched_at": "2026-12-03T17:05:10Z",
+  "findings": [
+    {
+      "file": "imas_standard_names/grammar/parser.py:1598",
+      "line": 1598,
+      "severity": "non-blocking",
+      "text": "The 'subject wins' branch of _standalone_operand_role is exercised only by the named spellings; a regression widening it to accept any operand token as a subject would keep all 14 contract tests green, so the done_when clause 'nothing else changes reading' is guarded by the committed 3,149-name log rather than by a test that reddens on regression."
+    }
+  ],
+  "item_verdicts": {
+    "diff": "read commit by commit from 675ae17 to b2a82b4; six commits: the parser/model repair, the pinning test, the two-arm evidence, the fragment, the fragment citation, and the log re-measurement; the later commits touch only evidence and one test assertion, with production code identical from 8217707 through b2a82b4.",
+    "done_when": "the done_when's measures are asserted: token-roles.log records ratio_of_ion_to_electron_density refused at v0.12.0rc2 and accepted at head, the three fuel-mix spellings with subject deuterium_tritium and class ion, the neutral refusal, the unchanged readings, and the 3,149-name population; I reproduced the head arm (3,103/3,149 accepted, 0 failures) and the 14-test contract gate.",
+    "goal": "the node goal is that the endorsed ratio name reads as before the charge class; imas_standard_names/grammar/parser.py:1598 restores it and imas_standard_names/grammar/model.py:211, so ratio_of_ion_to_electron_density parses strictly and round-trips.",
+    "manifest": "read; it states status complete, records the contract gate, both suite arms and the negative control, and its claims matched the committed logs I read.",
+    "write_paths": "the node declared only the evidence fragment and the figures directory; its diff additionally carries the grammar sources, grammar documents and tests the section requires, all inside the section's expected scope and none unrelated."
+  },
+  "justifications": {
+    "durability": "tests/grammar/test_token_role_position.py:40 fails when imas_standard_names/grammar/parser.py is restored to the base revision, demonstrated by the committed negative control and reproduced by me as 7 failed.",
+    "evidence": "docs/evidence/fragments/species-charge-class-repairs/token-roles.log records both arms, the 3,149-name population (3,103 accepted each, 0 differing) and a five-name control reporting exactly five differences; I re-ran the head arm and the 14-test gate and both reproduced.",
+    "fit": "imas_standard_names/grammar/model.py:211 follows the surrounding qualifier-routing idiom and adds no plan, sprint or ticket name; the new helpers are named for what they read.",
+    "goal_fidelity": "imas_standard_names/grammar/parser.py:1598 reads a standalone operand's role positionally and imas_standard_names/grammar/model.py:211 reads a reactant pair followed by a charge class as the species, delivering exactly the node goal.",
+    "reuse": "imas_standard_names/grammar/model.py:211 extends the existing reaction-channel branch and reuses _CHARGE_CLASS_VALUES and _SUBJECT_VALUES, and no prior positional-role resolver exists in imas_standard_names/grammar/.",
+    "scope_discipline": "imathe diff is confined to \u00a71's grammar sources, grammar documents, tests and evidence, though all 17 code/test paths lie outside the two narrowly declared evidence write paths."
+  },
+  "plan": "species-charge-class-repairs",
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the node goal is that the endorsed ratio name reads as before the charge class; imas_standard_names/grammar/parser.py:1598 restores it and imas_standard_names/grammar/model.py:211, so ratio_of_ion_to_electron_density parses strictly and round-trips.\nVERDICT done_when: the done_when's measures are asserted: token-roles.log records ratio_of_ion_to_electron_density refused at v0.12.0rc2 and accepted at head, the three fuel-mix spellings with subject deuterium_tritium and class ion, the neutral refusal, the unchanged readings, and the 3,149-name population; I reproduced the head arm (3,103/3,149 accepted, 0 failures) and the 14-test contract gate.\nVERDICT write_paths: the node declared only the evidence fragment and the figures directory; its diff additionally carries the grammar sources, grammar documents and tests the section requires, all inside the section's expected scope and none unrelated.\nVERDICT manifest: read; it states status complete, records the contract gate, both suite arms and the negative control, and its claims matched the committed logs I read.\nVERDICT diff: read commit by commit from 675ae17 to b2a82b4; six commits: the parser/model repair, the pinning test, the two-arm evidence, the fragment, the fragment citation, and the log re-measurement; the later commits touch only evidence and one test assertion, with production code identical from 8217707 through b2a82b4.\nCALL_SITES: imas_standard_names/catalog/dataset.py:494, imas_standard_names/catalog/dataset.py:791, imas_standard_names/grammar/context.py:533, imas_standard_names/validation/quality.py:58, imas_standard_names/validation/semantic.py:306\nSCORE goal_fidelity: 18\nJUSTIFICATION goal_fidelity: imas_standard_names/grammar/parser.py:1598 reads a standalone operand's role positionally and imas_standard_names/grammar/model.py:211 reads a reactant pair followed by a charge class as the species, delivering exactly the node goal.\nSCORE evidence: 19\nJUSTIFICATION evidence: docs/evidence/fragments/species-charge-class-repairs/token-roles.log records both arms, the 3,149-name population (3,103 accepted each, 0 differing) and a five-name control reporting exactly five differences; I re-ran the head arm and the 14-test gate and both reproduced.\nSCORE scope_discipline: 16\nJUSTIFICATION scope_discipline: imathe diff is confined to \u00a71's grammar sources, grammar documents, tests and evidence, though all 17 code/test paths lie outside the two narrowly declared evidence write paths.\nSCORE durability: 18\nJUSTIFICATION durability: tests/grammar/test_token_role_position.py:40 fails when imas_standard_names/grammar/parser.py is restored to the base revision, demonstrated by the committed negative control and reproduced by me as 7 failed.\nSCORE fit: 18\nJUSTIFICATION fit: imas_standard_names/grammar/model.py:211 follows the surrounding qualifier-routing idiom and adds no plan, sprint or ticket name; the new helpers are named for what they read.\nSCORE reuse: 18\nJUSTIFICATION reuse: imas_standard_names/grammar/model.py:211 extends the existing reaction-channel branch and reuses _CHARGE_CLASS_VALUES and _SUBJECT_VALUES, and no prior positional-role resolver exists in imas_standard_names/grammar/.\nFINDING imas_standard_names/grammar/parser.py:1598 non-blocking: The 'subject wins' branch of _standalone_operand_role is untested beyond the named spellings; a regression widening it to accept any operand token would keep all 14 contract tests green, so 'nothing else changes reading' rests on the committed log rather than a failing-on-regression test.\n",
+  "review_run_id": "r-20261203T170448824585-review-of-species-charge-class-repairs-s1-b2a82b4d464a",
+  "reviewed_base_sha": "675ae179865246f55a4f0e79e557cd0bab2f5706",
+  "reviewed_head_sha": "b2a82b4d464a78c4bb9fd2a32f527109e5f33fe9",
+  "reviewed_run_id": "r-20261202T120138309733-species-charge-class-repairs-s1",
+  "rubric": "dimensions",
+  "scores": {
+    "durability": 18,
+    "evidence": 19,
+    "fit": 18,
+    "goal_fidelity": 18,
+    "reuse": 18,
+    "scope_discipline": 16
+  },
+  "section": "\u00a71",
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-03T17:14:13.563206+00:00",
+  "total": 107
+}
