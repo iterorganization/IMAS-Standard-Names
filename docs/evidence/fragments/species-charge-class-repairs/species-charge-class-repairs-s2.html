@@ -58,6 +58,18 @@ reaction-channel qualifier, so the positional rule is the fuel mix's own
 repair.
 </p>
 
+<p id="species-charge-class-repairs-s2-suite">
+The whole suite was run in both arms from extracted trees. The base arm at
+<code>v0.12.0rc2</code> ends <code>2 failed, 2488 passed, 32 skipped, 80
+xfailed</code> and the head arm <code>2 failed, 2495 passed, 32 skipped, 80
+xfailed</code>: the same two failures in both arms
+(<code>test_gh_repo.py::test_remote_url</code> and
+<code>test_repository.py::test_remote_url</code>), which fail only because an
+archive tree carries no git remote and pass when the same two tests run in the
+real checkout. No failure is added at head, and the seven extra passing tests
+are the record's own.
+</p>
+
 <p id="species-charge-class-repairs-s2-evidence">
 The instrument that computes both sets and their difference, and its runs, are
 committed at
