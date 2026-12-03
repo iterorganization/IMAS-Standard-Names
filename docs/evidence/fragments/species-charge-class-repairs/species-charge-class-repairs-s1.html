@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="docs-project" content="imas-standard-names">
+<meta name="plan-slug" content="species-charge-class-repairs">
+<meta name="node-id" content="species-charge-class-repairs-s1">
+<title>Species charge classes: a token's role follows from its place</title>
+</head>
+<body>
+<main>
+
+<h2 id="species-charge-class-repairs-s1-summary">A token's role follows from its place</h2>
+
+<p id="species-charge-class-repairs-s1-rule">
+A species token's role is decided by where it sits in the name. A token directly
+after a species that may take a charge class is that species' charge class, so
+<code>deuterium_tritium_ion_density</code> is the fuel mix with the
+<code>ion</code> class. A token standing alone as an operand is a subject, so
+the first operand of <code>ratio_of_ion_to_electron_density</code> is the
+subject <code>ion</code> with its base <code>density</code> elided before
+<code>to</code>. A reactant pair still scopes a following product species, so
+<code>deuterium_tritium_neutron_flux</code> keeps its reaction-channel reading.
+</p>
+
+<p id="species-charge-class-repairs-s1-ratio">
+<code>ratio_of_ion_to_electron_density</code> is refused at
+<code>v0.12.0rc2</code> as <i>binary operand 'ion' is not registered</i> and is
+accepted at head. Its head decomposition is <code>binary_operator ratio_of</code>,
+<code>physical_base ion</code>, <code>secondary_base electron_density</code>, and
+it round-trips exactly. <code>ion_density</code> and <code>ion_temperature</code>
+read as the subject <code>ion</code> with <code>charge_class</code> unset in
+both arms. The operand spelling is accepted only because the elided base is
+restored from its sibling: <code>ion</code> is not a registered base, and the
+contract test asserts that.
+</p>
+
+<p id="species-charge-class-repairs-s1-fuel-mix">
+The three fuel-mix spellings change role. At head each reads as subject
+<code>deuterium_tritium</code> with <code>charge_class ion</code> and no
+reaction-channel qualifier; at <code>v0.12.0rc2</code> each reads as subject
+<code>ion</code> with the reaction-channel qualifier
+<code>deuterium_tritium</code>. <code>deuterium_tritium_neutral_density</code>
+is accepted at the base revision under that same qualifier reading and refused
+at head, because the fuel mix's record lists the ion class only.
+<code>deuterium_tritium</code> without a class
+(<code>deuterium_tritium_density</code>) reads identically in both arms:
+subject <code>deuterium_tritium</code>, no class, no qualifier.
+</p>
+
+<table id="species-charge-class-repairs-s1-readings">
+<caption>Each spelling's parts before and after the repair. A dash means the
+name is refused in that arm.</caption>
+<thead><tr><th>name</th><th>v0.12.0rc2</th><th>head</th></tr></thead>
+<tbody>
+<tr><td><code>ratio_of_ion_to_electron_density</code></td><td>—</td>
+<td>ratio_of, base ion, secondary electron_density</td></tr>
+<tr><td><code>deuterium_tritium_ion_density</code></td>
+<td>subject ion, qualifier deuterium_tritium</td>
+<td>subject deuterium_tritium, class ion</td></tr>
+<tr><td><code>deuterium_tritium_ion_density_at_limiter</code></td>
+<td>subject ion, qualifier deuterium_tritium, position limiter</td>
+<td>subject deuterium_tritium, class ion, position limiter</td></tr>
+<tr><td><code>toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary</code></td>
+<td>subject ion, qualifier deuterium_tritium, component toroidal</td>
+<td>subject deuterium_tritium, class ion, component toroidal</td></tr>
+<tr><td><code>deuterium_tritium_neutral_density</code></td>
+<td>subject neutral, qualifier deuterium_tritium</td><td>—</td></tr>
+<tr><td><code>deuterium_tritium_density</code></td>
+<td>subject deuterium_tritium</td><td>subject deuterium_tritium</td></tr>
+<tr><td><code>beryllium_ion_density</code></td>
+<td>subject beryllium, class ion</td><td>subject beryllium, class ion</td></tr>
+<tr><td><code>deuterium_neutral_density</code></td>
+<td>subject deuterium, class neutral</td>
+<td>subject deuterium, class neutral</td></tr>
+<tr><td><code>ratio_of_tritium_ion_density_to_deuterium_ion_density</code></td>
+<td>ratio_of, base tritium_ion_density, secondary deuterium_ion_density</td>
+<td>ratio_of, base tritium_ion_density, secondary deuterium_ion_density</td></tr>
+</tbody>
+</table>
+
+<p id="species-charge-class-repairs-s1-population">
+The reference set is the 3,149 live names. Each is parsed strictly and
+projected in both arms. The base arm accepts <b>3,103</b> and refuses 46; the
+head arm accepts <b>3,103</b> and refuses 46 names, and <b>no name's reading
+differs</b>. That zero is a real measurement of the
+catalogue, not an absence of effect: the affected spellings are not in this
+set, and the same instrument run over a five-name list of them reports exactly
+those five differing. The eligibility record's one new acceptance,
+<code>lithium_6_ion_density</code>, is outside this set too: it is refused at the
+base revision and accepted at head among the named checks.
+</p>
+
+<p id="species-charge-class-repairs-s1-definition">
+The definition of the fuel mix's ion class is stated where the grammar documents
+its terms: in <code>grammar/specification.yml</code>'s charge-class segment
+description, in <code>docs/grammar-reference.md</code>, and in the header of
+<code>grammar/vocabularies/charge_classes.yml</code> and the
+<code>subjects.yml</code> entry. Each says the class counts the deuterium and
+tritium ions together, every positive charge state, with neutrals excluded.
+</p>
+
+<p id="species-charge-class-repairs-s1-contract">
+A contract test pins the rule:
+<code>tests/grammar/test_token_role_position.py</code> covers the restored ratio
+operand and the three fuel-mix spellings, and
+<code>tests/grammar/test_subject_charge_class_record.py</code> no longer defers
+the fuel mix, so the record over every subject includes it. Restoring the
+pre-repair reading in a copy of the head tree (the two grammar source files
+taken from the base revision) makes seven of those tests fail; that run is
+committed beside the passing one.
+</p>
+
+<p id="species-charge-class-repairs-s1-suite">
+The whole suite was run in both arms from extracted trees, as one job on a
+compute partition. The base arm at <code>675ae17</code>, the revision the repair
+starts from, ends <code>2 failed, 2495 passed, 32 skipped, 80 xfailed, 8
+warnings in 878.24s (0:14:38)</code>; the head arm at <code>8217707</code> ends
+<code>2 failed, 2502 passed, 32 skipped, 80 xfailed, 8 warnings in 899.34s
+(0:14:59)</code>. The same two tests fail in both arms,
+<code>test_gh_repo.py::test_remote_url</code> and
+<code>test_repository.py::test_remote_url</code>, with a
+<code>NotADirectoryError</code> because an extracted tree carries no
+<code>.git</code>; no other test fails. Head adds no failure, and its seven
+extra passing tests are this node's own contract tests. The two logs are
+committed beside this fragment.
+</p>
+
+<p id="species-charge-class-repairs-s1-evidence">
+The two-arm instrument and its runs are committed under
+<code>docs/evidence/fragments/species-charge-class-repairs/</code>:
+<code>token-roles.py</code>, its expectations and the 3,149-name reference list,
+<code>token-roles.log</code> (both arms, the population comparison and the
+five-name control comparison in one log) and
+<code>token-roles-negative-control.log</code>. Each log names the revision, the
+tree, the imported module and the command, and ends with a bare
+<code>EXIT=</code> line.
+</p>
+
+</main>
+</body>
+</html>
