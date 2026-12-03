@@ -21,6 +21,7 @@ from pydantic import (
     model_validator,
 )
 
+from imas_standard_names.grammar import vocab_loaders
 from imas_standard_names.grammar.constants import (
     BINARY_OPERATOR_CONNECTORS,
     EXCLUSIVE_SEGMENT_PAIRS,
@@ -128,34 +129,11 @@ _AGGREGATION_VALUES: frozenset[str] = frozenset(a.value for a in Aggregation)
 _POPULATION_VALUES: frozenset[str] = frozenset(p.value for p in Population)
 _STATE_VALUES: frozenset[str] = frozenset(s.value for s in State)
 _CHARGE_CLASS_VALUES: frozenset[str] = frozenset(c.value for c in ChargeClass)
-# Species subjects that admit a charge class. Every fusion-fuel isotope and
-# impurity element states, when named, whether the quantity counts the ions or
-# the neutrals; hydrogenic (the hydrogen isotopes taken together) gains both.
-# Reaction pairs (deuterium_tritium, …), subjects already of one charge class
-# (alpha_particle, ion, neutral, electron, neutron) and non-species entities
-# gain neither.
-_CHARGE_CLASS_SUBJECTS: frozenset[str] = frozenset(
-    {
-        "hydrogen",
-        "hydrogenic",
-        "deuterium",
-        "tritium",
-        "helium",
-        "helium_3",
-        "helium_4",
-        "carbon",
-        "nitrogen",
-        "neon",
-        "argon",
-        "boron",
-        "beryllium",
-        "tungsten",
-        "iron",
-        "lithium",
-        "oxygen",
-        "krypton",
-        "xenon",
-    }
+# Which charge classes each subject admits is recorded on the subject's own
+# vocabulary entry (subjects.yml). This mapping is that record, not a copy of
+# it: adding a species is a vocabulary edit, with no grammar code change.
+_SUBJECT_CHARGE_CLASSES: Mapping[str, frozenset[str]] = (
+    vocab_loaders.load_subject_charge_classes()
 )
 _ORBIT_VALUES: frozenset[str] = frozenset(o.value for o in Orbit)
 _SECTION_PLANE_VALUES: frozenset[str] = frozenset(p.value for p in SectionPlane)
@@ -1406,13 +1384,13 @@ class StandardName(BaseModel):
                 "subject — it states whether a species is counted as ions or "
                 "neutrals (e.g. beryllium_ion_density)"
             )
-        if subject_tok not in _CHARGE_CLASS_SUBJECTS:
+        admitted = _SUBJECT_CHARGE_CLASSES.get(subject_tok, frozenset())
+        if self.charge_class.value not in admitted:
+            allowed = ", ".join(sorted(admitted)) or "none"
             raise ValueError(
                 f"charge class '{self.charge_class.value}' is not valid on "
-                f"subject '{subject_tok}': it applies to fusion-fuel, "
-                "hydrogenic and impurity-element species only (not to "
-                "reaction pairs, singly-classed subjects such as "
-                "alpha_particle/ion/neutral/electron, or non-species entities)"
+                f"subject '{subject_tok}': the subject vocabulary records "
+                f"that it admits {allowed}"
             )
         return self
 
@@ -1820,40 +1798,11 @@ def _flux_surface_reduction_vocab() -> tuple[frozenset[str], frozenset[str]]:
     return ops, flagged
 
 
-# Species that carry a charge (ionization) state: the bare ion tokens plus
-# every element/isotope species (an element resolved by charge state is the
-# impurity-transport customer — argon_charge_state_density, …). Sourced from
-# the "Fusion fuel + isotopes" and "Impurity elements" sections of
-# subjects.yml; the state-vocab-disjoint test guards these stay valid subjects.
-_ION_LIKE_SUBJECTS: frozenset[str] = frozenset(
-    {
-        "ion",
-        "impurity_ion",
-        "ion_species",
-        "impurity_species",
-        # elements + isotopes
-        "hydrogen",
-        "hydrogenic",
-        "deuterium",
-        "tritium",
-        "helium",
-        "helium_3",
-        "helium_4",
-        "alpha_particle",
-        "carbon",
-        "nitrogen",
-        "neon",
-        "argon",
-        "boron",
-        "beryllium",
-        "tungsten",
-        "iron",
-        "lithium",
-        "oxygen",
-        "krypton",
-        "xenon",
-    }
-)
+# Species that carry a charge (ionisation) state: the bare ion tokens, the
+# elements and isotopes that admit the ion charge class (an element resolved by
+# charge state is the impurity-transport customer — argon_charge_state_density,
+# …), and alpha_particle. Read from each subject's vocabulary record.
+_ION_LIKE_SUBJECTS: frozenset[str] = vocab_loaders.load_ion_like_subjects()
 _NEUTRAL_LIKE_SUBJECTS: frozenset[str] = frozenset({"neutral", "neutral_species"})
 # Which subjects each state token may resolve. internal_state also permits
 # ion-like subjects (molecular ions carry internal states — a future-legal

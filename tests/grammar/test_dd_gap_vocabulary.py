@@ -696,6 +696,9 @@ def test_token_keeps_its_source_definition(
                 entry.get("inherently_dimensional", False)
                 == case.inherently_dimensional
             )
+    elif case.filename == "subjects.yml":
+        # A subject entry keeps its definition on the entry itself.
+        assert data[case.token]["definition"] == case.definition
     else:
         assert data[case.token][case.token] == case.definition
 

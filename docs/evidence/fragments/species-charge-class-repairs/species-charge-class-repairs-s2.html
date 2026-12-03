@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="docs-project" content="imas-standard-names">
+<meta name="plan-slug" content="species-charge-class-repairs">
+<meta name="node-id" content="species-charge-class-repairs-s2">
+<title>Species charge classes: eligibility is a vocabulary record</title>
+</head>
+<body>
+<main>
+
+<h2 id="species-charge-class-repairs-s2-summary">Eligibility is data on the subject entry</h2>
+
+<p id="species-charge-class-repairs-s2-record">
+Each entry in <code>subjects.yml</code> now states, in a <code>charge_classes</code>
+field, which charge classes may follow that subject; an empty list means the
+subject has no charge-class variant, and an optional <code>note</code> says why
+where that is not obvious. A subject that denotes ions but takes no class (the
+bare <code>ion</code> tokens and <code>alpha_particle</code>) carries
+<code>ion_like: true</code> instead. The parser's charge-class gate
+(<code>_SUBJECT_CHARGE_CLASSES</code>), the ion-like set the state gate reads
+(<code>_ION_LIKE_SUBJECTS</code>), the segment descriptions in
+<code>specification.yml</code> and <code>charge_classes.yml</code>, the grammar
+reference and the vocabulary guide all read this one record; none keeps its own
+list. <code>alpha_particle</code> records no class and its entry states that it
+is a fully ionised helium nucleus with no neutral form.
+</p>
+
+<p id="species-charge-class-repairs-s2-measure">
+Eligibility is measured by spelling <code>&lt;subject&gt;_&lt;class&gt;_density</code>
+and requiring a strict parse whose decomposition is that subject and that class,
+with an exact round-trip. Over every subject in the vocabulary, the base arm at
+<code>v0.12.0rc2</code> accepts <b>38</b> subject/class pairs and the head arm
+<b>40</b>; the difference is <code>lithium_6</code> with <code>ion</code> and
+<code>neutral</code>, and nothing is removed. At head
+<code>lithium_6_ion_density</code> parses strictly, decomposes as
+<code>lithium_6</code> plus the <code>ion</code> class and round-trips, while it
+is refused at the base revision. <code>alpha_particle_ion_density</code> and
+<code>electron_ion_density</code> are refused at head.
+</p>
+
+<p id="species-charge-class-repairs-s2-controls">
+Two control copies of the head tree each carry one vocabulary edit and nothing
+else. Giving <code>ammonia</code> the <code>ion</code> class makes
+<code>ammonia_ion_density</code> parse and makes
+<code>ammonia_charge_state_density</code> parse as an ion-like subject, while
+<code>ammonia_neutral_density</code> stays refused; the rest of the eligible set
+is unchanged. Emptying <code>beryllium</code>'s class list makes its ion,
+neutral and charge-state names refused while the bare
+<code>beryllium_density</code> still parses.
+</p>
+
+<p id="species-charge-class-repairs-s2-deferral">
+<code>deuterium_tritium</code> records the <code>ion</code> class only. No parse
+can show it at this head: a following subject token still reads the pair as a
+reaction-channel qualifier, so the positional rule is the fuel mix's own
+repair.
+</p>
+
+<p id="species-charge-class-repairs-s2-suite">
+The whole suite was run in both arms from extracted trees. The base arm at
+<code>v0.12.0rc2</code>
+(<code>f57e13033ac0f3968d67f774e7d8fef0e139bba1</code>) ends
+<code>2 failed, 2488 passed, 32 skipped, 80 xfailed, 8 warnings in 1158.61s
+(0:19:18)</code> and the head arm at
+<code>2303b8efe3252e6a93cc6edd6a465ff8da2f3939</code> ends
+<code>2 failed, 2495 passed, 32 skipped, 80 xfailed, 8 warnings in 1156.75s
+(0:19:16)</code>: the same two failures in both arms
+(<code>test_gh_repo.py::test_remote_url</code> and
+<code>test_repository.py::test_remote_url</code>), which fail only because an
+archive tree carries no git remote and pass when the same two tests run in the
+real checkout. No failure is added at head, and the seven extra passing tests
+are the record's own.
+</p>
+
+<p id="species-charge-class-repairs-s2-evidence">
+The instrument that computes both sets and their difference, and its runs, are
+committed at
+<code>docs/evidence/fragments/species-charge-class-repairs/eligible-species.py</code>,
+<code>eligible-species.log</code> and <code>eligible-species-controls.log</code>.
+Each log names the revision, the scratch tree and the imported module, and ends
+with a bare <code>EXIT=</code> line. The new record test is itself controlled:
+<code>test_subject_charge_class_record-negative-control.log</code> shows two of
+its checks failing when one subject's entry claims a class the grammar cannot
+read.
+</p>
+
+</main>
+</body>
+</html>

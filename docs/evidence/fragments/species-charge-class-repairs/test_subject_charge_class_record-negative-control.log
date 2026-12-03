@@ -1,0 +1,36 @@
+# negative control for tests/grammar/test_subject_charge_class_record.py
+# revision: a0de9b11d5c3cff64797f97ca72761ddd1c90b06
+# mutation: alpha_particle.charge_classes [] -> [ion] in a copy of the head tree, no other change
+# tree: /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/nc-s2-E6pn/tree
+# module: /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/nc-s2-E6pn/tree/imas_standard_names/__init__.py
+# cwd: /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/nc-s2-E6pn/tree
+# command: cd /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/nc-s2-E6pn/tree && PYTHONPATH=/tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/nc-s2-E6pn/tree /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q tests/grammar/test_subject_charge_class_record.py
+....FF.                                                                  [100%]
+=================================== FAILURES ===================================
+____________ test_alpha_particle_takes_no_charge_class_and_says_why ____________
+
+    def test_alpha_particle_takes_no_charge_class_and_says_why() -> None:
+        entries = load_subject_entries()
+>       assert entries["alpha_particle"].charge_classes == []
+E       AssertionError: assert ['ion'] == []
+E         
+E         Left contains one more item: 'ion'
+E         Use -v to get more diff
+
+tests/grammar/test_subject_charge_class_record.py:92: AssertionError
+_ test_singly_classed_subjects_refuse_a_charge_class[alpha_particle_ion_density] _
+
+name = 'alpha_particle_ion_density'
+
+    @pytest.mark.parametrize("name", ["alpha_particle_ion_density", "electron_ion_density"])
+    def test_singly_classed_subjects_refuse_a_charge_class(name: str) -> None:
+>       with pytest.raises(ParseError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ParseError
+
+tests/grammar/test_subject_charge_class_record.py:98: Failed
+=========================== short test summary info ============================
+FAILED tests/grammar/test_subject_charge_class_record.py::test_alpha_particle_takes_no_charge_class_and_says_why
+FAILED tests/grammar/test_subject_charge_class_record.py::test_singly_classed_subjects_refuse_a_charge_class[alpha_particle_ion_density]
+2 failed, 5 passed in 0.37s
+EXIT=1

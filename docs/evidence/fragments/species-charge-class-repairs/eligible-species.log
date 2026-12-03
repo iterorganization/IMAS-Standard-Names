@@ -1,0 +1,151 @@
+# eligible-species measurement
+# head revision: 9201f2979f58cc4d4566485dfb37f33ed081e3c2
+# base revision: v0.12.0rc2 f57e13033ac0f3968d67f774e7d8fef0e139bba1
+# instrument: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s2/docs/evidence/fragments/species-charge-class-repairs/eligible-species.py
+# command (base): PYTHONPATH=<base-tree> python eligible-species.py --arm base --revision v0.12.0rc2 --tree <base-tree> --expect-refuse lithium_6_ion_density --expect-refuse lithium_6_neutral_density
+# command (head): PYTHONPATH=<head-tree> python eligible-species.py --arm head --revision 9201f2979f58cc4d4566485dfb37f33ed081e3c2 --tree <head-tree> --expect-parse lithium_6_ion_density:lithium_6:ion --expect-parse lithium_6_neutral_density:lithium_6:neutral --expect-refuse alpha_particle_ion_density --expect-refuse electron_ion_density --dump-record alpha_particle --dump-record deuterium_tritium --dump-record lithium_6
+#
+# CENSUS — every place in the grammar and its documentation that decides or
+# describes charge-class eligibility, or treats a species as ion-like. Each was
+# opened at this revision; at head each reads the subject record instead of a list.
+#
+#   subjects.yml                       the record: each entry states charge_classes (DECIDES)
+#   grammar/model.py                   _SUBJECT_CHARGE_CLASSES = load_subject_charge_classes();
+#                                      _check_charge_class_requires_eligible_subject reads it (DECIDES)
+#   grammar/model.py                   _ION_LIKE_SUBJECTS = load_ion_like_subjects();
+#                                      _STATE_SUBJECT_COMPAT reads it (TREATS AS ION-LIKE)
+#   vocabularies/charge_classes.yml    header points to the record (DESCRIBES)
+#   grammar/specification.yml          charge_class segment description points to the record (DESCRIBES)
+#   docs/grammar-reference.md          "Charge classes" section points to the record (DESCRIBES)
+#   AGENTS.md                          vocabulary table names the charge_classes field (DESCRIBES HOW TO ADD)
+#   _NEUTRAL_LIKE_SUBJECTS is NOT in the census: it names subjects that are neutral by
+#   definition and decides no charge-class eligibility.
+#
+# source scan receipts (counts; expected values stated):
+#   _CHARGE_CLASS_SUBJECTS occurrences under imas_standard_names/: 0 (expected 0)
+#   _ION_LIKE_SUBJECTS assignments from the record: 1 (expected 1)
+#   old enumerated-groups sentence in specification.yml: 0 (expected 0)
+#   group enumerations in charge_classes.yml (fusion-fuel/impurity-element): 0 (expected 0)
+#   old enumerated-groups sentence in grammar-reference.md: 0 (expected 0)
+#
+## arm base
+# revision: v0.12.0rc2
+# tree: /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/base
+# module: /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/base/imas_standard_names/__init__.py
+# cwd: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s2
+# command: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s2/docs/evidence/fragments/species-charge-class-repairs/eligible-species.py --arm base --revision v0.12.0rc2 --tree /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/base --expect-refuse lithium_6_ion_density --expect-refuse lithium_6_neutral_density
+# subjects: 58
+# charge classes: ['ion', 'neutral']
+ELIGIBLE_SET_JSON: ["argon:ion", "argon:neutral", "beryllium:ion", "beryllium:neutral", "boron:ion", "boron:neutral", "carbon:ion", "carbon:neutral", "deuterium:ion", "deuterium:neutral", "helium:ion", "helium:neutral", "helium_3:ion", "helium_3:neutral", "helium_4:ion", "helium_4:neutral", "hydrogen:ion", "hydrogen:neutral", "hydrogenic:ion", "hydrogenic:neutral", "iron:ion", "iron:neutral", "krypton:ion", "krypton:neutral", "lithium:ion", "lithium:neutral", "neon:ion", "neon:neutral", "nitrogen:ion", "nitrogen:neutral", "oxygen:ion", "oxygen:neutral", "tritium:ion", "tritium:neutral", "tungsten:ion", "tungsten:neutral", "xenon:ion", "xenon:neutral"]
+ELIGIBLE_SET:
+  argon:ion
+  argon:neutral
+  beryllium:ion
+  beryllium:neutral
+  boron:ion
+  boron:neutral
+  carbon:ion
+  carbon:neutral
+  deuterium:ion
+  deuterium:neutral
+  helium:ion
+  helium:neutral
+  helium_3:ion
+  helium_3:neutral
+  helium_4:ion
+  helium_4:neutral
+  hydrogen:ion
+  hydrogen:neutral
+  hydrogenic:ion
+  hydrogenic:neutral
+  iron:ion
+  iron:neutral
+  krypton:ion
+  krypton:neutral
+  lithium:ion
+  lithium:neutral
+  neon:ion
+  neon:neutral
+  nitrogen:ion
+  nitrogen:neutral
+  oxygen:ion
+  oxygen:neutral
+  tritium:ion
+  tritium:neutral
+  tungsten:ion
+  tungsten:neutral
+  xenon:ion
+  xenon:neutral
+# eligible pairs: 38
+# per-subject record: unavailable (ImportError: cannot import name 'load_subject_entries' from 'imas_standard_names.grammar.vocab_loaders' (/tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/base/imas_standard_names/grammar/vocab_loaders.py))
+PROBE lithium_6_ion_density: refused (ParseError)
+PROBE lithium_6_neutral_density: refused (ParseError)
+ALL EXPECTATIONS MET
+
+## arm head
+# revision: 9201f2979f58cc4d4566485dfb37f33ed081e3c2
+# tree: /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/head
+# module: /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/head/imas_standard_names/__init__.py
+# cwd: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s2
+# command: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s2/docs/evidence/fragments/species-charge-class-repairs/eligible-species.py --arm head --revision 9201f2979f58cc4d4566485dfb37f33ed081e3c2 --tree /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/head --expect-parse lithium_6_ion_density:lithium_6:ion --expect-parse lithium_6_neutral_density:lithium_6:neutral --expect-refuse alpha_particle_ion_density --expect-refuse electron_ion_density --dump-record alpha_particle --dump-record deuterium_tritium --dump-record lithium_6
+# subjects: 58
+# charge classes: ['ion', 'neutral']
+ELIGIBLE_SET_JSON: ["argon:ion", "argon:neutral", "beryllium:ion", "beryllium:neutral", "boron:ion", "boron:neutral", "carbon:ion", "carbon:neutral", "deuterium:ion", "deuterium:neutral", "helium:ion", "helium:neutral", "helium_3:ion", "helium_3:neutral", "helium_4:ion", "helium_4:neutral", "hydrogen:ion", "hydrogen:neutral", "hydrogenic:ion", "hydrogenic:neutral", "iron:ion", "iron:neutral", "krypton:ion", "krypton:neutral", "lithium:ion", "lithium:neutral", "lithium_6:ion", "lithium_6:neutral", "neon:ion", "neon:neutral", "nitrogen:ion", "nitrogen:neutral", "oxygen:ion", "oxygen:neutral", "tritium:ion", "tritium:neutral", "tungsten:ion", "tungsten:neutral", "xenon:ion", "xenon:neutral"]
+ELIGIBLE_SET:
+  argon:ion
+  argon:neutral
+  beryllium:ion
+  beryllium:neutral
+  boron:ion
+  boron:neutral
+  carbon:ion
+  carbon:neutral
+  deuterium:ion
+  deuterium:neutral
+  helium:ion
+  helium:neutral
+  helium_3:ion
+  helium_3:neutral
+  helium_4:ion
+  helium_4:neutral
+  hydrogen:ion
+  hydrogen:neutral
+  hydrogenic:ion
+  hydrogenic:neutral
+  iron:ion
+  iron:neutral
+  krypton:ion
+  krypton:neutral
+  lithium:ion
+  lithium:neutral
+  lithium_6:ion
+  lithium_6:neutral
+  neon:ion
+  neon:neutral
+  nitrogen:ion
+  nitrogen:neutral
+  oxygen:ion
+  oxygen:neutral
+  tritium:ion
+  tritium:neutral
+  tungsten:ion
+  tungsten:neutral
+  xenon:ion
+  xenon:neutral
+# eligible pairs: 40
+# per-subject record: 58 entries
+RECORD alpha_particle: charge_classes=[] ion_like=True note='A fully ionised helium nucleus: it is already an ion, and it has no neutral form, so a charge class after it would say nothing beyond the subject.'
+RECORD deuterium_tritium: charge_classes=['ion'] ion_like=False note=''
+RECORD lithium_6: charge_classes=['ion', 'neutral'] ion_like=False note=''
+PROBE lithium_6_ion_density: parsed subject=lithium_6 charge_class=ion round_trips=True
+PROBE lithium_6_neutral_density: parsed subject=lithium_6 charge_class=neutral round_trips=True
+PROBE alpha_particle_ion_density: refused (ParseError)
+PROBE electron_ion_density: refused (ParseError)
+ALL EXPECTATIONS MET
+
+## difference (head - base)
+# base pairs: 38   head pairs: 40
+ADDED: ['lithium_6:ion', 'lithium_6:neutral']
+REMOVED: []
+DIFFERENCE EXPECTATIONS MET
+EXIT=0

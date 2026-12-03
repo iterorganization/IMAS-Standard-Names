@@ -378,6 +378,74 @@ def load_subjects() -> frozenset[str]:
     return _load_flat_token_list("subjects.yml", "subjects")
 
 
+SubjectChargeClass = typing.Literal["ion", "neutral"]
+
+
+class SubjectEntry(BaseModel, extra="forbid"):
+    """One subject's vocabulary record.
+
+    ``charge_classes`` lists the charge-class tokens admitted after this
+    subject; an empty list means the subject has no charge-class variant.
+    ``ion_like`` marks a subject that denotes ions (or whose ionisation state
+    may be resolved) although it takes no charge class.
+    """
+
+    charge_classes: list[SubjectChargeClass]
+    ion_like: bool = False
+    note: str | None = None
+    definition: str | None = None
+
+
+def load_subject_entries() -> dict[str, SubjectEntry]:
+    """Load and validate the per-subject records in ``subjects.yml``.
+
+    This record decides charge-class eligibility. Every subject token maps to
+    an entry that states the charge classes it may take; a recorded class must
+    exist in ``charge_classes.yml``.
+    """
+    data = _load_yaml("subjects.yml")
+    if not isinstance(data, dict):
+        raise ValueError("subjects.yml must map each subject token to its record")
+    entries = {
+        str(token): SubjectEntry.model_validate(raw or {})
+        for token, raw in data.items()
+    }
+    known = load_charge_classes()
+    unknown = {
+        charge_class
+        for entry in entries.values()
+        for charge_class in entry.charge_classes
+        if charge_class not in known
+    }
+    if unknown:
+        raise ValueError(
+            "subjects.yml records charge classes absent from "
+            f"charge_classes.yml: {sorted(unknown)}"
+        )
+    return entries
+
+
+def load_subject_charge_classes() -> dict[str, frozenset[str]]:
+    """Map each subject token to the charge classes its record admits."""
+    return {
+        token: frozenset(entry.charge_classes)
+        for token, entry in load_subject_entries().items()
+    }
+
+
+def load_ion_like_subjects() -> frozenset[str]:
+    """Subjects whose ionisation state may be resolved.
+
+    A subject is ion-like when its record admits the ion charge class, or when
+    it is itself an ion and says so with ``ion_like``.
+    """
+    return frozenset(
+        token
+        for token, entry in load_subject_entries().items()
+        if "ion" in entry.charge_classes or entry.ion_like
+    )
+
+
 def load_components() -> frozenset[str]:
     """Load component tokens from ``components.yml``."""
     return _load_flat_token_list("components.yml", "components")

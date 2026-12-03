@@ -121,12 +121,12 @@ the subject stays the species, so the two charge-class variants of one species
 group together. The bare species subject remains parseable (`beryllium_density`
 states no charge class).
 
-It applies to the fusion-fuel and hydrogenic subjects (`hydrogen`, `hydrogenic`,
-`deuterium`, `tritium`, `helium`, `helium_3`, `helium_4`) and the
-impurity-element subjects (`carbon`, `nitrogen`, `neon`, `argon`, `boron`,
-`beryllium`, `tungsten`, `iron`, `lithium`, `oxygen`, `krypton`, `xenon`).
-Reaction pairs, subjects already of one charge class (`alpha_particle`, `ion`,
-`neutral`, `electron`), and non-species entities gain neither.
+Which subjects may take a charge class, and which of the two, is recorded on
+each subject's own entry in the subject vocabulary (its `charge_classes`
+field). A name may carry only a class its subject records; a subject that
+records none has no charge-class variant. An entry also states why it takes no
+class where that is not obvious. The fuel mix `deuterium_tritium` records the
+`ion` class only.
 
 {{ grammar_vocabulary_table('charge_classes') }}
 
