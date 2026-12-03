@@ -1,0 +1,52 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-03T11:00:27.329Z",
+  "dispatched_at": "2026-12-03T10:56:59Z",
+  "findings": [
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html:42",
+      "id": "done_when-1",
+      "reason": "the done-when names an endpoint its own mechanism cannot reach, so a worker must either invent a retirement the section forbids or fail the gate.",
+      "text": "the new control asserts `deuterium_tritium_charge_state_density` and `deuterium_tritium_internal_state_density` \"are refused at head, as they are at v0.12.0rc2\", yet at the section's base they both parse strictly (subject `deuterium_tritium`, state `charge_state`/`internal_state`, base `density`) and the section's rule \u2014 plus its explicit \"Nothing else is retired\" \u2014 never moves those state-segment readings to refused; a node would report a red control with no rule to satisfy it",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "docs/plans/species-charge-class-repairs.html:42",
+      "id": "reasoning-1",
+      "reason": "the control would forbid a name the vocabulary semantics endorse, sending the node to a wrong endpoint.",
+      "text": "refusing `deuterium_tritium_charge_state_density` contradicts `grammar/vocabularies/states.yml:8-10` (`charge_state` is the ionization state of an ion, valid on ion-like subjects only) and s1's own ruling that the fuel mix takes the `ion` class, which makes the fuel mix ion-like and the charge-state spelling meaningful \u2014 the section argues past its own vocabulary",
+      "type": "reasoning",
+      "would_change": true
+    }
+  ],
+  "plan_commit": "ac7f5a6cc46bb8d6349478d66652707dde6c1c65",
+  "plan_fingerprint": "687c892ad121623a366f8fc6b32adf139ce3ba7be5cd81f77394cc2c911abf0a",
+  "plan_slug": "species-charge-class-repairs",
+  "plan_version": 12,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261203T104835561505-plan-review-of-species-charge-class-repairs",
+  "reviewed_blob_sha": "332d4d915fcd5ee8dedbc0f71740da747b9a0b99",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 the cited evidence fragment `docs/evidence/fragments/species-charge-class-repairs/imas-codex-live-names.txt` exists with the stated sha256 and 3,149 lines, and the cited section references resolve.",
+    "done_when": "a finding \u2014 the added control in s1 requires `deuterium_tritium_charge_state_density` and `deuterium_tritium_internal_state_density` to be refused at the fixed head, but the section's stated rule retires only the reaction-pair qualifier reading and says \"Nothing else is retired\", so that control is not produced by the mechanism the section declares.",
+    "evidence_paths": "pass \u2014 the gate logs are named under `docs/evidence/fragments/species-charge-class-repairs/`, a committed path, not a scratchpad or node-local temporary directory.",
+    "naming": "pass \u2014 the section introduces no plan labels, stage names, ticket numbers or version tags into a symbol or comment.",
+    "reasoning": "a finding \u2014 the added refusal of `deuterium_tritium_charge_state_density` contradicts the vocabulary's own definition of `charge_state` (\"ionization (charge) state of an ion; valid on ion-like subjects only\") and the section's ruling that the fuel mix takes the `ion` class, so the endpoint is not reachable by the stated rule and is semantically wrong for that spelling.",
+    "single_goal": "pass \u2014 s1 carries one goal (a token's role follows from its position), and the fuel-mix spellings are re-read by that same rule rather than a second deliverable.",
+    "wiring": "pass \u2014 s1 depends-on s2 (landed and `done`), s4 depends-on s1 and s2, and no declared relationship points at a node that does not exist."
+  },
+  "section_digests": {
+    "_document": "17179d6b883c84f19b89f5f7157b65fe58d45b8d75a5b64376a7e1d05f460621",
+    "s1": "eae8b02cb421ac384d527c158e9e64deab103bab3aef1535d9fcc1097d317751",
+    "s2": "6911e2991863c66fd53f92b20c8a080d431c63e911613f28ad480696b99cbeff",
+    "s3": "d3dc4d84d2ada6bd2cfe36466ccc0e4672493e62fdcb0a60616e91ff638fcb88",
+    "s4": "7a5674c41c23476b0f95e077f2d2319e97dc268f457483f5aa5d2c3964bef001"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-03T11:00:32.144930+00:00",
+  "total": null
+}
