@@ -1,0 +1,121 @@
+# revision: 8217707
+# tree: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120138309733-species-charge-class-repairs-s1/suite/head-tree
+# module: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120138309733-species-charge-class-repairs-s1/suite/head-tree/imas_standard_names/__init__.py
+# cwd: /home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120138309733-species-charge-class-repairs-s1/suite/head-tree
+# command: PYTHONPATH=/home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120138309733-species-charge-class-repairs-s1/suite/head-tree /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q --tb=short --basetemp=/tmp/mcintos-suite-head-ilWrkS tests
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+ssss.................................................................... [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+.............s.s..............sss....s.ss.........ss..s..s......s.s..... [ 63%]
+.........sss....s.ss.........ss..s..s........ssss....................... [ 66%]
+.................F...................................................... [ 68%]
+........................................................................ [ 71%]
+.............................x................................xxxxxxxxxx [ 74%]
+xxxxxxxxx............................................................... [ 77%]
+..........................................................x.xxx.x....... [ 79%]
+.........................x...x.x........................................ [ 82%]
+......................................................x................. [ 85%]
+.............F............................................x..x.......... [ 88%]
+.........................................................xxxx.x.....xxx. [ 90%]
+.xxxxxxxxxx.x...xxxx.xxxxxx.....xx.xx..xx.xxxxxxxx.x.................... [ 93%]
+......................................................x..x..x........... [ 96%]
+xx...................................................................... [ 99%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+_______________________________ test_remote_url ________________________________
+imas_standard_names/issues/gh_repo.py:37: in _remote_url
+    subprocess.check_output(
+/home/ITER/mcintos/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/lib/python3.13/subprocess.py:472: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+/home/ITER/mcintos/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/lib/python3.13/subprocess.py:577: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['git', 'config', '--get', 'remote.origin.url']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+tests/issues/test_gh_repo.py:35: in test_remote_url
+    repo = Repository()
+           ^^^^^^^^^^^^
+<string>:5: in __init__
+    ???
+imas_standard_names/issues/gh_repo.py:15: in __post_init__
+    self.remote_url = self._remote_url()
+                      ^^^^^^^^^^^^^^^^^^
+imas_standard_names/issues/gh_repo.py:46: in _remote_url
+    raise NotADirectoryError(
+E   NotADirectoryError: Not a git repository or no remote named origin
+_______________________________ test_remote_url ________________________________
+imas_standard_names/issues/gh_repo.py:37: in _remote_url
+    subprocess.check_output(
+/home/ITER/mcintos/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/lib/python3.13/subprocess.py:472: in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+/home/ITER/mcintos/.local/share/uv/python/cpython-3.13-linux-x86_64-gnu/lib/python3.13/subprocess.py:577: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['git', 'config', '--get', 'remote.origin.url']' returned non-zero exit status 1.
+
+The above exception was the direct cause of the following exception:
+tests/test_repository.py:35: in test_remote_url
+    repo = Repository()
+           ^^^^^^^^^^^^
+<string>:5: in __init__
+    ???
+imas_standard_names/issues/gh_repo.py:15: in __post_init__
+    self.remote_url = self._remote_url()
+                      ^^^^^^^^^^^^^^^^^^
+imas_standard_names/issues/gh_repo.py:46: in _remote_url
+    raise NotADirectoryError(
+E   NotADirectoryError: Not a git repository or no remote named origin
+=============================== warnings summary ===============================
+../../../../../../../Code/imas-standard-names/.venv/lib/python3.13/site-packages/_pytest/python.py:124
+  /home/ITER/mcintos/Code/imas-standard-names/.venv/lib/python3.13/site-packages/_pytest/python.py:124: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/issues/test_gh_repo.py::test_remote_regex_match, argvalues type: product
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+../../../../../../../Code/imas-standard-names/.venv/lib/python3.13/site-packages/_pytest/python.py:124
+  /home/ITER/mcintos/Code/imas-standard-names/.venv/lib/python3.13/site-packages/_pytest/python.py:124: PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
+  Test: tests/test_repository.py::test_remote_regex_match, argvalues type: product
+  Please convert to a list or tuple.
+  See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
+    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
+
+tests/issues/test_links.py::test_update_links
+  /home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120138309733-species-charge-class-repairs-s1/suite/head-tree/tests/issues/test_links.py:10: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(temp_dir=tmp_path):
+
+tests/issues/test_queries.py::test_has_standardname
+tests/issues/test_queries.py::test_has_not_standardname
+tests/issues/test_queries.py::test_get_standardname
+tests/issues/test_queries.py::test_get_standardname_error
+  /home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120138309733-species-charge-class-repairs-s1/suite/head-tree/tests/issues/conftest.py:41: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(temp_dir=path) as temp_dir:
+
+tests/issues/test_update_links.py::test_update_links
+  /home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120138309733-species-charge-class-repairs-s1/suite/head-tree/tests/issues/test_update_links.py:10: DeprecationWarning: 'isolated_filesystem' is deprecated and will be removed in Click 9.0. Use 'tempfile.TemporaryDirectory' or pytest's 'tmp_path' fixture with absolute paths instead.
+    with runner.isolated_filesystem(temp_dir=tmp_path):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/issues/test_gh_repo.py::test_remote_url - NotADirectoryError: No...
+FAILED tests/test_repository.py::test_remote_url - NotADirectoryError: Not a ...
+2 failed, 2502 passed, 32 skipped, 80 xfailed, 8 warnings in 899.34s (0:14:59)
+EXIT=1

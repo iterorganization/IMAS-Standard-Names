@@ -1,0 +1,5 @@
+ratio_of_ion_to_electron_density
+deuterium_tritium_ion_density
+deuterium_tritium_ion_density_at_limiter
+toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary
+deuterium_tritium_neutral_density

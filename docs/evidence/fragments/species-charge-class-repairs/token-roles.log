@@ -1,0 +1,112 @@
+# token-roles.log: one arm per tree
+# reference set: imas-codex-live-names.txt (3149 names, sha256 6226a2eb7626f76a2fd3faac34bfd37a84873ace7c427e70aeb435b51053f45b)
+# produced: 2026-12-03T17:01:26Z
+## arm base
+# revision: v0.12.0rc2
+# tree: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/rc2-tree
+# module: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/rc2-tree/imas_standard_names/__init__.py
+# cwd: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1
+# command: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/docs/evidence/fragments/species-charge-class-repairs/token-roles.py arm --arm base --revision v0.12.0rc2 --tree /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/rc2-tree --expect /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/docs/evidence/fragments/species-charge-class-repairs/token-roles-base.json --names /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/docs/evidence/fragments/species-charge-class-repairs/imas-codex-live-names.txt --json-out /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/token-roles-base.out.json
+# reference names: 3149
+## named checks
+refused                ratio_of_ion_to_electron_density
+    error: ParseError
+accepted               ion_density
+    parts: {"locus_qualifiers": [], "physical_base": "density", "qualifier": [], "reaction_channel_qualifier": false, "subject": "ion", "zone": []}
+accepted               ion_temperature
+    parts: {"locus_qualifiers": [], "physical_base": "temperature", "qualifier": [], "reaction_channel_qualifier": false, "subject": "ion", "zone": []}
+accepted               deuterium_tritium_ion_density
+    parts: {"locus_qualifiers": [], "physical_base": "density", "qualifier": ["deuterium_tritium"], "reaction_channel_qualifier": true, "subject": "ion", "zone": []}
+accepted               deuterium_tritium_ion_density_at_limiter
+    parts: {"locus_qualifiers": [], "physical_base": "density", "position": "limiter", "qualifier": ["deuterium_tritium"], "reaction_channel_qualifier": true, "subject": "ion", "zone": []}
+accepted               toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary
+    parts: {"component": "toroidal", "locus_qualifiers": [], "physical_base": "velocity", "position": "plasma_boundary", "qualifier": ["deuterium_tritium"], "reaction_channel_qualifier": true, "subject": "ion", "zone": []}
+accepted               deuterium_tritium_neutral_density
+    parts: {"locus_qualifiers": [], "physical_base": "density", "qualifier": ["deuterium_tritium"], "reaction_channel_qualifier": true, "subject": "neutral", "zone": []}
+accepted               deuterium_tritium_density
+    parts: {"locus_qualifiers": [], "physical_base": "density", "qualifier": [], "reaction_channel_qualifier": false, "subject": "deuterium_tritium", "zone": []}
+accepted               beryllium_ion_density
+    parts: {"charge_class": "ion", "locus_qualifiers": [], "physical_base": "density", "qualifier": [], "reaction_channel_qualifier": false, "subject": "beryllium", "zone": []}
+accepted               deuterium_neutral_density
+    parts: {"charge_class": "neutral", "locus_qualifiers": [], "physical_base": "density", "qualifier": [], "reaction_channel_qualifier": false, "subject": "deuterium", "zone": []}
+accepted               ratio_of_tritium_ion_density_to_deuterium_ion_density
+    parts: {"binary_operator": "ratio_of", "locus_qualifiers": [], "physical_base": "tritium_ion_density", "qualifier": [], "reaction_channel_qualifier": false, "secondary_base": "deuterium_ion_density", "zone": []}
+refused                lithium_6_ion_density
+    error: ParseError
+## reference population
+# names read: 3149
+# names accepted: 3103
+# names refused: 46
+# failures: 0
+EXIT=0
+## arm head
+# revision: ee8c26a
+# tree: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/head-final-tree
+# module: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/head-final-tree/imas_standard_names/__init__.py
+# cwd: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1
+# command: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/docs/evidence/fragments/species-charge-class-repairs/token-roles.py arm --arm head --revision ee8c26a --tree /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/head-final-tree --expect /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/docs/evidence/fragments/species-charge-class-repairs/token-roles-head.json --names /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/docs/evidence/fragments/species-charge-class-repairs/imas-codex-live-names.txt --json-out /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/token-roles-head.out.json
+# reference names: 3149
+## named checks
+accepted               ratio_of_ion_to_electron_density
+    parts: {"binary_operator": "ratio_of", "locus_qualifiers": [], "physical_base": "ion", "qualifier": [], "reaction_channel_qualifier": false, "secondary_base": "electron_density", "zone": []}
+accepted               ion_density
+    parts: {"locus_qualifiers": [], "physical_base": "density", "qualifier": [], "reaction_channel_qualifier": false, "subject": "ion", "zone": []}
+accepted               ion_temperature
+    parts: {"locus_qualifiers": [], "physical_base": "temperature", "qualifier": [], "reaction_channel_qualifier": false, "subject": "ion", "zone": []}
+accepted               deuterium_tritium_ion_density
+    parts: {"charge_class": "ion", "locus_qualifiers": [], "physical_base": "density", "qualifier": [], "reaction_channel_qualifier": false, "subject": "deuterium_tritium", "zone": []}
+accepted               deuterium_tritium_ion_density_at_limiter
+    parts: {"charge_class": "ion", "locus_qualifiers": [], "physical_base": "density", "position": "limiter", "qualifier": [], "reaction_channel_qualifier": false, "subject": "deuterium_tritium", "zone": []}
+accepted               toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary
+    parts: {"charge_class": "ion", "component": "toroidal", "locus_qualifiers": [], "physical_base": "velocity", "position": "plasma_boundary", "qualifier": [], "reaction_channel_qualifier": false, "subject": "deuterium_tritium", "zone": []}
+refused                deuterium_tritium_neutral_density
+    error: ParseError
+accepted               deuterium_tritium_density
+    parts: {"locus_qualifiers": [], "physical_base": "density", "qualifier": [], "reaction_channel_qualifier": false, "subject": "deuterium_tritium", "zone": []}
+accepted               beryllium_ion_density
+    parts: {"charge_class": "ion", "locus_qualifiers": [], "physical_base": "density", "qualifier": [], "reaction_channel_qualifier": false, "subject": "beryllium", "zone": []}
+accepted               deuterium_neutral_density
+    parts: {"charge_class": "neutral", "locus_qualifiers": [], "physical_base": "density", "qualifier": [], "reaction_channel_qualifier": false, "subject": "deuterium", "zone": []}
+accepted               ratio_of_tritium_ion_density_to_deuterium_ion_density
+    parts: {"binary_operator": "ratio_of", "locus_qualifiers": [], "physical_base": "tritium_ion_density", "qualifier": [], "reaction_channel_qualifier": false, "secondary_base": "deuterium_ion_density", "zone": []}
+accepted               lithium_6_ion_density
+    parts: {"charge_class": "ion", "locus_qualifiers": [], "physical_base": "density", "qualifier": [], "reaction_channel_qualifier": false, "subject": "lithium_6", "zone": []}
+## reference population
+# names read: 3149
+# names accepted: 3103
+# names refused: 46
+# failures: 0
+EXIT=0
+## reference comparison: every name in the set, both arms
+## arms compared
+# left: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/token-roles-base.out.json
+# right: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/token-roles-head.out.json
+# left accepted: 3103 of 3149
+# right accepted: 3103 of 3149
+# names differing: 0
+# failures: 0
+EXIT=0
+## control comparison: the instrument sees the intended changes
+## arms compared
+# left: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/token-roles-base.out.json
+# right: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/token-roles-head.out.json
+# left accepted: 4 of 5
+# right accepted: 4 of 5
+# names differing: 5
+ratio_of_ion_to_electron_density
+    left : {"error": "ParseError", "status": "refused"}
+    right: {"parts": {"binary_operator": "ratio_of", "locus_qualifiers": [], "physical_base": "ion", "qualifier": [], "secondary_base": "electron_density", "zone": []}, "reaction_channel_qualifier": false, "round_trips": true, "status": "accepted"}
+deuterium_tritium_ion_density
+    left : {"parts": {"locus_qualifiers": [], "physical_base": "density", "qualifier": ["deuterium_tritium"], "subject": "ion", "zone": []}, "reaction_channel_qualifier": true, "round_trips": true, "status": "accepted"}
+    right: {"parts": {"charge_class": "ion", "locus_qualifiers": [], "physical_base": "density", "qualifier": [], "subject": "deuterium_tritium", "zone": []}, "reaction_channel_qualifier": false, "round_trips": true, "status": "accepted"}
+deuterium_tritium_ion_density_at_limiter
+    left : {"parts": {"locus_qualifiers": [], "physical_base": "density", "position": "limiter", "qualifier": ["deuterium_tritium"], "subject": "ion", "zone": []}, "reaction_channel_qualifier": true, "round_trips": true, "status": "accepted"}
+    right: {"parts": {"charge_class": "ion", "locus_qualifiers": [], "physical_base": "density", "position": "limiter", "qualifier": [], "subject": "deuterium_tritium", "zone": []}, "reaction_channel_qualifier": false, "round_trips": true, "status": "accepted"}
+toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary
+    left : {"parts": {"component": "toroidal", "locus_qualifiers": [], "physical_base": "velocity", "position": "plasma_boundary", "qualifier": ["deuterium_tritium"], "subject": "ion", "zone": []}, "reaction_channel_qualifier": true, "round_trips": true, "status": "accepted"}
+    right: {"parts": {"charge_class": "ion", "component": "toroidal", "locus_qualifiers": [], "physical_base": "velocity", "position": "plasma_boundary", "qualifier": [], "subject": "deuterium_tritium", "zone": []}, "reaction_channel_qualifier": false, "round_trips": true, "status": "accepted"}
+deuterium_tritium_neutral_density
+    left : {"parts": {"locus_qualifiers": [], "physical_base": "density", "qualifier": ["deuterium_tritium"], "subject": "neutral", "zone": []}, "reaction_channel_qualifier": true, "round_trips": true, "status": "accepted"}
+    right: {"error": "ParseError", "status": "refused"}
+# failures: 0
+EXIT=0

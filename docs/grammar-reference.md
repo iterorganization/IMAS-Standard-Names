@@ -116,6 +116,10 @@ subject and before any state refinement:
   ions excluded. `deuterium_neutral_density` is the density of neutral deuterium,
   excluding deuterium ions.
 
+The fuel mix `deuterium_tritium` states the `ion` class only: it counts the
+deuterium and tritium ions together, every positive charge state, with neutrals
+excluded.
+
 The charge class is a separate part of the parse, not a compound subject token:
 the subject stays the species, so the two charge-class variants of one species
 group together. The bare species subject remains parseable (`beryllium_density`

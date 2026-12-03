@@ -285,8 +285,11 @@ segments:
       ions of every charge state, excluding neutral beryllium); neutral = the
       neutral particles of that species, atoms and molecules, with ions
       excluded (deuterium_neutral_density is the density of neutral deuterium,
-      excluding deuterium ions). It is a separate part of the parse, not a
-      compound subject token: the subject stays the species, so the two
+      excluding deuterium ions). The fuel mix deuterium_tritium states the ion
+      class only: it counts the deuterium and tritium ions together, every
+      positive charge state, with neutrals excluded. It is a separate part of
+      the parse, not a compound subject token: the subject stays the species,
+      so the two
       charge-class variants of one species group together. Each subject's
       vocabulary entry records, in its charge_classes field, the charge
       classes it may take; this segment is valid only on a subject that lists
