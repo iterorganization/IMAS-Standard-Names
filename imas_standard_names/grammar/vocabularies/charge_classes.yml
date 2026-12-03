@@ -28,7 +28,8 @@
 # each subject's own entry in subjects.yml (its charge_classes field). That
 # record decides: a subject that lists no charge class has no charge-class
 # variant, and a name may carry only a class its subject lists (so
-# deuterium_tritium, the fuel mix, lists ion only). No list of eligible
-# subjects is kept here.
+# deuterium_tritium, the fuel mix, lists ion only — its ion class counts the
+# deuterium and tritium ions together, every positive charge state, with
+# neutrals excluded). No list of eligible subjects is kept here.
 - ion
 - neutral

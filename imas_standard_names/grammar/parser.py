@@ -1595,13 +1595,31 @@ def _qualifier_segmentations(
     return by_start.get(0, [])
 
 
+def _standalone_operand_role(token_roles: frozenset[str]) -> str | None:
+    """Segment role a token takes when it stands alone as an operand.
+
+    Position decides the role: a token that can name a species subject is a
+    subject in this position, even when it can also be a charge class (ion,
+    neutral) or a reaction-channel qualifier (deuterium_tritium). Any other
+    token keeps its single registered role; ``None`` when it is ambiguous.
+    """
+    if "subject" in token_roles:
+        return "subject"
+    if len(token_roles) == 1:
+        return next(iter(token_roles))
+    return None
+
+
 def _has_unambiguous_qualifier_roles(
     segmentation: tuple[tuple[str, frozenset[str]], ...],
 ) -> bool:
     """Whether one segmentation maps uniquely to compatible segment roles."""
-    if any(len(roles) != 1 for _, roles in segmentation):
+    positional_roles = [
+        _standalone_operand_role(token_roles) for _, token_roles in segmentation
+    ]
+    if any(role is None for role in positional_roles):
         return False
-    roles = [next(iter(token_roles)) for _, token_roles in segmentation]
+    roles = [role for role in positional_roles if role is not None]
     single_cardinality = {
         "aggregation",
         "population",

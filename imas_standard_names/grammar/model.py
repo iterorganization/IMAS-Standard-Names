@@ -8,7 +8,7 @@ StandardName model used by the rest of the codebase.
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from functools import cache
 from typing import Annotated, Any
 
@@ -207,6 +207,23 @@ _REACTION_CHANNEL_VALUES: frozenset[str] = frozenset(
     for token, category in _load_qualifier_categories().items()
     if category == "reaction_channel"
 )
+
+
+def _reaction_pair_is_qualifier(qualifiers: Sequence[Qualifier], qi: int) -> bool:
+    """Whether the reactant pair at index ``qi`` scopes a following product.
+
+    Position decides the pair's role. A charge-class token directly after the
+    pair is that species' own charge class, so the pair is the species
+    (deuterium_tritium_ion_density) and not a reaction channel. Any other
+    following species subject makes the pair a reaction-channel qualifier
+    (deuterium_tritium_neutron_flux). A pair with no following species token
+    is the species itself (deuterium_tritium_density).
+    """
+    following = qualifiers[qi + 1].token if qi + 1 < len(qualifiers) else None
+    if following in _CHARGE_CLASS_VALUES:
+        return False
+    return any(later.token in _SUBJECT_VALUES for later in qualifiers[qi + 1 :])
+
 
 # ChannelQualifier: qualifier that binds to the transport CHANNEL (kinetic,
 # plasma). It refines WHICH channel quantity is meant and renders immediately
@@ -641,8 +658,9 @@ def _ir_to_model_dict(ir: StandardNameIR) -> dict[str, str]:
                         )
                         raise ValueError(msg)
                     population = q.token
-                elif q.token in _REACTION_CHANNEL_VALUES and any(
-                    later.token in _SUBJECT_VALUES for later in ir.qualifiers[qi + 1 :]
+                elif (
+                    q.token in _REACTION_CHANNEL_VALUES
+                    and _reaction_pair_is_qualifier(ir.qualifiers, qi)
                 ):
                     # Reactant pair acting as a reaction-channel qualifier: a
                     # product subject (e.g. neutron) follows, so the pair scopes
@@ -650,7 +668,10 @@ def _ir_to_model_dict(ir: StandardNameIR) -> dict[str, str]:
                     # qualifier segment, before the subject
                     # (deuterium_tritium_neutron_flux). As the sole species token
                     # (no following subject) it falls through to the subject
-                    # branch below (deuterium_tritium_density).
+                    # branch below (deuterium_tritium_density), and so does a
+                    # pair directly followed by a charge class, which is the
+                    # species stating its own charge class
+                    # (deuterium_tritium_ion_density).
                     segment_qualifiers.append(q.token)
                 elif q.token in _CHARGE_CLASS_VALUES and subject is not None:
                     # ion/neutral are also species subjects (ion_density,

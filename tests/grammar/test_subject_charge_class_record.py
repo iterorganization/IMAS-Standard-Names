@@ -22,12 +22,11 @@ from imas_standard_names.grammar.vocab_loaders import (
     load_subject_entries,
 )
 
-# The reaction pairs are not yet read positionally: a token after
-# deuterium_tritium that is itself a subject still makes the pair a
-# reaction-channel qualifier, so deuterium_tritium_ion_density parses as
-# subject=ion. The record states the class; the positional rule that makes the
-# parse show it is a separate repair.
-_DEFERRED_SUBJECTS = {"deuterium_tritium": {"ion"}}
+# The fuel mix is read positionally: a charge class directly after
+# deuterium_tritium makes the pair the species, so deuterium_tritium_ion_density
+# parses as subject=deuterium_tritium, charge_class=ion, and the neutral class
+# the record does not list is refused.
+_FUEL_MIX_CLASSES = {"deuterium_tritium": {"ion"}}
 
 
 def _parses_with_parts(name: str, subject: str, charge_class: str) -> bool:
@@ -60,8 +59,6 @@ def test_every_subject_entry_records_its_charge_classes() -> None:
 def test_eligibility_matches_the_record_over_every_subject() -> None:
     recorded = load_subject_charge_classes()
     for subject, classes in recorded.items():
-        if subject in _DEFERRED_SUBJECTS:
-            continue
         for charge_class in sorted(load_charge_classes()):
             name = f"{subject}_{charge_class}_density"
             expected = charge_class in classes
@@ -72,11 +69,12 @@ def test_eligibility_matches_the_record_over_every_subject() -> None:
 
 def test_fuel_mix_records_ion_only() -> None:
     recorded = load_subject_charge_classes()
-    assert recorded["deuterium_tritium"] == _DEFERRED_SUBJECTS["deuterium_tritium"]
-    # The positional reading is still the reaction-channel misread at this
-    # head, so the parse cannot show the record yet.
-    assert not _parses_with_parts(
+    assert recorded["deuterium_tritium"] == _FUEL_MIX_CLASSES["deuterium_tritium"]
+    assert _parses_with_parts(
         "deuterium_tritium_ion_density", "deuterium_tritium", "ion"
+    )
+    assert not _parses_with_parts(
+        "deuterium_tritium_neutral_density", "deuterium_tritium", "neutral"
     )
 
 

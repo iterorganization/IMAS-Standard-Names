@@ -117,7 +117,9 @@ xenon:
 
 # === Reaction channels (atomic pairs) ===
 # deuterium_tritium is the fuel mix treated as one species and states the ions
-# of that mix; deuterium_deuterium and tritium_tritium take no charge class.
+# of that mix: its ion class counts the deuterium and tritium ions together,
+# every positive charge state, with neutrals excluded. deuterium_deuterium and
+# tritium_tritium take no charge class.
 deuterium_tritium:
   charge_classes: [ion]
 deuterium_deuterium:
