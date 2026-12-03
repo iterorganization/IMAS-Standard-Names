@@ -34,6 +34,15 @@
   ],
   "completed_at": "2026-12-03T17:13:18.203Z",
   "dispatched_at": "2026-12-03T17:05:10Z",
+  "finding_dispositions": {
+    "0": {
+      "kind": "deferred",
+      "recorded_at": "2026-12-03T17:30:39.515362+00:00",
+      "rule": "landing-defers-non-blocking-findings",
+      "run": "r-20261202T120138309733-species-charge-class-repairs-s1",
+      "section": "\u00a71"
+    }
+  },
   "findings": [
     {
       "file": "imas_standard_names/grammar/parser.py:1598",
