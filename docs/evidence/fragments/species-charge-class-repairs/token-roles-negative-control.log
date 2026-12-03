@@ -1,0 +1,169 @@
+# negative control: the contract test fails when the pre-repair reading is restored
+# tree: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/negative-control-tree (copy of the head worktree with grammar/model.py and grammar/parser.py taken from HEAD 675ae179865246f55a4f0e79e557cd0bab2f5706)
+# module: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/negative-control-tree/imas_standard_names/__init__.py
+# cwd: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1
+# command: PYTHONPATH=/tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/negative-control-tree /home/ITER/mcintos/Code/imas-standard-names/.venv/bin/python -m pytest -p no:cacheprovider -q /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/negative-control-tree/tests/grammar/test_token_role_position.py /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/negative-control-tree/tests/grammar/test_subject_charge_class_record.py
+FFFFF...FF....                                                           [100%]
+=================================== FAILURES ===================================
+___________ test_ion_is_a_subject_when_it_stands_alone_as_an_operand ___________
+
+    def test_ion_is_a_subject_when_it_stands_alone_as_an_operand() -> None:
+        name = "ratio_of_ion_to_electron_density"
+    
+>       assert _round_trips(name)
+               ^^^^^^^^^^^^^^^^^^
+
+/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/tests/grammar/test_token_role_position.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/tests/grammar/test_token_role_position.py:34: in _round_trips
+    return compose(parse(name, strict=True).ir) == name
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+negative-control-tree/imas_standard_names/grammar/parser.py:2259: in parse
+    result = _parse_uncached(name, v, strict=strict)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+negative-control-tree/imas_standard_names/grammar/parser.py:2123: in _parse_uncached
+    _strict_validate(name, result.ir, v)
+negative-control-tree/imas_standard_names/grammar/parser.py:2059: in _strict_validate
+    _strict_binary_operands(ir, v, allowed_elisions)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ir = StandardNameIR(operators=[OperatorApplication(kind=<OperatorKind.BINARY: 'binary'>, op='ratio', args=[StandardNameIR(o...iers=[], base=QuantityOrCarrier(token='placeholder', kind=<BaseKind.QUANTITY: 'quantity'>), locus=None, mechanism=None)
+v = Vocabularies(axes=frozenset({'x', 'toroidal', 'normalized_radial', 'radial', 'perpendicular', 'normalized_poloidal', '...qualifiable_loci=frozenset({'strike_point', 'midplane', 'divertor_plate', 'separatrix', 'x_point', 'divertor_target'}))
+allowed_elisions = set()
+
+    def _strict_binary_operands(
+        ir: StandardNameIR, v: Vocabularies, allowed_elisions: set[int]
+    ) -> None:
+        """Validate closed binary operands and record safe qualifier elisions."""
+        for operator in ir.operators:
+            if operator.kind is not OperatorKind.BINARY:
+                for argument in operator.args:
+                    _strict_binary_operands(argument, v, allowed_elisions)
+                continue
+    
+            left, right = operator.args
+            left_resolved = _operand_is_resolved(left, v)
+            right_resolved = _operand_is_resolved(right, v)
+            if not left_resolved:
+                if right_resolved and _operand_is_qualifier_elision(left, right, v):
+                    allowed_elisions.add(id(left))
+                else:
+>                   raise ParseError(
+                        f"binary operand {compose(left)!r} is not registered",
+                        residue=left.base.token,
+                    )
+E                   imas_standard_names.grammar.parser.ParseError: binary operand 'ion' is not registered
+
+negative-control-tree/imas_standard_names/grammar/parser.py:1674: ParseError
+______ test_fuel_mix_states_its_ion_class[deuterium_tritium_ion_density] _______
+
+name = 'deuterium_tritium_ion_density'
+
+    @pytest.mark.parametrize(
+        "name",
+        [
+            "deuterium_tritium_ion_density",
+            "deuterium_tritium_ion_density_at_limiter",
+            "toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary",
+        ],
+    )
+    def test_fuel_mix_states_its_ion_class(name: str) -> None:
+        assert _round_trips(name)
+        model = parse_standard_name(name)
+>       assert model.subject.value == "deuterium_tritium"
+E       AssertionError: assert 'ion' == 'deuterium_tritium'
+E         
+E         - deuterium_tritium
+E         + ion
+
+/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/tests/grammar/test_token_role_position.py:67: AssertionError
+_ test_fuel_mix_states_its_ion_class[deuterium_tritium_ion_density_at_limiter] _
+
+name = 'deuterium_tritium_ion_density_at_limiter'
+
+    @pytest.mark.parametrize(
+        "name",
+        [
+            "deuterium_tritium_ion_density",
+            "deuterium_tritium_ion_density_at_limiter",
+            "toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary",
+        ],
+    )
+    def test_fuel_mix_states_its_ion_class(name: str) -> None:
+        assert _round_trips(name)
+        model = parse_standard_name(name)
+>       assert model.subject.value == "deuterium_tritium"
+E       AssertionError: assert 'ion' == 'deuterium_tritium'
+E         
+E         - deuterium_tritium
+E         + ion
+
+/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/tests/grammar/test_token_role_position.py:67: AssertionError
+_ test_fuel_mix_states_its_ion_class[toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary] _
+
+name = 'toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary'
+
+    @pytest.mark.parametrize(
+        "name",
+        [
+            "deuterium_tritium_ion_density",
+            "deuterium_tritium_ion_density_at_limiter",
+            "toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary",
+        ],
+    )
+    def test_fuel_mix_states_its_ion_class(name: str) -> None:
+        assert _round_trips(name)
+        model = parse_standard_name(name)
+>       assert model.subject.value == "deuterium_tritium"
+E       AssertionError: assert 'ion' == 'deuterium_tritium'
+E         
+E         - deuterium_tritium
+E         + ion
+
+/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/tests/grammar/test_token_role_position.py:67: AssertionError
+___________ test_fuel_mix_refuses_the_class_its_record_does_not_list ___________
+
+    def test_fuel_mix_refuses_the_class_its_record_does_not_list() -> None:
+>       with pytest.raises(ParseError, match="charge class 'neutral' is not valid"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ParseError
+
+/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/tests/grammar/test_token_role_position.py:75: Failed
+____________ test_eligibility_matches_the_record_over_every_subject ____________
+
+    def test_eligibility_matches_the_record_over_every_subject() -> None:
+        recorded = load_subject_charge_classes()
+        for subject, classes in recorded.items():
+            for charge_class in sorted(load_charge_classes()):
+                name = f"{subject}_{charge_class}_density"
+                expected = charge_class in classes
+>               assert _parses_with_parts(name, subject, charge_class) is expected, (
+                    f"{name}: record admits {sorted(classes)}, parse disagrees"
+                )
+E               AssertionError: deuterium_tritium_ion_density: record admits ['ion'], parse disagrees
+E               assert False is True
+E                +  where False = _parses_with_parts('deuterium_tritium_ion_density', 'deuterium_tritium', 'ion')
+
+/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/tests/grammar/test_subject_charge_class_record.py:65: AssertionError
+________________________ test_fuel_mix_records_ion_only ________________________
+
+    def test_fuel_mix_records_ion_only() -> None:
+        recorded = load_subject_charge_classes()
+        assert recorded["deuterium_tritium"] == _FUEL_MIX_CLASSES["deuterium_tritium"]
+>       assert _parses_with_parts(
+            "deuterium_tritium_ion_density", "deuterium_tritium", "ion"
+        )
+E       AssertionError: assert False
+E        +  where False = _parses_with_parts('deuterium_tritium_ion_density', 'deuterium_tritium', 'ion')
+
+/home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/tests/grammar/test_subject_charge_class_record.py:73: AssertionError
+=========================== short test summary info ============================
+FAILED negative-control-tree/tests/grammar/test_token_role_position.py::test_ion_is_a_subject_when_it_stands_alone_as_an_operand
+FAILED negative-control-tree/tests/grammar/test_token_role_position.py::test_fuel_mix_states_its_ion_class[deuterium_tritium_ion_density]
+FAILED negative-control-tree/tests/grammar/test_token_role_position.py::test_fuel_mix_states_its_ion_class[deuterium_tritium_ion_density_at_limiter]
+FAILED negative-control-tree/tests/grammar/test_token_role_position.py::test_fuel_mix_states_its_ion_class[toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary]
+FAILED negative-control-tree/tests/grammar/test_token_role_position.py::test_fuel_mix_refuses_the_class_its_record_does_not_list
+FAILED negative-control-tree/tests/grammar/test_subject_charge_class_record.py::test_eligibility_matches_the_record_over_every_subject
+FAILED negative-control-tree/tests/grammar/test_subject_charge_class_record.py::test_fuel_mix_records_ion_only
+7 failed, 7 passed in 0.47s
+EXIT=1

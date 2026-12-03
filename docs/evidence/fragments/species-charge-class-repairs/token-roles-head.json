@@ -1,0 +1,70 @@
+{
+  "ratio_of_ion_to_electron_density": {
+    "status": "accepted",
+    "parts": {"physical_base": "ion", "secondary_base": "electron_density"}
+  },
+  "ion_density": {
+    "status": "accepted",
+    "parts": {"subject": "ion", "physical_base": "density"}
+  },
+  "ion_temperature": {
+    "status": "accepted",
+    "parts": {"subject": "ion", "physical_base": "temperature"}
+  },
+  "deuterium_tritium_ion_density": {
+    "status": "accepted",
+    "parts": {
+      "subject": "deuterium_tritium",
+      "charge_class": "ion",
+      "physical_base": "density"
+    },
+    "reaction_channel_qualifier": false
+  },
+  "deuterium_tritium_ion_density_at_limiter": {
+    "status": "accepted",
+    "parts": {
+      "subject": "deuterium_tritium",
+      "charge_class": "ion",
+      "physical_base": "density",
+      "position": "limiter"
+    },
+    "reaction_channel_qualifier": false
+  },
+  "toroidal_deuterium_tritium_ion_velocity_at_plasma_boundary": {
+    "status": "accepted",
+    "parts": {
+      "component": "toroidal",
+      "subject": "deuterium_tritium",
+      "charge_class": "ion",
+      "physical_base": "velocity",
+      "position": "plasma_boundary"
+    },
+    "reaction_channel_qualifier": false
+  },
+  "deuterium_tritium_neutral_density": {"status": "refused"},
+  "deuterium_tritium_density": {
+    "status": "accepted",
+    "parts": {"subject": "deuterium_tritium", "physical_base": "density"},
+    "reaction_channel_qualifier": false
+  },
+  "beryllium_ion_density": {
+    "status": "accepted",
+    "parts": {"subject": "beryllium", "charge_class": "ion", "physical_base": "density"}
+  },
+  "deuterium_neutral_density": {
+    "status": "accepted",
+    "parts": {"subject": "deuterium", "charge_class": "neutral", "physical_base": "density"}
+  },
+  "ratio_of_tritium_ion_density_to_deuterium_ion_density": {
+    "status": "accepted",
+    "parts": {
+      "binary_operator": "ratio_of",
+      "physical_base": "tritium_ion_density",
+      "secondary_base": "deuterium_ion_density"
+    }
+  },
+  "lithium_6_ion_density": {
+    "status": "accepted",
+    "parts": {"subject": "lithium_6", "charge_class": "ion", "physical_base": "density"}
+  }
+}
