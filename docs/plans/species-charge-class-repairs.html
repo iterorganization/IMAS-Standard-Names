@@ -20,12 +20,12 @@
 <meta name="plan-tags" content="grammar,release,vocabulary">
 <meta name="plan-depends-on" content="physics-domain-vocabulary">
 <meta name="plan-blocks" content="imas-codex:names-follow-the-rules">
-<meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;implementable&quot;,&quot;s2&quot;:&quot;implementable&quot;,&quot;s3&quot;:&quot;descoped&quot;,&quot;s4&quot;:&quot;implementable&quot;}">
+<meta name="plan-section-declarations" content="{&quot;s1&quot;:&quot;implementable&quot;,&quot;s2&quot;:&quot;done&quot;,&quot;s3&quot;:&quot;descoped&quot;,&quot;s4&quot;:&quot;implementable&quot;}">
 <meta name="plan-section-depends-on" content="{&quot;s3&quot;:[],&quot;s4&quot;:[&quot;species-charge-class-repairs#s1&quot;,&quot;species-charge-class-repairs#s2&quot;],&quot;s1&quot;:[&quot;species-charge-class-repairs#s2&quot;]}">
 <title>The Species Charge Class Reads Every Endorsed Name | imas-standard-names</title>
 <link rel="stylesheet" href="/_shared/foundation.css">
 <link rel="stylesheet" href="/_shared/dashboard.css">
-<meta name="plan-version" content="10">
+<meta name="plan-version" content="11">
 <meta name="plan-modified" content="2026-12-03">
 </head>
 <body>
@@ -47,7 +47,7 @@
 </ul>
 
 <h2 id="s2">The species that take a charge class are read from the vocabulary</h2>
-<section data-reckon="section" data-id="s2" data-effort-hours="1.5" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="standard" data-capability-verification="strict" data-capability-risk="moderate" data-status="implementable" data-links=""></section>
+<section data-reckon="section" data-id="s2" data-effort-hours="1.5" data-capability-version="1.0" data-capability-class="general" data-capability-reasoning="standard" data-capability-verification="strict" data-capability-risk="moderate" data-status="done" data-links=""></section>
 <p>At <code>v0.12.0rc2</code>, which species may take a charge class is written down in several places. The subject vocabulary records the fuel-isotope and impurity-element groups only as comments. The code keeps more than one hand-typed copy of those groups, and the grammar's own documentation restates them. The copies already disagree with the intent: <code>lithium_6</code>, an injected lithium isotope, has no charge class anywhere. Some exclusions are deliberate. <code>alpha_particle</code> is a fully ionised helium nucleus, so <code>ion</code> or <code>neutral</code> after it says nothing. The ruling of §1 also gives the deuterium-tritium fuel mix the <code>ion</code> class only. One record should decide eligibility: the subject vocabulary's own entry for each subject.</p>
 <p><strong>Done when:</strong></p>
 <ul>
@@ -87,7 +87,10 @@
     <div class="r-comment-body"><p>Review of §2 (species-charge-class-repairs-s2) at c2d6b6c: eligibility is now per-subject vocabulary data read by the model gates; scores goal_fidelity 19, evidence 19, scope_discipline 16, durability 18, fit 19, reuse 20; no added failures; one non-blocking finding on the broadened ion-like set.</p></div>
 </div>
 <div class="r-comment" data-section="s2" data-id="c-run-r-20261202T120139790731-species-charge-class-repairs-s2" data-who="reckon-build" data-when="2026-12-03T04:23:59.236Z">
-    <div class="r-comment-body"><p>Charge-class eligibility is now data on each subject&#x27;s vocabulary entry, read by the parser&#x27;s charge-class gate, the ion-like state gate and the grammar documentation; measured over every subject the eligible set grows from 38 to 40 subject/class pairs, adding lithium_6 with ion and neutral, with both vocabulary controls, the record test&#x27;s negative control and a zero-added-failure whole-suite comparison committed.</p></div>
+    <div class="r-comment-body"><p>Charge-class eligibility is now data on each subject's vocabulary entry, read by the parser's charge-class gate, the ion-like state gate and the grammar documentation; measured over every subject the eligible set grows from 38 to 40 subject/class pairs, adding lithium_6 with ion and neutral, with both vocabulary controls, the record test's negative control and a zero-added-failure whole-suite comparison committed.</p></div>
+</div>
+<div class="r-comment" data-section="s2" data-id="c-close-s2" data-who="reckon-build" data-when="2026-12-03T10:47:43.276027+00:00">
+    <div class="r-comment-body"><p>Landed r-20261202T120139790731-species-charge-class-repairs-s2 on the measured suite pair; <a href="/imas-standard-names/evidence/archive/species-charge-class-repairs-landed.html#species-charge-class-repairs-s2">evidence</a></p></div>
 </div>
 </section>
 </main>
