@@ -45,9 +45,16 @@ def _tokens_of(path: Path) -> set[str]:
     if isinstance(data, list):
         tokens.update(str(item) for item in data if item)
     elif isinstance(data, dict):
-        for value in data.values():
-            if isinstance(value, dict):
+        # Wrapper registries hold their token set under a root key; a
+        # token-keyed entry mapping (subjects.yml) uses its own keys.
+        _WRAPPER_ROOTS = {"axes", "bases", "carriers", "loci", "operators"}
+        for top_key, value in data.items():
+            if not isinstance(value, dict):
+                continue
+            if top_key in _WRAPPER_ROOTS:
                 tokens.update(value.keys())
+            else:
+                tokens.add(top_key)
     return tokens
 
 

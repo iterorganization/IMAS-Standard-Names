@@ -287,11 +287,11 @@ segments:
       excluded (deuterium_neutral_density is the density of neutral deuterium,
       excluding deuterium ions). It is a separate part of the parse, not a
       compound subject token: the subject stays the species, so the two
-      charge-class variants of one species group together. Valid on the
-      fusion-fuel, hydrogenic and impurity-element subjects; the bare species
-      subject remains parseable, and reaction pairs, singly-classed subjects
-      (alpha_particle, ion, neutral, electron) and non-species entities gain
-      neither charge class.
+      charge-class variants of one species group together. Each subject's
+      vocabulary entry records, in its charge_classes field, the charge
+      classes it may take; this segment is valid only on a subject that lists
+      the class, and only after that subject. The bare species subject
+      remains parseable.
   - id: state
     optional: true
     vocabulary: states

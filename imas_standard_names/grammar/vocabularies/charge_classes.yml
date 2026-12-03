@@ -24,11 +24,11 @@
 #               the density of neutral deuterium atoms and molecules,
 #               excluding deuterium ions.
 #
-# Applies to every species subject in the fusion-fuel (hydrogen, hydrogenic,
-# deuterium, tritium, helium, helium_3, helium_4) and impurity-element (carbon,
-# nitrogen, neon, argon, boron, beryllium, tungsten, iron, lithium, oxygen,
-# krypton, xenon) groups. Reaction pairs (deuterium_tritium, ...), subjects
-# that are already one charge class (alpha_particle, ion, neutral, electron),
-# and non-species entities gain neither.
+# Which subjects may take a charge class, and which of the two, is recorded on
+# each subject's own entry in subjects.yml (its charge_classes field). That
+# record decides: a subject that lists no charge class has no charge-class
+# variant, and a name may carry only a class its subject lists (so
+# deuterium_tritium, the fuel mix, lists ion only). No list of eligible
+# subjects is kept here.
 - ion
 - neutral

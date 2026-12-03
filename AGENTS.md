@@ -676,7 +676,7 @@ their own registry order. Do not sort the full list alphabetically.
 | New dimensional base | Add to `physical_bases.yml` (must be irreducible) | `vocabularies/physical_bases.yml` |
 | New prefix modifier | Add to `qualifiers.yml` | `vocabularies/qualifiers.yml` |
 | New process/mechanism | Add to `processes.yml` (used via `_due_to_`) | `vocabularies/processes.yml` |
-| New subject/species | Add to `subjects.yml` | `vocabularies/subjects.yml` |
+| New subject/species | Add to `subjects.yml` as an entry with its eligible charge classes in `charge_classes` (empty when it takes none) | `vocabularies/subjects.yml` |
 
 **Never:** Add a compound to physical_bases when it can be expressed as qualifier + base.
 

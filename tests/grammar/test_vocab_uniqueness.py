@@ -65,9 +65,25 @@ def load_vocab_tokens() -> dict[str, set[str]]:
                 tokens.update(str(item) for item in data if item)
         elif isinstance(data, dict):
             # Most vocabs have a top-level key containing the items dict
-            for top_key in data.keys():
-                if isinstance(data[top_key], dict):
-                    tokens.update(data[top_key].keys())
+            # (``bases:``, ``loci:``, …). A token-keyed entry mapping (such as
+            # subjects.yml, where each entry carries fields) instead uses its
+            # own top-level keys as the tokens.
+            _WRAPPER_ROOTS = {
+                "axes",
+                "bases",
+                "carriers",
+                "loci",
+                "operators",
+                "physics_domains",
+                "tag_aliases",
+            }
+            for top_key, value in data.items():
+                if not isinstance(value, dict):
+                    continue
+                if top_key in _WRAPPER_ROOTS:
+                    tokens.update(value.keys())
+                else:
+                    tokens.add(top_key)
 
         vocab_tokens[yml_file.name] = tokens
 

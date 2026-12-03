@@ -23,85 +23,178 @@
 #
 # Source of truth is the Subject enum in grammar/model_types.py; this list
 # mirrors it for cross-segment vocabulary validation.
+#
+# Each entry is keyed by its token and records, as data, the charge classes
+# the subject admits. This is the one record that decides charge-class
+# eligibility: the parser, the StandardName model and the grammar
+# documentation read it rather than keeping their own copies of a species
+# list.
+#   charge_classes: the charge-class tokens (charge_classes.yml) that may
+#     follow this subject, e.g. beryllium_ion_density. An empty list means the
+#     subject has no charge-class variant.
+#   ion_like: true when the subject denotes ions, or may have its ionisation
+#     state resolved, but takes no charge class — the bare ion tokens and
+#     alpha_particle. A subject whose charge_classes include ion is ion-like
+#     without this flag.
+#   note: why an entry takes no charge class, where that is not obvious.
 
 # === Core plasma species ===
 # NOTE: 'plasma' is intentionally NOT a subject — 'plasma_current', 'plasma_
 # volume', etc. are lexicalised physical_bases (generic base + implicit plasma).
 # Aggregation modifiers compose as total_plasma_current = aggregation=total +
 # base=plasma_current.
-- electron
-- ion
-- neutral
+electron:
+  charge_classes: []
+  note: >-
+    An electron is already one charge class; ion or neutral after it would
+    restate the subject.
+ion:
+  charge_classes: []
+  ion_like: true
+  note: >-
+    A bare ion is already one charge class; ion or neutral after it would
+    restate the subject.
+neutral:
+  charge_classes: []
+  note: >-
+    A bare neutral is already one charge class; ion or neutral after it would
+    restate the subject.
 # NOTE: 'particle' moved to channels.yml (the transport-channel segment — what
 # is transported). 'particle' is not a species subject; particle_flux is
 # channel=particle + base=flux.
-- neutron
+neutron:
+  charge_classes: []
+  note: An uncharged nucleon has no ion or neutral variants.
 
 # === Fusion fuel + isotopes ===
-- hydrogen
-- hydrogenic
-- deuterium
-- tritium
-- helium
-- helium_3
-- helium_4
-- alpha_particle
+hydrogen:
+  charge_classes: [ion, neutral]
+hydrogenic:
+  charge_classes: [ion, neutral]
+deuterium:
+  charge_classes: [ion, neutral]
+tritium:
+  charge_classes: [ion, neutral]
+helium:
+  charge_classes: [ion, neutral]
+helium_3:
+  charge_classes: [ion, neutral]
+helium_4:
+  charge_classes: [ion, neutral]
+alpha_particle:
+  charge_classes: []
+  ion_like: true
+  note: >-
+    A fully ionised helium nucleus: it is already an ion, and it has no
+    neutral form, so a charge class after it would say nothing beyond the
+    subject.
 
 # === Impurity elements ===
-- carbon
-- nitrogen
-- neon
-- argon
-- boron
-- beryllium
-- tungsten
-- iron
-- lithium
-- oxygen
-- krypton
-- xenon
+carbon:
+  charge_classes: [ion, neutral]
+nitrogen:
+  charge_classes: [ion, neutral]
+neon:
+  charge_classes: [ion, neutral]
+argon:
+  charge_classes: [ion, neutral]
+boron:
+  charge_classes: [ion, neutral]
+beryllium:
+  charge_classes: [ion, neutral]
+tungsten:
+  charge_classes: [ion, neutral]
+iron:
+  charge_classes: [ion, neutral]
+lithium:
+  charge_classes: [ion, neutral]
+oxygen:
+  charge_classes: [ion, neutral]
+krypton:
+  charge_classes: [ion, neutral]
+xenon:
+  charge_classes: [ion, neutral]
 
 # === Reaction channels (atomic pairs) ===
-- deuterium_tritium
-- deuterium_deuterium
-- tritium_tritium
+# deuterium_tritium is the fuel mix treated as one species and states the ions
+# of that mix; deuterium_deuterium and tritium_tritium take no charge class.
+deuterium_tritium:
+  charge_classes: [ion]
+deuterium_deuterium:
+  charge_classes: []
+tritium_tritium:
+  charge_classes: []
 
 # === Distinct atomic populations / entities (kept atomic) ===
-- runaway_electron
-- pfirsch_schlueter
-- neutral_beam
-- impurity_ion
-- impurity_species
-- ion_species
-- neutral_species
-- gyrocenter
-- gyrokinetic
-- halo
-- hard_xray
-- edge_localized_mode
+runaway_electron:
+  charge_classes: []
+pfirsch_schlueter:
+  charge_classes: []
+neutral_beam:
+  charge_classes: []
+impurity_ion:
+  charge_classes: []
+  ion_like: true
+impurity_species:
+  charge_classes: []
+  ion_like: true
+ion_species:
+  charge_classes: []
+  ion_like: true
+neutral_species:
+  charge_classes: []
+gyrocenter:
+  charge_classes: []
+gyrokinetic:
+  charge_classes: []
+halo:
+  charge_classes: []
+hard_xray:
+  charge_classes: []
+edge_localized_mode:
+  charge_classes: []
 
 # === Ionisation / atomic-state qualifiers ===
-- ion_state
-- ion_charge_state
-- neutral_state
-- state
+ion_state:
+  charge_classes: []
+ion_charge_state:
+  charge_classes: []
+neutral_state:
+  charge_classes: []
+state:
+  charge_classes: []
 
 # === Injected / fuelling species ===
-- pellet
-- pellet_species  # A chemically or isotopically identified constituent population in the material composition of an intact injected pellet, resolved by the pellet species coordinate; distinct from a shattered-pellet constituent.
-- shattered_pellet
-- shattered_pellet_fragment
-- shattered_pellet_species
-- ammonia
-- silane
+pellet:
+  charge_classes: []
+pellet_species:  # A chemically or isotopically identified constituent population in the material composition of an intact injected pellet, resolved by the pellet species coordinate; distinct from a shattered-pellet constituent.
+  charge_classes: []
+shattered_pellet:
+  charge_classes: []
+shattered_pellet_fragment:
+  charge_classes: []
+shattered_pellet_species:
+  charge_classes: []
+ammonia:
+  charge_classes: []
+silane:
+  charge_classes: []
 # Injected gas species (hydrocarbons + ammonia/methane isotopologues).
 # Canonical isotopologue spelling is deuterated_methane (NOT methane_deuterated).
-- ethane
-- propane
-- ethylene
-- methane
-- ammonia_deuterated
-- methane_carbon_13
-- deuterated_methane
+ethane:
+  charge_classes: []
+propane:
+  charge_classes: []
+ethylene:
+  charge_classes: []
+methane:
+  charge_classes: []
+ammonia_deuterated:
+  charge_classes: []
+methane_carbon_13:
+  charge_classes: []
+deuterated_methane:
+  charge_classes: []
 
-- lithium_6  # The lithium isotope with mass number six, whose abundance is measured relative to total lithium in the blanket.
+lithium_6:  # The lithium isotope with mass number six, whose abundance is measured relative to total lithium in the blanket.
+  charge_classes: [ion, neutral]
