@@ -1,0 +1,60 @@
+{
+  "absent_items": [],
+  "completed_at": "2026-12-03T02:40:52.008Z",
+  "dispatched_at": "2026-12-03T02:35:47Z",
+  "findings": [
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/species-charge-class-repairs.html:43",
+      "id": "done_when-1",
+      "reason": "the node will either report an empty difference list (leaving the headline repair uncovered by the regression arm) or fail a gate that asserts a name the set cannot produce, and the set or the allowed list must be corrected before dispatch.",
+      "text": "the reference set is the committed live-name list, but that list contains `ratio_of_ion_density_to_electron_density` (line 2083) and no `ratio_of_ion_to_electron_density` at all, so the done-when's \"the only names on the list are `ratio_of_ion_to_electron_density` and the deuterium-tritium spellings \u2026 where the set contains them\" cannot hold: the ratio the section exists to restore is not in the set, nor is any `deuterium_tritium_ion_`/`_neutral_` spelling (all 20 D-T entries are `deuterium_tritium_density\u2026`, `_flux`, `_velocity\u2026`, and the like)",
+      "type": "done_when",
+      "would_change": true
+    },
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/species-charge-class-repairs.html:43",
+      "id": "reasoning-1",
+      "reason": "the same contradiction as above, and it shows the reference set is not neutral under the repair, so the arm needs its allowed-difference list to include this spelling (or the set replaced).",
+      "text": "at `v0.12.0rc2` the in-set name `ratio_of_ion_density_to_electron_density` parses with `subject=None, physical_base='ion_density'`, while the same section requires `ion_density` at head to parse with subject `ion` and base `density`; the positional rule therefore changes that name's parts between the two states, putting this name on the difference list that the done-when says contains only the ratio and D-T spellings",
+      "type": "reasoning",
+      "would_change": true
+    },
+    {
+      "anchor": "/home/ITER/mcintos/Code/imas-standard-names/docs/plans/species-charge-class-repairs.html:38",
+      "id": "reasoning-2",
+      "reason": "the stated rule and the repaired endpoint are unchanged; only the explanatory cause is imprecise, and no node's measure turns on it.",
+      "text": "the section states the ratio is refused at `v0.12.0rc2` because `ion` \"is no longer accepted as an operand\", but rc2 accepts `ion_density` and `ion_temperature` with subject `ion`; the actual failure is the connector split leaving bare `ion` as the residue, which rc2 rejects as an unknown physical base (`UnknownBaseTokenError: Unknown physical_base token 'ion'`)",
+      "type": "reasoning",
+      "would_change": false
+    }
+  ],
+  "plan_commit": "1abe9943b23fbf6aaf51c2c5e163facdfbe260fa",
+  "plan_fingerprint": "cabcfb1deb9d6b981758c7fb557c07189b5e405e11f4973ade610f1c0a69c7c3",
+  "plan_slug": "species-charge-class-repairs",
+  "plan_version": 8,
+  "project": "imas-standard-names",
+  "responses": {},
+  "review_run_id": "r-20261203T023521867530-plan-review-of-species-charge-class-repairs",
+  "reviewed_blob_sha": "1f6ee6a9458068d2415d3fac8ae7cb20eaf36241",
+  "rubric": "content",
+  "rubric_items": {
+    "anchors_resolve": "pass \u2014 the cited fragment resolves and its digest matches; the imas-codex test cited at line 40 lives outside this repository and is not resolvable here.",
+    "done_when": "a finding \u2014 \u00a71's reference-set arm at line 43 asserts a difference list containing `ratio_of_ion_to_electron_density`, but the committed set does not contain that name.",
+    "evidence_paths": "pass \u2014 `token-roles.log`, `eligible-species.log` and the name list sit under `docs/evidence/fragments/species-charge-class-repairs/`, and the list's 3,149 lines and sha256 `6226a2eb\u2026f45b` match the plan.",
+    "naming": "pass \u2014 `s1` names no symbol, file or function to implement, and carries no plan label or ticket id into code.",
+    "reasoning": "a finding \u2014 the arm that bounds the regression set to two name families cannot be satisfied by the set the section names.",
+    "single_goal": "pass \u2014 `s1` delivers one positional rule and the spellings that rule reads.",
+    "wiring": "pass \u2014 `s1` depends-on `s2`, matching the sections' own text (the vocabulary entry lands first, and \u00a71 carries the fuel-mix parse check); `s4` depends on `s1` and `s2`, and `s3` is descoped."
+  },
+  "section_digests": {
+    "_document": "17179d6b883c84f19b89f5f7157b65fe58d45b8d75a5b64376a7e1d05f460621",
+    "s1": "248fe45a9403216af95436575e9280fb0dcfee924e2c62ce1d4813d208b5f9d2",
+    "s2": "6911e2991863c66fd53f92b20c8a080d431c63e911613f28ad480696b99cbeff",
+    "s3": "d3dc4d84d2ada6bd2cfe36466ccc0e4672493e62fdcb0a60616e91ff638fcb88",
+    "s4": "7a5674c41c23476b0f95e077f2d2319e97dc268f457483f5aa5d2c3964bef001"
+  },
+  "status": "ready",
+  "times_source": "run-record",
+  "timestamp": "2026-12-03T02:41:40.102193+00:00",
+  "total": null
+}
