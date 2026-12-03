@@ -1,0 +1,125 @@
+# eligible-species controls
+# head revision: 9201f2979f58cc4d4566485dfb37f33ed081e3c2
+# Each control is a copy of the head tree with ONE vocabulary edit and no other change.
+#   copy-a: ammonia.charge_classes [] -> [ion]   (mark a new species eligible)
+#   copy-b: beryllium.charge_classes [ion, neutral] -> []   (remove an eligible species)
+# command shape: PYTHONPATH=<copy-tree> python eligible-species.py --arm <arm> --tree <copy-tree> [expectations]
+#
+## arm copy-a-ammonia-eligible
+# revision: HEAD 9201f2979f58cc4d4566485dfb37f33ed081e3c2 + ammonia.charge_classes=[ion]
+# tree: /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/copy-a
+# module: /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/copy-a/imas_standard_names/__init__.py
+# cwd: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s2
+# command: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s2/docs/evidence/fragments/species-charge-class-repairs/eligible-species.py --arm copy-a-ammonia-eligible --revision HEAD 9201f2979f58cc4d4566485dfb37f33ed081e3c2 + ammonia.charge_classes=[ion] --tree /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/copy-a --expect-parse ammonia_ion_density:ammonia:ion --expect-plain ammonia_charge_state_density:ammonia --expect-refuse ammonia_neutral_density --expect-parse beryllium_ion_density:beryllium:ion --expect-plain beryllium_charge_state_density:beryllium --dump-record ammonia
+# subjects: 58
+# charge classes: ['ion', 'neutral']
+ELIGIBLE_SET_JSON: ["ammonia:ion", "argon:ion", "argon:neutral", "beryllium:ion", "beryllium:neutral", "boron:ion", "boron:neutral", "carbon:ion", "carbon:neutral", "deuterium:ion", "deuterium:neutral", "helium:ion", "helium:neutral", "helium_3:ion", "helium_3:neutral", "helium_4:ion", "helium_4:neutral", "hydrogen:ion", "hydrogen:neutral", "hydrogenic:ion", "hydrogenic:neutral", "iron:ion", "iron:neutral", "krypton:ion", "krypton:neutral", "lithium:ion", "lithium:neutral", "lithium_6:ion", "lithium_6:neutral", "neon:ion", "neon:neutral", "nitrogen:ion", "nitrogen:neutral", "oxygen:ion", "oxygen:neutral", "tritium:ion", "tritium:neutral", "tungsten:ion", "tungsten:neutral", "xenon:ion", "xenon:neutral"]
+ELIGIBLE_SET:
+  ammonia:ion
+  argon:ion
+  argon:neutral
+  beryllium:ion
+  beryllium:neutral
+  boron:ion
+  boron:neutral
+  carbon:ion
+  carbon:neutral
+  deuterium:ion
+  deuterium:neutral
+  helium:ion
+  helium:neutral
+  helium_3:ion
+  helium_3:neutral
+  helium_4:ion
+  helium_4:neutral
+  hydrogen:ion
+  hydrogen:neutral
+  hydrogenic:ion
+  hydrogenic:neutral
+  iron:ion
+  iron:neutral
+  krypton:ion
+  krypton:neutral
+  lithium:ion
+  lithium:neutral
+  lithium_6:ion
+  lithium_6:neutral
+  neon:ion
+  neon:neutral
+  nitrogen:ion
+  nitrogen:neutral
+  oxygen:ion
+  oxygen:neutral
+  tritium:ion
+  tritium:neutral
+  tungsten:ion
+  tungsten:neutral
+  xenon:ion
+  xenon:neutral
+# eligible pairs: 41
+# per-subject record: 58 entries
+RECORD ammonia: charge_classes=['ion'] ion_like=False note=''
+PROBE ammonia_ion_density: parsed subject=ammonia charge_class=ion round_trips=True
+PROBE beryllium_ion_density: parsed subject=beryllium charge_class=ion round_trips=True
+PROBE ammonia_charge_state_density: parsed subject=ammonia charge_class=None round_trips=True
+PROBE beryllium_charge_state_density: parsed subject=beryllium charge_class=None round_trips=True
+PROBE ammonia_neutral_density: refused (ParseError)
+ALL EXPECTATIONS MET
+
+## arm copy-b-beryllium-ineligible
+# revision: HEAD 9201f2979f58cc4d4566485dfb37f33ed081e3c2 + beryllium.charge_classes=[]
+# tree: /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/copy-b
+# module: /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/copy-b/imas_standard_names/__init__.py
+# cwd: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s2
+# command: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s2/docs/evidence/fragments/species-charge-class-repairs/eligible-species.py --arm copy-b-beryllium-ineligible --revision HEAD 9201f2979f58cc4d4566485dfb37f33ed081e3c2 + beryllium.charge_classes=[] --tree /tmp/reckon-crew-scratch/r-20261202T120139790731-species-charge-class-repairs-s2/elig-s2-hdaP/copy-b --expect-refuse beryllium_ion_density --expect-refuse beryllium_neutral_density --expect-refuse beryllium_charge_state_density --expect-plain beryllium_density:beryllium --dump-record beryllium
+# subjects: 58
+# charge classes: ['ion', 'neutral']
+ELIGIBLE_SET_JSON: ["argon:ion", "argon:neutral", "boron:ion", "boron:neutral", "carbon:ion", "carbon:neutral", "deuterium:ion", "deuterium:neutral", "helium:ion", "helium:neutral", "helium_3:ion", "helium_3:neutral", "helium_4:ion", "helium_4:neutral", "hydrogen:ion", "hydrogen:neutral", "hydrogenic:ion", "hydrogenic:neutral", "iron:ion", "iron:neutral", "krypton:ion", "krypton:neutral", "lithium:ion", "lithium:neutral", "lithium_6:ion", "lithium_6:neutral", "neon:ion", "neon:neutral", "nitrogen:ion", "nitrogen:neutral", "oxygen:ion", "oxygen:neutral", "tritium:ion", "tritium:neutral", "tungsten:ion", "tungsten:neutral", "xenon:ion", "xenon:neutral"]
+ELIGIBLE_SET:
+  argon:ion
+  argon:neutral
+  boron:ion
+  boron:neutral
+  carbon:ion
+  carbon:neutral
+  deuterium:ion
+  deuterium:neutral
+  helium:ion
+  helium:neutral
+  helium_3:ion
+  helium_3:neutral
+  helium_4:ion
+  helium_4:neutral
+  hydrogen:ion
+  hydrogen:neutral
+  hydrogenic:ion
+  hydrogenic:neutral
+  iron:ion
+  iron:neutral
+  krypton:ion
+  krypton:neutral
+  lithium:ion
+  lithium:neutral
+  lithium_6:ion
+  lithium_6:neutral
+  neon:ion
+  neon:neutral
+  nitrogen:ion
+  nitrogen:neutral
+  oxygen:ion
+  oxygen:neutral
+  tritium:ion
+  tritium:neutral
+  tungsten:ion
+  tungsten:neutral
+  xenon:ion
+  xenon:neutral
+# eligible pairs: 38
+# per-subject record: 58 entries
+RECORD beryllium: charge_classes=[] ion_like=False note=''
+PROBE beryllium_density: parsed subject=beryllium charge_class=None round_trips=True
+PROBE beryllium_ion_density: refused (ParseError)
+PROBE beryllium_neutral_density: refused (ParseError)
+PROBE beryllium_charge_state_density: refused (ParseError)
+ALL EXPECTATIONS MET
+EXIT=0
