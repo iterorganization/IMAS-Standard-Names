@@ -20,7 +20,7 @@ import pytest
 
 from imas_standard_names.grammar import compose, parse
 from imas_standard_names.grammar.model import parse_standard_name
-from imas_standard_names.grammar.parser import ParseError
+from imas_standard_names.grammar.parser import ParseError, load_default_vocabularies
 from imas_standard_names.grammar.vocab_loaders import load_qualifier_categories
 
 REACTION_CHANNEL_TOKENS = frozenset(
@@ -51,6 +51,9 @@ def test_ion_is_a_subject_when_it_stands_alone_as_an_operand() -> None:
     electron = parse_standard_name("electron_density")
     assert electron.subject.value == "electron"
     assert electron.physical_base == "density"
+    # ``ion`` is not a registered base: the operand is accepted only as an
+    # elided qualifier, never as a literal base token.
+    assert "ion" not in load_default_vocabularies().bases
 
 
 @pytest.mark.parametrize(
