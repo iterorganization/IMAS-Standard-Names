@@ -45,6 +45,16 @@
       "note": "Acted at plan version 13: the added refusal of deuterium_tritium_charge_state_density and deuterium_tritium_internal_state_density is removed. charge_state is valid on ion-like subjects, and the fuel-mix ion ruling makes deuterium_tritium ion-like, so the spelling stands and \u00a71 keeps its stated rule.",
       "reason": "",
       "when": "2026-12-03T16:02:24.609336+00:00"
+    },
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "acbd101245f1ebcd6324c9d5609aa19dbdc5296d",
+      "commit_basis": "edit",
+      "finding": "done_when-1",
+      "note": "Acted at plan version 13: the added refusal is removed; charge_state and internal_state are valid on ion-like subjects and the fuel-mix ion ruling makes deuterium_tritium ion-like.",
+      "reason": "",
+      "when": "2026-12-03T16:02:32.268849+00:00"
     }
   ],
   "responses": {
@@ -53,9 +63,9 @@
       "by": "",
       "commit": "acbd101245f1ebcd6324c9d5609aa19dbdc5296d",
       "commit_basis": "edit",
-      "note": "Acted at plan version 13: the added refusal of deuterium_tritium_charge_state_density and deuterium_tritium_internal_state_density is removed. charge_state is valid on ion-like subjects, and the fuel-mix ion ruling makes deuterium_tritium ion-like, so the spelling stands and \u00a71 keeps its stated rule.",
+      "note": "Acted at plan version 13: the added refusal is removed; charge_state and internal_state are valid on ion-like subjects and the fuel-mix ion ruling makes deuterium_tritium ion-like.",
       "reason": "",
-      "when": "2026-12-03T16:02:22.544143+00:00"
+      "when": "2026-12-03T16:02:32.268849+00:00"
     },
     "reasoning-1": {
       "action": "acted",
