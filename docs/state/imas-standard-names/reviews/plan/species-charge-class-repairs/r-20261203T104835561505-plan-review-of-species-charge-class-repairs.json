@@ -25,7 +25,30 @@
   "plan_slug": "species-charge-class-repairs",
   "plan_version": 12,
   "project": "imas-standard-names",
-  "responses": {},
+  "response_events": [
+    {
+      "action": "acted",
+      "by": "",
+      "commit": "acbd101245f1ebcd6324c9d5609aa19dbdc5296d",
+      "commit_basis": "edit",
+      "finding": "done_when-1",
+      "note": "Acted at plan version 13: the added refusal of deuterium_tritium_charge_state_density and deuterium_tritium_internal_state_density is removed. charge_state is valid on ion-like subjects, and the fuel-mix ion ruling makes deuterium_tritium ion-like, so the spelling stands and \u00a71 keeps its stated rule.",
+      "reason": "",
+      "when": "2026-12-03T16:02:22.544143+00:00"
+    }
+  ],
+  "responses": {
+    "done_when-1": {
+      "action": "acted",
+      "by": "",
+      "commit": "acbd101245f1ebcd6324c9d5609aa19dbdc5296d",
+      "commit_basis": "edit",
+      "note": "Acted at plan version 13: the added refusal of deuterium_tritium_charge_state_density and deuterium_tritium_internal_state_density is removed. charge_state is valid on ion-like subjects, and the fuel-mix ion ruling makes deuterium_tritium ion-like, so the spelling stands and \u00a71 keeps its stated rule.",
+      "reason": "",
+      "when": "2026-12-03T16:02:22.544143+00:00"
+    }
+  },
+  "review_path": "/home/ITER/mcintos/Code/imas-standard-names/docs/state/imas-standard-names/reviews/plan/species-charge-class-repairs/r-20261203T104835561505-plan-review-of-species-charge-class-repairs.json",
   "review_run_id": "r-20261203T104835561505-plan-review-of-species-charge-class-repairs",
   "reviewed_blob_sha": "332d4d915fcd5ee8dedbc0f71740da747b9a0b99",
   "rubric": "content",
