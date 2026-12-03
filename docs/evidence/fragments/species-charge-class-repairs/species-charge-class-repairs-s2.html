@@ -60,9 +60,11 @@ repair.
 
 <p id="species-charge-class-repairs-s2-suite">
 The whole suite was run in both arms from extracted trees. The base arm at
-<code>v0.12.0rc2</code> ends <code>2 failed, 2488 passed, 32 skipped, 80
-xfailed</code> and the head arm <code>2 failed, 2495 passed, 32 skipped, 80
-xfailed</code>: the same two failures in both arms
+<code>v0.12.0rc2</code>
+(<code>f57e13033ac0f3968d67f774e7d8fef0e139bba1</code>) ends <code>2 failed, 2488 passed, 32 skipped, 80
+xfailed</code> and the head arm at
+<code>2303b8efe3252e6a93cc6edd6a465ff8da2f3939</code> <code>2 failed, 2495
+passed, 32 skipped, 80 xfailed</code>: the same two failures in both arms
 (<code>test_gh_repo.py::test_remote_url</code> and
 <code>test_repository.py::test_remote_url</code>), which fail only because an
 archive tree carries no git remote and pass when the same two tests run in the
