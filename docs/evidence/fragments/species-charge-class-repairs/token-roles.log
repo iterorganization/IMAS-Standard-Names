@@ -1,6 +1,6 @@
 # token-roles.log: one arm per tree
 # reference set: imas-codex-live-names.txt (3149 names, sha256 6226a2eb7626f76a2fd3faac34bfd37a84873ace7c427e70aeb435b51053f45b)
-# produced: 2026-12-03T16:22:46Z
+# produced: 2026-12-03T17:01:26Z
 ## arm base
 # revision: v0.12.0rc2
 # tree: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/rc2-tree
@@ -40,11 +40,11 @@ refused                lithium_6_ion_density
 # failures: 0
 EXIT=0
 ## arm head
-# revision: 675ae17
-# tree: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1
-# module: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/imas_standard_names/__init__.py
+# revision: ee8c26a
+# tree: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/head-final-tree
+# module: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/head-final-tree/imas_standard_names/__init__.py
 # cwd: /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1
-# command: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/docs/evidence/fragments/species-charge-class-repairs/token-roles.py arm --arm head --revision 675ae17 --tree /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1 --expect /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/docs/evidence/fragments/species-charge-class-repairs/token-roles-head.json --names /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/docs/evidence/fragments/species-charge-class-repairs/imas-codex-live-names.txt --json-out /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/token-roles-head.out.json
+# command: /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/docs/evidence/fragments/species-charge-class-repairs/token-roles.py arm --arm head --revision ee8c26a --tree /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/head-final-tree --expect /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/docs/evidence/fragments/species-charge-class-repairs/token-roles-head.json --names /home/ITER/mcintos/Code/.reckon-worktrees/imas-standard-names-5be88ee0fdc3/8e101d1f-e306-47cb-a56a-48cba5e5c742/species-charge-class-repairs-s1/docs/evidence/fragments/species-charge-class-repairs/imas-codex-live-names.txt --json-out /tmp/reckon-crew-scratch/r-20261202T120138309733-species-charge-class-repairs-s1/token-roles-head.out.json
 # reference names: 3149
 ## named checks
 accepted               ratio_of_ion_to_electron_density
