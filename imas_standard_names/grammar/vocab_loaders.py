@@ -393,6 +393,7 @@ class SubjectEntry(BaseModel, extra="forbid"):
     charge_classes: list[SubjectChargeClass]
     ion_like: bool = False
     note: str | None = None
+    definition: str | None = None
 
 
 def load_subject_entries() -> dict[str, SubjectEntry]:

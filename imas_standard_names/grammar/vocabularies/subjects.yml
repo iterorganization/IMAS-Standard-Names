@@ -167,8 +167,12 @@ state:
 # === Injected / fuelling species ===
 pellet:
   charge_classes: []
-pellet_species:  # A chemically or isotopically identified constituent population in the material composition of an intact injected pellet, resolved by the pellet species coordinate; distinct from a shattered-pellet constituent.
+pellet_species:
   charge_classes: []
+  definition: >-
+    A chemically or isotopically identified constituent population in the
+    material composition of an intact injected pellet, resolved by the pellet
+    species coordinate; distinct from a shattered-pellet constituent.
 shattered_pellet:
   charge_classes: []
 shattered_pellet_fragment:
@@ -196,5 +200,8 @@ methane_carbon_13:
 deuterated_methane:
   charge_classes: []
 
-lithium_6:  # The lithium isotope with mass number six, whose abundance is measured relative to total lithium in the blanket.
+lithium_6:
   charge_classes: [ion, neutral]
+  definition: >-
+    The lithium isotope with mass number six, whose abundance is measured
+    relative to total lithium in the blanket.
