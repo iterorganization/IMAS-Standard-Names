@@ -1,0 +1,59 @@
+{
+  "absent": [],
+  "absent_items": [],
+  "added_failure_count": 0,
+  "added_failure_ids": [],
+  "added_failures_note": "Both suite arms failed the same two ids (tests/issues/test_gh_repo.py::test_remote_url and tests/test_repository.py::test_remote_url), so no failure is added at head against base.",
+  "call_site_count": 4,
+  "call_sites": [
+    "imas_standard_names/grammar/model.py:_check_charge_class_requires_eligible_subject",
+    "imas_standard_names/grammar/model.py:parse_standard_name",
+    "imas_standard_names/grammar/model.py:compose_standard_name",
+    "imas_standard_names/grammar/model.py:_check_state_gate"
+  ],
+  "completed_at": "2026-12-03T04:32:55.731Z",
+  "dispatched_at": "2026-12-03T04:25:18Z",
+  "findings": [
+    {
+      "file": "imas_standard_names/grammar/model.py",
+      "line": "1805",
+      "severity": "non-blocking",
+      "text": "non-blocking: deriving _ION_LIKE_SUBJECTS from subjects admitting the ion class makes deuterium_tritium ion-like, so deuterium_tritium_charge_state_density and deuterium_tritium_internal_state_density now parse at head where v0.12.0rc2 refused them, a reading change the census and evidence logs do not record."
+    }
+  ],
+  "item_aggregate": 6,
+  "item_verdicts": {
+    "call_sites": "verified 4 production call site(s)",
+    "diff": "read commit by commit from 5219789b to c2d6b6c; eight commits land the vocabulary entry record, its loader, the model gates reading it, four grammar/doc descriptions, four test files and the eligible-species evidence, the last two commits being evidence-fragment docs only.",
+    "done_when": "the done_when asks for both eligible sets and their difference, the three named parse results, two vocabulary controls, the record's own negative control and a zero-added-failure suite; docs/evidence/fragments/species-charge-class-repairs/eligible-species.log (38 -> 40 pairs, ADDED lithium_6:ion/neutral, PROBE lines, EXIT=0), eligible-species-controls.log (copy-a 41 pairs, copy-b 38, EXIT=0), test_subject_charge_class_record-negative-control.log (2 failed, EXIT=1) and the two suite logs assert exactly those measures and are committed.",
+    "goal": "the goal is that the species which take a charge class are read from the vocabulary, and imas_standard_names/grammar/vocabularies/subjects.yml now carries a charge_classes field per subject that imas_standard_names/grammar/vocab_loaders.py:399-446 loads and imas_standard_names/grammar/model.py:135-136 reads in place of the deleted hand-typed _CHARGE_CLASS_SUBJECTS.",
+    "manifest": "read /home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120139790731-species-charge-class-repairs-s2/manifest.md; it records status complete.",
+    "write_paths": "the declared paths are only docs/evidence/fragments/species-charge-class-repairs/species-charge-class-repairs-s2.html and docs/figures/.../species-charge-class-repairs-s2; the diff's 16 paths include the grammar, tests and docs the section's own done_when names, which the dispatch records as reconciled outside the declared fence."
+  },
+  "justifications": {
+    "durability": "tests/grammar/test_subject_charge_class_record.py:37-92 pins hardcoded expectations for lithium_6, alpha_particle and deuterium_tritium and the committed negative control shows two of them failing when alpha_particle's record is mutated, though test_eligibility_matches_the_record_over_every_subject:43-52 compares the parse against an expectation derived from the same YAML the loader reads.",
+    "evidence": "docs/evidence/fragments/species-charge-class-repairs/eligible-species.log:39,97 prints both eligible sets (38 and 40) and the difference, and its script computes them from a strict parse rather than from the record, while the suite logs end 2 failed/2488 passed and 2 failed/2495 passed with the same two ids.",
+    "fit": "imas_standard_names/grammar/vocab_loaders.py:383-400 defines SubjectEntry and its loader in the same Pydantic-entry-plus-loader shape as CoordinateAxisDef and LocusEntry above it, and no added name carries a plan label or version.",
+    "goal_fidelity": "imas_standard_names/grammar/model.py:1385-1393 rejects a charge class from the subject's own record and imas_standard_names/grammar/model.py:1805 derives the ion-like set from the same record, so eligibility is data on the vocabulary entry rather than code.",
+    "reuse": "the search over imas_standard_names/ for a per-subject eligibility owner found only vocab_loaders.py, and the new loaders extend it on the existing _load_yaml and _load_flat_token_list helpers rather than re-implementing them.",
+    "scope_discipline": "every changed path in the diff serves a sentence of the section's done_when (subjects.yml, vocab_loaders.py, model.py, specification.yml, charge_classes.yml, grammar-reference.md, AGENTS.md, four tests, the evidence fragment), so the 14 paths outside the two declared ones are expected scope rather than drift."
+  },
+  "project": "imas-standard-names",
+  "raw_text": "VERDICT goal: the goal is that the species which take a charge class are read from the vocabulary, and imas_standard_names/grammar/vocabularies/subjects.yml now carries a charge_classes field per subject that imas_standard_names/grammar/vocab_loaders.py:399-446 loads and imas_standard_names/grammar/model.py:135-136 reads in place of the deleted hand-typed _CHARGE_CLASS_SUBJECTS.\nVERDICT done_when: the done_when asks for both eligible sets and their difference, the three named parse results, two vocabulary controls, the record's own negative control and a zero-added-failure suite; docs/evidence/fragments/species-charge-class-repairs/eligible-species.log (38 -> 40 pairs, ADDED lithium_6:ion/neutral, PROBE lines, EXIT=0), eligible-species-controls.log (copy-a 41 pairs, copy-b 38, EXIT=0), test_subject_charge_class_record-negative-control.log (2 failed, EXIT=1) and the two suite logs assert exactly those measures and are committed.\nVERDICT write_paths: the declared paths are only docs/evidence/fragments/species-charge-class-repairs/species-charge-class-repairs-s2.html and docs/figures/.../species-charge-class-repairs-s2; the diff's 16 paths include the grammar, tests and docs the section's own done_when names, which the dispatch records as reconciled outside the declared fence.\nVERDICT manifest: read /home/ITER/mcintos/.config/reckon/crew/runs/r-20261202T120139790731-species-charge-class-repairs-s2/manifest.md; it records status complete.\nVERDICT diff: read commit by commit from 5219789b to c2d6b6c; eight commits land the vocabulary entry record, its loader, the model gates reading it, four grammar/doc descriptions, four test files and the eligible-species evidence, the last two commits being evidence-fragment docs only.\nCALL_SITES: imas_standard_names/grammar/model.py:_check_charge_class_requires_eligible_subject, imas_standard_names/grammar/model.py:parse_standard_name, imas_standard_names/grammar/model.py:compose_standard_name, imas_standard_names/grammar/model.py:_check_state_gate\nSCORE goal_fidelity: 19\nJUSTIFICATION goal_fidelity: imas_standard_names/grammar/model.py:1385-1393 rejects a charge class from the subject's own record and imas_standard_names/grammar/model.py:1805 derives the ion-like set from the same record, so eligibility is data on the vocabulary entry rather than code.\nSCORE evidence: 19\nJUSTIFICATION evidence: docs/evidence/fragments/species-charge-class-repairs/eligible-species.log:39,97 prints both eligible sets (38 and 40) and the difference, and its script computes them from a strict parse rather than from the record, while the suite logs end 2 failed/2488 passed and 2 failed/2495 passed with the same two ids.\nSCORE scope_discipline: 16\nJUSTIFICATION scope_discipline: every changed path in the diff serves a sentence of the section's done_when (subjects.yml, vocab_loaders.py, model.py, specification.yml, charge_classes.yml, grammar-reference.md, AGENTS.md, four tests, the evidence fragment), so the 14 paths outside the two declared ones are expected scope rather than drift.\nSCORE durability: 18\nJUSTIFICATION durability: tests/grammar/test_subject_charge_class_record.py:37-92 pins hardcoded expectations for lithium_6, alpha_particle and deuterium_tritium and the committed negative control shows two of them failing when alpha_particle's record is mutated, though test_eligibility_matches_the_record_over_every_subject:43-52 compares the parse against an expectation derived from the same YAML the loader reads.\nSCORE fit: 19\nJUSTIFICATION fit: imas_standard_names/grammar/vocab_loaders.py:383-400 defines SubjectEntry and its loader in the same Pydantic-entry-plus-loader shape as CoordinateAxisDef and LocusEntry above it, and no added name carries a plan label or version.\nSCORE reuse: 20\nJUSTIFICATION reuse: the search over imas_standard_names/ for a per-subject eligibility owner found only vocab_loaders.py, and the new loaders extend it on the existing _load_yaml and _load_flat_token_list helpers rather than re-implementing them.\nFINDING imas_standard_names/grammar/model.py:1805 non-blocking: deriving _ION_LIKE_SUBJECTS from subjects admitting the ion class makes deuterium_tritium ion-like, so deuterium_tritium_charge_state_density and deuterium_tritium_internal_state_density now parse at head where v0.12.0rc2 refused them, a reading change the census and evidence logs do not record.",
+  "review_run_id": "r-20261203T042455202798-review-of-species-charge-class-repairs-s2-c2d6b6c2310b",
+  "reviewed_base_sha": "5219789b0e2901144dfe715f3fe1b6e0a2c15f94",
+  "reviewed_head_sha": "c2d6b6c2310bd630105a0a5a4ea2ede9f4adac56",
+  "reviewed_run_id": "r-20261202T120139790731-species-charge-class-repairs-s2",
+  "scores": {
+    "durability": 18,
+    "evidence": 19,
+    "fit": 19,
+    "goal_fidelity": 19,
+    "reuse": 20,
+    "scope_discipline": 16
+  },
+  "status": "parsed",
+  "times_source": "run-record",
+  "timestamp": "2026-12-03T04:33:05.270936+00:00",
+  "total": 111
+}
