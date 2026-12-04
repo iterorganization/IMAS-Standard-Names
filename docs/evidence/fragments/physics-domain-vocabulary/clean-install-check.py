@@ -7,15 +7,17 @@ try:
     ver = md.version("imas-standard-names")
 except Exception as exc:
     print("resolved version: UNRESOLVED", type(exc).__name__, exc)
-    raise SystemExit(2)
+    raise SystemExit(2) from exc
 print("resolved version:", ver)
 
-import imas_standard_names as pkg
+import imas_standard_names as pkg  # noqa: E402
 
 print("imported from:", pkg.__file__)
-print("path outside any checkout:", not pkg.__file__.startswith("/home/ITER/mcintos/Code"))
+print(
+    "path outside any checkout:", not pkg.__file__.startswith("/home/ITER/mcintos/Code")
+)
 
-from imas_standard_names import parse
+from imas_standard_names import parse  # noqa: E402
 
 try:
     from imas_standard_names.grammar.tag_types import PhysicsDomain
